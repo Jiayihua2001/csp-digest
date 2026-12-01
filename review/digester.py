@@ -14,7 +14,7 @@ Accuracy invariants: bibliographic facts come from the manifest (OpenAlex);
 the model summarizes only the provided document and is told to hedge rather
 than guess; verification failures are printed AND recorded on the page.
 
-Usage (needs ANTHROPIC_API_KEY in env):
+Usage (needs ANTHROPIC_API_KEY in env, or keyless sign-in in GitHub Actions: ../claude_auth.py):
     python3 review/digester.py --slug blind-test-6      # one paper
     python3 review/digester.py --all                    # everything digestible
     python3 review/digester.py --all --limit 5          # first 5 undigested
@@ -37,9 +37,11 @@ import urllib.parse
 import urllib.request
 
 REVIEW_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.dirname(REVIEW_DIR))  # the repo root, for claude_auth.py (shared with judge.py)
+import claude_auth  # noqa: E402
+credential = claude_auth.credential  # the API key or keyless sign-in; tree/curriculum/intuition import it from here
 MANIFEST_PATH = os.path.join(REVIEW_DIR, "corpus-manifest.json")
 DEFAULT_VAULT = os.path.expanduser("~/Documents/workspace/Code/AI_brain/Jade")
-API = "https://api.anthropic.com/v1/messages"
 DEFAULT_MODEL = "claude-opus-4-8"
 MAX_CLIP_CHARS = 120_000          # md clippings are truncated to this for the prompt
 
@@ -72,11 +74,7 @@ BRIEF_SCHEMA = {
 # ------------------------- LLM plumbing (injectable for tests) -------------------------
 
 def _api_call(body: dict, key: str, timeout: int = 600) -> dict:
-    req = urllib.request.Request(API, data=json.dumps(body).encode(),
-                                 headers={"x-api-key": key, "anthropic-version": "2023-06-01",
-                                          "content-type": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read())
+    return claude_auth.post(body, key, timeout=timeout)   # key: an API key, or keyless sign-in
 
 
 def _text_of(resp: dict) -> str:
@@ -275,9 +273,10 @@ def main() -> None:
     p.add_argument("--no-verify", action="store_true")
     p.add_argument("--force", action="store_true", help="redo even if a page exists")
     a = p.parse_args()
-    key = os.environ.get("ANTHROPIC_API_KEY")
+    key = credential()
     if not key:
         sys.exit("Set ANTHROPIC_API_KEY first.")
+    print(f"Claude auth: {claude_auth.describe(key)}")
     vault = os.environ.get("VAULT_PATH", DEFAULT_VAULT)
     model = os.environ.get("ANALYSIS_MODEL", DEFAULT_MODEL)
     manifest = json.load(open(MANIFEST_PATH))

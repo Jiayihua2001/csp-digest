@@ -16,7 +16,7 @@ three questions answered on a 1-5 scale:
                    reading and learning?
 
 Two stages, stdlib + the Anthropic Messages API (no SDK, so GitHub Actions
-needs no pip install):
+needs no pip install; keyless sign-in is the one exception, see claude_auth.py):
 
   triage(item)  cheap model drops obvious noise (experimental-only, off-topic,
                 tooling/application notes). Fail-open: errors -> keep.
@@ -34,7 +34,7 @@ run() reports judge_ok=False when the judge could not do its job; digest.py
 then refuses to publish if JUDGE_REQUIRED=1 (set in the daily workflow).
 
 Env:
-  ANTHROPIC_API_KEY  required for judging
+  ANTHROPIC_API_KEY  required for judging, unless keyless sign-in is set up (claude_auth.py)
   JUDGE_MODEL        default claude-opus-5-5     JUDGE_EFFORT   default medium ("" = omit)
   TRIAGE_MODEL       default claude-haiku-5-5    TRIAGE_EFFORT  default low  ("" = skip triage / omit)
   JUDGE_FALLBACKS    1 (default) = server-side refusal fallback on the judge
@@ -53,9 +53,9 @@ import re
 import sys
 import time
 import urllib.error
-import urllib.request
 
-API = "https://api.anthropic.com/v1/messages"
+import claude_auth
+
 JUDGE_MODEL_DEFAULT = "claude-opus-5-5"
 TRIAGE_MODEL_DEFAULT = "claude-haiku-5-5"
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
@@ -165,16 +165,11 @@ class Refused(Exception):
 # ------------------------------ API layer ---------------------------------
 
 def _post(body: dict, key: str, betas=None, timeout: int = 240, tries: int = 3) -> dict:
-    headers = {"x-api-key": key, "anthropic-version": "2023-06-01",
-               "content-type": "application/json"}
-    if betas:
-        headers["anthropic-beta"] = ",".join(betas)
+    """key: what claude_auth.credential() gave, an API key or keyless sign-in."""
     last = "no attempt"
     for t in range(tries):
         try:
-            req = urllib.request.Request(API, data=json.dumps(body).encode(), headers=headers)
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                resp = json.loads(r.read())
+            resp = claude_auth.post(body, key, betas=betas, timeout=timeout)
             if resp.get("stop_reason") == "refusal":
                 det = resp.get("stop_details") or {}
                 raise Refused(str(det.get("category") or "refusal"))
@@ -332,13 +327,14 @@ def run(items: list, cache_path: str = CACHE_PATH, api=None, today: str = None,
     judge_ok=False means the judge could not do its job (no key, or most calls
     failed) - the caller decides whether that blocks publishing."""
     today = today or datetime.date.today().isoformat()
-    key = os.environ.get("ANTHROPIC_API_KEY")
+    key = claude_auth.credential()
     if os.environ.get("DIGEST_JUDGE", "1") == "0":
         log("[judge] disabled (DIGEST_JUDGE=0) - publishing unjudged items")
         return items, True
     if not key:
-        log("[judge] no ANTHROPIC_API_KEY - nothing judged", file=sys.stderr)
+        log("[judge] no Claude access (no ANTHROPIC_API_KEY, no keyless sign-in) - nothing judged", file=sys.stderr)
         return items, False
+    log(f"[judge] Claude auth: {claude_auth.describe(key)}")
     if not items:
         return [], True
     jmodel = os.environ.get("JUDGE_MODEL", JUDGE_MODEL_DEFAULT)
@@ -401,7 +397,7 @@ def run(items: list, cache_path: str = CACHE_PATH, api=None, today: str = None,
 
 def daily_synthesis(items: list, landmark: dict = None, api=None) -> str:
     """1-2 sentences on what is worth reading today. '' without a key/items."""
-    key = os.environ.get("ANTHROPIC_API_KEY")
+    key = claude_auth.credential()
     if not key or (not items and not landmark):
         return ""
     model = os.environ.get("JUDGE_MODEL", JUDGE_MODEL_DEFAULT)
@@ -443,7 +439,7 @@ _SELFTEST_ITEMS = [
 
 
 def _selftest() -> int:
-    key = os.environ.get("ANTHROPIC_API_KEY")
+    key = claude_auth.credential()
     if not key:
         print("Set ANTHROPIC_API_KEY first.")
         return 2
@@ -471,7 +467,7 @@ def _selftest() -> int:
 
 
 def _rejudge_file(path: str) -> int:
-    key = os.environ.get("ANTHROPIC_API_KEY")
+    key = claude_auth.credential()
     if not key:
         print("Set ANTHROPIC_API_KEY first.")
         return 2

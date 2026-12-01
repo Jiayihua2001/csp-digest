@@ -23,7 +23,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from digester import _api_call, _text_of, DEFAULT_VAULT, DEFAULT_MODEL, PROFILE, append_log  # noqa: E402
+from digester import _api_call, _text_of, credential, DEFAULT_VAULT, DEFAULT_MODEL, PROFILE, append_log  # noqa: E402
 
 REVIEW_DIR = os.path.dirname(os.path.abspath(__file__))
 MANIFEST_PATH = os.path.join(REVIEW_DIR, "corpus-manifest.json")
@@ -214,7 +214,7 @@ def render_concept_stub(c: dict, today: str) -> str:
 
 def main() -> None:
     render_only = "--render-only" in sys.argv
-    key = os.environ.get("ANTHROPIC_API_KEY")
+    key = credential()
     if not key and not render_only:
         sys.exit("Set ANTHROPIC_API_KEY first (or use --render-only).")
     vault = os.environ.get("VAULT_PATH", DEFAULT_VAULT)

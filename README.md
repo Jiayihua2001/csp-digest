@@ -57,7 +57,8 @@ Outputs (one run):
   three scores in the frontmatter.
 - `csp_digest.json` - machine-readable dump of everything kept (read + skim).
 
-Everything is standard-library Python; no `pip install`.
+Everything is standard-library Python; no `pip install`. The one exception is keyless sign-in on
+GitHub Actions (below), which uses the Claude SDK; the workflows install it themselves.
 
 ## Run locally
 
@@ -98,13 +99,38 @@ pick and one synthesis call.
 
 ## Run daily on GitHub Actions
 
-1. Repository secrets: `OPENALEX_API_KEY`, `ANTHROPIC_API_KEY` (required).
+1. Repository secrets: `OPENALEX_API_KEY`, and `ANTHROPIC_API_KEY` unless you use keyless sign-in
+   (next section).
 2. `.github/workflows/daily.yml` runs daily, commits `csp_digest.*`,
    `obsidian_notes/`, `digests/` and `site/data/` (including the judge cache
    and the landmark ledger) back to the repo, and deploys `site/` to GitHub
    Pages (**Settings -> Pages -> Source: GitHub Actions**).
 3. A run where the judge cannot do its job exits non-zero instead of
    publishing unjudged papers.
+
+## Signing in without an API key (workload identity federation)
+
+The workflows can sign in to the Claude API with GitHub's own identity token, so no key is stored
+anywhere and nothing expires.
+
+1. In the Claude Console, open **Settings -> Workload identity -> Connect workload -> GitHub Actions**. Enter:
+   - repository: `Jiayihua2001/csp-digest`
+   - branch: `main` (the subject becomes `repo:Jiayihua2001/csp-digest:ref:refs/heads/main`)
+   - audience: `https://api.anthropic.com`
+   - workspace: the workspace this repo's Claude usage should count against
+2. Copy the rule ID (`fdrl_...`) and service account ID (`svac_...`) the wizard shows, and your
+   organization ID from **Settings -> Organization**.
+3. In this repo, open **Settings -> Secrets and variables -> Actions -> Variables** and add
+   `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID` and `ANTHROPIC_SERVICE_ACCOUNT_ID`
+   (plus `ANTHROPIC_WORKSPACE_ID` if the rule covers more than one workspace).
+4. Run **Daily reading digest**. Its log should say
+   `[judge] Claude auth: workload identity federation (GitHub OIDC)`.
+5. Delete the `ANTHROPIC_API_KEY` secret.
+
+When the variables are set, both workflows install the Claude SDK and ignore any API key
+(`claude_auth.py`). Runs on your laptop keep using `ANTHROPIC_API_KEY`. If the token exchange is
+refused (a 401 that mentions the federation rule), the Console's **Workload identity -> History** tab
+shows which check failed.
 
 ## Retuning
 

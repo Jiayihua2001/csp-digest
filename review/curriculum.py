@@ -20,7 +20,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from digester import _api_call, _text_of, DEFAULT_VAULT, DEFAULT_MODEL, PROFILE, append_log  # noqa: E402
+from digester import _api_call, _text_of, credential, DEFAULT_VAULT, DEFAULT_MODEL, PROFILE, append_log  # noqa: E402
 from tree import load_sources, load_source_files, extract_summary, TREE_JSON  # noqa: E402
 
 REVIEW_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -98,7 +98,7 @@ def render_curriculum_page(cur: dict, slug_titles: dict, today: str,
 
 def main() -> None:
     render_only = "--render-only" in sys.argv
-    key = os.environ.get("ANTHROPIC_API_KEY")
+    key = credential()
     if not key and not render_only:
         sys.exit("Set ANTHROPIC_API_KEY first (or use --render-only).")
     vault = os.environ.get("VAULT_PATH", DEFAULT_VAULT)

@@ -38,6 +38,7 @@ import urllib.parse
 import urllib.request
 
 import judge                      # API layer + reader profile (same directory)
+import claude_auth                # an API key or keyless sign-in (same directory)
 
 POOL_PATH = os.path.join("review", "landmarks_pool.json")
 SEEN_PATH = os.path.join("site", "data", "landmarks_seen.json")
@@ -368,7 +369,7 @@ def landmark_of_the_day(lane: str = None, seen_path: str = SEEN_PATH, pool_path:
                         model: str = None, api=None, today: datetime.date = None,
                         commit: bool = True, log=print) -> dict:
     """Pick today's landmark (dict) or None. Never raises past this function."""
-    key = os.environ.get("ANTHROPIC_API_KEY")
+    key = claude_auth.credential()
     if not key:
         return None
     today = today or datetime.date.today()
@@ -410,7 +411,7 @@ if __name__ == "__main__":
             print("warning: OPENALEX_API_KEY not set - keyless OpenAlex budgets are tiny", file=sys.stderr)
         refresh_pool()
     elif a.cmd == "pick":
-        if not os.environ.get("ANTHROPIC_API_KEY"):
+        if not claude_auth.credential():
             sys.exit("Set ANTHROPIC_API_KEY first.")
         lm = landmark_of_the_day(lane=a.lane, commit=a.commit)
         print(json.dumps(lm, indent=2, ensure_ascii=False) if lm else "no landmark produced")

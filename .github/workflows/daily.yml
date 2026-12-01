@@ -17,7 +17,7 @@ on:
 permissions:
   contents: write           # commit the digest + site data back to the repo
   pages: write              # deploy the website to GitHub Pages
-  id-token: write
+  id-token: write           # GitHub Pages, and keyless sign-in to Claude
 
 # allow one concurrent deployment
 concurrency:
@@ -27,12 +27,23 @@ concurrency:
 jobs:
   digest:
     runs-on: ubuntu-latest
+    env:
+      # Keyless sign-in to Claude (README: "Signing in without an API key"). Repository VARIABLES, not
+      # secrets: they are IDs, not credentials. Until they are set, the ANTHROPIC_API_KEY secret is used.
+      ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+      ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+      ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+      ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
     steps:
       - uses: actions/checkout@v5
 
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+
+      - name: Claude SDK, only for keyless sign-in (everything else is standard library)
+        if: vars.ANTHROPIC_FEDERATION_RULE_ID != ''
+        run: pip install --quiet "anthropic>=2.14,<3"
 
       - name: Build digest + append today to the website data
         env:

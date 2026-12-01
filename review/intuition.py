@@ -29,7 +29,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from digester import (_api_call, _text_of, load_document, DEFAULT_VAULT,  # noqa: E402
+from digester import (_api_call, _text_of, credential, load_document, DEFAULT_VAULT,  # noqa: E402
                       PROFILE, append_log)
 
 REVIEW_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -364,7 +364,7 @@ def main() -> None:
     vault = os.environ.get("VAULT_PATH", DEFAULT_VAULT)
     db = load_db()
     if not a.render_only:
-        key = os.environ.get("ANTHROPIC_API_KEY")
+        key = credential()
         if not key:
             sys.exit("Set ANTHROPIC_API_KEY first (or use --render-only).")
         model = os.environ.get("INTUITION_MODEL", DEFAULT_MODEL)

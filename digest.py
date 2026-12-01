@@ -19,7 +19,7 @@ locally.
 
 Environment variables:
   OPENALEX_API_KEY   optional; only for premium OpenAlex accounts (API is free/keyless)
-  ANTHROPIC_API_KEY  optional; if set, generates one-line summaries
+  ANTHROPIC_API_KEY  optional; if set, generates one-line summaries (or keyless sign-in in Actions: claude_auth.py)
   OPENALEX_MAILTO    recommended contact email for the OpenAlex polite pool
   DIGEST_DAYS        look-back window in days (default 4)
   DIGEST_SCOPE       "molecular", "inorganic", or "both" (default both)
