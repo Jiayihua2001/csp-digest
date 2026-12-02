@@ -7,7 +7,12 @@ name: Check Claude sign-in
 #   2. Exchanges that token for Claude access and lists one model (no tokens billed).
 #   3. Probes the paper sources from the runner's IP, since shared runner IPs get 403s.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      diagnose:
+        description: "Also try variants (no service account, bogus rule id, bogus org id) to locate the failing check"
+        type: boolean
+        default: false
 
 permissions:
   id-token: write
@@ -78,3 +83,31 @@ jobs:
             code=$(curl -sS -o /dev/null -w '%{http_code}' -A "csp-digest" --max-time 40 "$u" || echo ERR)
             echo "HTTP $code  $u"
           done
+
+      - name: Diagnose which check fails (variants of the exchange, nothing billed)
+        if: ${{ inputs.diagnose }}
+        run: |
+          pip install --quiet "anthropic>=2.14,<3"
+          python3 - <<'EOF'
+          import json, os, uuid, urllib.request, anthropic
+          def tok():
+              req = urllib.request.Request(os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&audience=https://api.anthropic.com",
+                                           headers={"Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]})
+              return json.loads(urllib.request.urlopen(req, timeout=30).read())["value"]
+          def attempt(label, **kw):
+              cfg = dict(federation_rule_id=os.environ["ANTHROPIC_FEDERATION_RULE_ID"],
+                         organization_id=os.environ["ANTHROPIC_ORGANIZATION_ID"],
+                         service_account_id=os.environ.get("ANTHROPIC_SERVICE_ACCOUNT_ID") or None,
+                         workspace_id=os.environ.get("ANTHROPIC_WORKSPACE_ID") or None)
+              cfg.update(kw)
+              creds = anthropic.WorkloadIdentityCredentials(identity_token_provider=tok, **cfg)
+              try:
+                  anthropic.Anthropic(credentials=creds, max_retries=0).models.list(limit=1)
+                  print(f"VARIANT {label}: OK")
+              except Exception as e:
+                  print(f"VARIANT {label}: {type(e).__name__}: {str(e)[:170]}")
+          attempt("as configured")
+          attempt("without service_account_id", service_account_id=None)
+          attempt("bogus rule id, same org", federation_rule_id="fdrl_01AAAAAAAAAAAAAAAAAAAAAA")
+          attempt("bogus organization id", organization_id=str(uuid.uuid4()))
+          EOF
