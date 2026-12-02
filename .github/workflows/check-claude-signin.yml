@@ -85,7 +85,7 @@ jobs:
           done
 
       - name: Diagnose which check fails (variants of the exchange, nothing billed)
-        if: ${{ inputs.diagnose }}
+        if: ${{ always() && inputs.diagnose }}
         run: |
           pip install --quiet "anthropic>=2.14,<3"
           python3 - <<'EOF'
