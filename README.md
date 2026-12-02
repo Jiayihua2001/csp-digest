@@ -115,22 +115,35 @@ anywhere and nothing expires.
 
 1. In the Claude Console, open **Settings -> Workload identity -> Connect workload -> GitHub Actions**. Enter:
    - repository: `Jiayihua2001/csp-digest`
-   - branch: `main` (the subject becomes `repo:Jiayihua2001/csp-digest:ref:refs/heads/main`)
+   - branch: `main`
    - audience: `https://api.anthropic.com`
    - workspace: the workspace this repo's Claude usage should count against
+
+   Then open the rule the wizard created and set its **subject** to
+   `repo:Jiayihua2001@143349025/csp-digest@1311523287:ref:refs/heads/main`. GitHub gives
+   repositories created after 2026-07-15 an "immutable" subject that carries the owner and
+   repository IDs, the wizard still suggests the old form
+   (`repo:Jiayihua2001/csp-digest:ref:refs/heads/main`), and the match is exact, so with the old
+   form every run fails with `Authentication failed`. The **Check Claude sign-in** workflow
+   (Actions tab) prints the exact subject of this repository's token.
 2. Copy the rule ID (`fdrl_...`) and service account ID (`svac_...`) the wizard shows, and your
    organization ID from **Settings -> Organization**.
 3. In this repo, open **Settings -> Secrets and variables -> Actions -> Variables** and add
    `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID` and `ANTHROPIC_SERVICE_ACCOUNT_ID`
    (plus `ANTHROPIC_WORKSPACE_ID` if the rule covers more than one workspace).
-4. Run **Daily reading digest**. Its log should say
-   `[judge] Claude auth: workload identity federation (GitHub OIDC)`.
+4. Run **Check Claude sign-in** (Actions tab, free): it should print `EXCHANGE OK`. Then
+   **Daily reading digest**'s log says `[judge] Claude auth: workload identity federation (GitHub OIDC)`.
 5. Delete the `ANTHROPIC_API_KEY` secret.
 
 When the variables are set, both workflows install the Claude SDK and ignore any API key
 (`claude_auth.py`). Runs on your laptop keep using `ANTHROPIC_API_KEY`. If the token exchange is
 refused (a 401 that mentions the federation rule), the Console's **Workload identity -> History** tab
-shows which check failed.
+shows which check failed: `match_subject_prefix` means the rule's subject is not the string above;
+no attempt listed at all means `ANTHROPIC_ORGANIZATION_ID` is not this organization's ID.
+
+arXiv sometimes refuses a shared runner IP outright (HTTP 403). The run then waits 30 s and 60 s,
+gives up on arXiv for that run with a warning annotation on the run, and the 14-day window picks the
+missing preprints up the next day.
 
 ## Retuning
 

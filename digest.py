@@ -141,7 +141,7 @@ VOCAB_PAT = (r"\b(lattice energ|space group|Z['\u2032]|asymmetric unit|cocrystal
              r"RMSD|semi-flexible|rigid molecule|stoichiometric)\b")
 
 OPENALEX = "https://api.openalex.org/works"
-ARXIV = "http://export.arxiv.org/api/query"
+ARXIV = "https://export.arxiv.org/api/query"
 CROSSREF = "https://api.crossref.org/works"
 CHEMRXIV_DOI_PREFIX = "10.26434"
 
@@ -150,6 +150,7 @@ CHEMRXIV_DOI_PREFIX = "10.26434"
 # calls (author stats, arXiv enrichment) are skipped so they don't each burn a
 # multi-minute backoff ladder, and Crossref takes over as the article source.
 _OA_DOWN = False
+_ARXIV_DOWN = False   # arXiv refused this runner's IP (HTTP 403); later arXiv queries skip fast
 
 
 # ------------------------------- fetching ---------------------------------
@@ -298,6 +299,26 @@ def fetch_crossref(query, since, kind, issn=None):
     return out
 
 
+def _arxiv_get(url):
+    """GET from the arXiv API. A 403 means arXiv is refusing the shared runner IP for now, so
+    quick retries never help: wait 30 s, then 60 s, and if it is still refused trip the breaker so
+    the remaining arXiv queries skip. The 14-day window picks the preprints up on the next run."""
+    global _ARXIV_DOWN
+    if _ARXIV_DOWN:
+        raise RuntimeError("skipped - arXiv refused this runner's IP earlier in the run")
+    for wait in (30, 60, None):
+        try:
+            return _get(url, tries=2)
+        except Exception as e:  # noqa: BLE001
+            if "403" not in str(e):
+                raise
+            if wait is None:
+                _ARXIV_DOWN = True
+                raise
+            print(f"[warn] arXiv refused the request (HTTP 403) - waiting {wait}s before retrying", file=sys.stderr)
+            time.sleep(wait)
+
+
 def fetch_arxiv(query, since, max_results=25):
     params = {
         "search_query": query,
@@ -307,7 +328,7 @@ def fetch_arxiv(query, since, max_results=25):
         "sortOrder": "descending",
     }
     url = ARXIV + "?" + urllib.parse.urlencode(params)
-    raw = _get(url).decode("utf-8", "replace")
+    raw = _arxiv_get(url).decode("utf-8", "replace")
     out = []
     for entry in re.findall(r"<entry>(.*?)</entry>", raw, re.S):
         aid_m = re.search(r"<id>http://arxiv\.org/abs/([^<]+)</id>", entry)
@@ -960,6 +981,8 @@ def main():
                 time.sleep(0.6)
 
     for q in ARXIV_QUERIES:
+        if _ARXIV_DOWN:
+            break
         try:
             for it in fetch_arxiv(q, since):
                 add(it, "arxiv_id")
@@ -967,10 +990,19 @@ def main():
             print(f"[warn] arXiv '{q}': {e}", file=sys.stderr)
 
     for q in ARXIV_QUERIES_AI4SCI:
+        if _ARXIV_DOWN:
+            break
         try:
             _add_ai4sci(fetch_arxiv(q, since, max_results=ARXIV_AI4SCI_MAX))
         except Exception as e:  # noqa: BLE001
             print(f"[warn] arXiv ai4sci '{q[:50]}...': {e}", file=sys.stderr)
+
+    if _ARXIV_DOWN:
+        # Visible in the run summary (GitHub turns ::warning:: into an annotation), so a thin day
+        # from a blocked runner IP is a flagged day, not a silent one.
+        print("::warning title=arXiv unavailable this run::arXiv refused the runner's IP (HTTP 403); "
+              "preprints missing today are picked up on the next run (14-day window).")
+        print("[warn] arXiv lane unavailable this run (HTTP 403 from the runner IP)", file=sys.stderr)
 
     # A day where EVERY OpenAlex query failed and nothing came from any source
     # is an outage, not a quiet day - fail loudly instead of publishing an
