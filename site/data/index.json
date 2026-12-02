@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-02",
+  "count": 15,
+  "new_count": 8,
+  "read_count": 4,
+  "skim_count": 11,
+  "synthesis": "Read the JACS overprediction paper on sulfa drugs, which tackles why CSP landscapes list far more polymorphs than are observed. Then read the three generative-sampling papers (Pharos, the scalable equilibrium-ensemble sampler, and OMNIA), which push Boltzmann-generator-style sampling toward rare events and transferability. Landmark: Lehman and Stanley on novelty search, relevant to GA diversity.",
+  "landmark": {
+   "id": "doi:10.1162/EVCO_a_00025",
+   "title": "Abandoning Objectives: Evolution Through the Search for Novelty Alone",
+   "url": "https://doi.org/10.1162/evco_a_00025",
+   "lane": "ai4sci",
+   "year": 2010,
+   "area": "search-and-evolution"
+  },
+  "top": [
+   {
+    "title": "Pharos: Learning to Control Rare Events at Scale",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Scalable and Accurate Generative Sampling of Molecular Equilibrium Ensembles",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "OMNIA: Universal Neural Samplers for Atomistic Simulation",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   }
+  ]
+ },
+ {
   "date": "2026-11-25",
   "count": 13,
   "new_count": 0,
