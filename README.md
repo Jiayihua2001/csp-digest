@@ -126,6 +126,16 @@ anywhere and nothing expires.
    (`repo:Jiayihua2001/csp-digest:ref:refs/heads/main`), and the match is exact, so with the old
    form every run fails with `Authentication failed`. The **Check Claude sign-in** workflow
    (Actions tab) prints the exact subject of this repository's token.
+
+   Two more things the wizard gets wrong for this repository, both on the same rule page:
+   - Delete the two **Additional claim conditions** it adds (`repository`, `repository_owner`).
+     It writes them in lowercase, GitHub's token carries `Jiayihua2001/csp-digest` with the
+     capital J, and the match is exact (History reason `match_claim_value_mismatch`). The subject
+     already pins the repository and the branch.
+   - Switch **Enable in all workspaces** off and pick the workspace this repository bills. With
+     the toggle on, every request has to name a workspace (History reason
+     `workspace_id_required`); the alternative is the repository variable
+     `ANTHROPIC_WORKSPACE_ID` set to that workspace's `wrkspc_...` ID.
 2. Copy the rule ID (`fdrl_...`) and service account ID (`svac_...`) the wizard shows, and your
    organization ID from **Settings -> Organization**.
 3. In this repo, open **Settings -> Secrets and variables -> Actions -> Variables** and add
@@ -138,8 +148,10 @@ anywhere and nothing expires.
 When the variables are set, both workflows install the Claude SDK and ignore any API key
 (`claude_auth.py`). Runs on your laptop keep using `ANTHROPIC_API_KEY`. If the token exchange is
 refused (a 401 that mentions the federation rule), the Console's **Workload identity -> History** tab
-shows which check failed: `match_subject_prefix` means the rule's subject is not the string above;
-no attempt listed at all means `ANTHROPIC_ORGANIZATION_ID` is not this organization's ID.
+shows which check failed: `match_subject_prefix` means the rule's subject is not the string above,
+`match_claim_value_mismatch` means the lowercase claim conditions are still on the rule,
+`workspace_id_required` means the rule is enabled in all workspaces; no attempt listed at all means
+`ANTHROPIC_ORGANIZATION_ID` is not this organization's ID.
 
 arXiv sometimes refuses a shared runner IP outright (HTTP 403). The run then waits 30 s and 60 s,
 gives up on arXiv for that run with a warning annotation on the run, and the 14-day window picks the
