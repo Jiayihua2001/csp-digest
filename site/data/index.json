@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-03",
+  "count": 13,
+  "new_count": 0,
+  "read_count": 3,
+  "skim_count": 10,
+  "synthesis": "Three generative-sampling papers are worth reading: Pharos (learned control of rare events), the scalable equilibrium-ensemble generator, and OMNIA's universal neural samplers. Together they mark Boltzmann-generator-style sampling moving toward general use. Landmark: Hansen and Ostermeier's CMA-ES (2001), a useful counterpoint to genetic-algorithm polymorph search.",
+  "landmark": {
+   "id": "doi:10.1162/106365601750190398",
+   "title": "Completely Derandomized Self-Adaptation in Evolution Strategies",
+   "url": "https://doi.org/10.1162/106365601750190398",
+   "lane": "ai4sci",
+   "year": 2001,
+   "area": "search-and-evolution"
+  },
+  "top": [
+   {
+    "title": "Pharos: Learning to Control Rare Events at Scale",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Scalable and Accurate Generative Sampling of Molecular Equilibrium Ensembles",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "OMNIA: Universal Neural Samplers for Atomistic Simulation",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   }
+  ]
+ },
+ {
   "date": "2026-12-02",
   "count": 15,
   "new_count": 8,
