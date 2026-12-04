@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-04",
+  "count": 13,
+  "new_count": 1,
+  "read_count": 2,
+  "skim_count": 11,
+  "synthesis": "Two Boltzmann-generator-tier papers merit a full read: scalable generative sampling of molecular equilibrium ensembles and OMNIA's universal neural samplers. Skim the normalizing-flow anharmonic lattice free energies for molecular crystals, which bears directly on polymorph ranking. Landmark: Lipman et al., Flow Matching (2022).",
+  "landmark": {
+   "id": "arxiv:2210.02747",
+   "title": "Flow Matching for Generative Modeling",
+   "url": "https://arxiv.org/abs/2210.02747",
+   "lane": "ai4sci",
+   "year": 2022,
+   "area": "generative-theory"
+  },
+  "top": [
+   {
+    "title": "Scalable and Accurate Generative Sampling of Molecular Equilibrium Ensembles",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "OMNIA: Universal Neural Samplers for Atomistic Simulation",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Learning free energy across a differentiable temperature range by deep generative modeling",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-03",
   "count": 13,
   "new_count": 0,

@@ -1,54 +1,6 @@
 [
  {
   "src": "arXiv",
-  "title": "Pharos: Learning to Control Rare Events at Scale",
-  "date": "2026-11-19",
-  "arxiv_id": "2611.26765v1",
-  "url": "https://arxiv.org/abs/2611.26765v1",
-  "authors": [
-   "Jiajun He",
-   "Jacky Chen",
-   "Weiliang Luo"
-  ],
-  "authors_all": [
-   "Jiajun He",
-   "Jacky Chen",
-   "Weiliang Luo",
-   "Heather Kulik",
-   "David R. Koes",
-   "Carles Domingo-Enrich",
-   "Yuanqi Du"
-  ],
-  "venue": "arXiv",
-  "abstract": "Rare events drive transformations across physics, chemistry and biology, yet predicting their mechanisms and rates remains a fundamental challenge. Here we introduce Pharos, a framework that learns to make rare transitions accessible while predicting how frequently they occur under physical dynamics. Through stochastic optimal control, Pharos jointly learns the probability of completing a transition and how to steer simulations toward it, allowing sampling and learning to improve one another. Across biomolecular benchmarks, Pharos learns accurate transition probabilities with order-of-magnitude gains in convergence speed over previous algorithms. It transfers across ion assembly systems in explicit solvent while maintaining accurate reaction rate predictions, scales to host-guest binding systems that span millisecond timescales, and enables chemical reaction studies with a computationally demanding machine learning interatomic potential. By combining efficient sampling, quantitative kinetics, and transferability, Pharos opens a route toward foundation models of rare event mechanisms and rates across molecular systems.",
-  "matched": [
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
-  ],
-  "ai4sci": true,
-  "tags": [
-   "ML-potential",
-   "benchmark"
-  ],
-  "relevance": 80,
-  "significance": 80,
-  "score": 80,
-  "verdict": "read",
-  "lane": "ai4sci",
-  "rubric": {
-   "q1": 4,
-   "q2": 4,
-   "q3": 4,
-   "low_quality": false,
-   "why": "Strong group, concrete multi-system validation of committor-plus-control learning; a foundational-leaning rare-event method relevant to polymorph transitions and nucleation kinetics.",
-   "stage": "judge",
-   "verdict": "read"
-  },
-  "summary": "Stochastic optimal control framework jointly learning committor (transition probability) and steering bias, yielding rate predictions, transfer across ion-assembly systems, millisecond host-guest binding, and MLIP reaction studies.",
-  "first_seen": "2026-11-23",
-  "is_new": false
- },
- {
-  "src": "arXiv",
   "title": "Scalable and Accurate Generative Sampling of Molecular Equilibrium Ensembles",
   "date": "2026-11-23",
   "arxiv_id": "2611.35022v1",
@@ -184,6 +136,52 @@
   "summary": "Temperature-conditioned normalizing-flow mapping for targeted free energy perturbation, trained data-free on energies, giving free energies continuously and differentiably across temperature for molecules, periodic solids, and reactions.",
   "first_seen": "2026-11-24",
   "is_new": false
+ },
+ {
+  "src": "arXiv",
+  "title": "Anharmonic Lattice Free Energies of Molecular Crystals from Normalizing Flows and Fine-Tuned Machine Learning Interatomic Potentials",
+  "date": "2026-12-03",
+  "arxiv_id": "2612.05888v1",
+  "url": "https://arxiv.org/abs/2612.05888v1",
+  "authors": [
+   "Harveen Kaur",
+   "Edgar Olehnovics",
+   "Venkat Kapil"
+  ],
+  "authors_all": [
+   "Harveen Kaur",
+   "Edgar Olehnovics",
+   "Venkat Kapil",
+   "Matteo Salvalaglio"
+  ],
+  "venue": "arXiv",
+  "abstract": "Predicting thermodynamic stability of molecular crystals requires accurate free energy calculations where both the energetic and entropic contributions are estimated from first-principles-derived anharmonic potential energy surfaces. Traditionally, thermodynamic integration-based approaches are used for free energy estimation, but the need for multiple intermediate states to achieve sufficient configurational overlap between consecutive states under free energy perturbation makes these approaches computationally expensive, even for simulations using (fine-tuned) foundation machine learning interatomic potentials. In this work, we apply normalizing flows in combination with fine-tuned machine learning interatomic potentials to estimate first-principles-quality anharmonic free energy in a computationally efficient single-shot manner. We use fine-tuned MACE-MP0-b3 foundation models at the vdW-DF2 level to sample potential energy surfaces via classical NVT simulations, thereby including anharmonic energetic contributions. Samples from molecular dynamics were then used to train normalizing-flow models to obtain anharmonic entropic contributions. Anharmonic lattice free energies calculat",
+  "matched": [
+   "abs:\"molecular crystal\" AND abs:polymorph",
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+  ],
+  "tags": [
+   "generative-model",
+   "ML-potential",
+   "free-energy"
+  ],
+  "relevance": 80,
+  "significance": 60,
+  "score": 66,
+  "verdict": "skim",
+  "lane": "mcsp",
+  "rubric": {
+   "q1": 3,
+   "q2": 4,
+   "q3": 3,
+   "low_quality": false,
+   "why": "Directly relevant to polymorph free-energy ranking with Boltzmann-generator-style flows, but mostly an application combining existing tools; validation scope unclear from truncated abstract.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Combines normalizing flows trained on fine-tuned MACE MD samples to estimate anharmonic lattice free energies of molecular crystals in a single shot, replacing multi-window thermodynamic integration.",
+  "first_seen": "2026-12-04",
+  "is_new": true
  },
  {
   "src": "arXiv",
