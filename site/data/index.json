@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-05",
+  "count": 12,
+  "new_count": 0,
+  "read_count": 2,
+  "skim_count": 10,
+  "synthesis": "Two Boltzmann-generator-tier reads: scalable generative sampling of molecular equilibrium ensembles, and OMNIA's universal neural samplers for atomistic simulation. The normalizing-flow anharmonic lattice free energy paper is worth a skim for polymorph ranking. Landmark: Rectified Flow (2022), foundational to flow matching.",
+  "landmark": {
+   "id": "arxiv:2209.03003",
+   "title": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
+   "url": "https://arxiv.org/abs/2209.03003",
+   "lane": "ai4sci",
+   "year": 2022,
+   "area": "generative-theory"
+  },
+  "top": [
+   {
+    "title": "Scalable and Accurate Generative Sampling of Molecular Equilibrium Ensembles",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "OMNIA: Universal Neural Samplers for Atomistic Simulation",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Learning free energy across a differentiable temperature range by deep generative modeling",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-04",
   "count": 13,
   "new_count": 1,

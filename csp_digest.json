@@ -157,8 +157,8 @@
   "venue": "arXiv",
   "abstract": "Predicting thermodynamic stability of molecular crystals requires accurate free energy calculations where both the energetic and entropic contributions are estimated from first-principles-derived anharmonic potential energy surfaces. Traditionally, thermodynamic integration-based approaches are used for free energy estimation, but the need for multiple intermediate states to achieve sufficient configurational overlap between consecutive states under free energy perturbation makes these approaches computationally expensive, even for simulations using (fine-tuned) foundation machine learning interatomic potentials. In this work, we apply normalizing flows in combination with fine-tuned machine learning interatomic potentials to estimate first-principles-quality anharmonic free energy in a computationally efficient single-shot manner. We use fine-tuned MACE-MP0-b3 foundation models at the vdW-DF2 level to sample potential energy surfaces via classical NVT simulations, thereby including anharmonic energetic contributions. Samples from molecular dynamics were then used to train normalizing-flow models to obtain anharmonic entropic contributions. Anharmonic lattice free energies calculat",
   "matched": [
-   "abs:\"molecular crystal\" AND abs:polymorph",
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+   "abs:\"molecular crystal\" AND abs:polymorph"
   ],
   "tags": [
    "generative-model",
@@ -181,7 +181,7 @@
   },
   "summary": "Combines normalizing flows trained on fine-tuned MACE MD samples to estimate anharmonic lattice free energies of molecular crystals in a single shot, replacing multi-window thermodynamic integration.",
   "first_seen": "2026-12-04",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "arXiv",
@@ -399,65 +399,6 @@
   },
   "summary": "Treats sampler noise amplitude as a control variable for frozen diffusion models with drift compensation; optimal-control Gaussian analysis; shifts Boltz-2 conformational ensembles toward MD distributions without retraining.",
   "first_seen": "2026-12-02",
-  "is_new": false
- },
- {
-  "src": "journal",
-  "title": "System of agentic AI for the discovery of metal\u2013organic frameworks",
-  "date": "2026-11-20",
-  "doi": "10.1038/s43588-026-01058-x",
-  "authors": [
-   "Th\u00e9o Jaffrelot Inizan",
-   "Sherry Yang",
-   "Aaron Kaplan"
-  ],
-  "authors_all": [
-   "Th\u00e9o Jaffrelot Inizan",
-   "Sherry Yang",
-   "Aaron Kaplan",
-   "Yen-hsu Lin",
-   "Jian Yin",
-   "Saber Mirzaei",
-   "Mona Abdelgaid",
-   "Ali H. Alawadhi",
-   "KwangHwan Cho",
-   "Zhiling Zheng",
-   "Ekin Dogus Cubuk",
-   "Christian Borgs",
-   "Jennifer T. Chayes",
-   "Kristin A. Persson",
-   "Omar M. Yaghi"
-  ],
-  "corresponding": [
-   "Omar M. Yaghi"
-  ],
-  "cited_by": 0,
-  "venue": "Nature Computational Science",
-  "abstract": "Abstract Generative models and machine learning promise accelerated material discovery in metal\u2013organic frameworks (MOFs) for CO 2 capture and water harvesting, but face substantial challenges in navigating vast chemical spaces while ensuring synthesizability. Here we present MOFGen, a system of agentic artificial intelligence (AI) comprising interconnected agents: a large language model that proposes MOF compositions, a diffusion model that generates crystal structures, quantum mechanical agents that optimize and filter candidates, and synthetic-feasibility agents guided by expert rules and machine learning. Trained on a broad set of experimentally reported MOFs and computational databases, MOFGen generated hundreds of thousands of MOF structures and synthesizable organic linkers. The uniqueness of our approach lies in its ability to generate large MOF structures with atomic precision, beyond the scale of conventional generative models limited to tens of atoms. This approach was validated through high-throughput experiments and the successful synthesis of four \u2018AI-dreamt\u2019 MOFs.",
-  "matched": [
-   ""
-  ],
-  "ai4sci": true,
-  "tags": [
-   "generative-model",
-   "ML-potential"
-  ],
-  "relevance": 60,
-  "significance": 60,
-  "score": 56,
-  "verdict": "skim",
-  "lane": "ai4sci",
-  "rubric": {
-   "q1": 3,
-   "q2": 3,
-   "q3": 2,
-   "low_quality": false,
-   "why": "Experimental validation of generative crystal design is notable, but it is a system integration of existing components with no new theory; loosely relevant to crystal generation.",
-   "stage": "judge",
-   "verdict": "skim"
-  },
-  "summary": "Multi-agent pipeline (LLM composition proposer, diffusion structure generator, DFT filtering, synthesizability agents) generating large MOF crystal structures; four AI-generated MOFs experimentally synthesized.",
-  "first_seen": "2026-11-20",
   "is_new": false
  },
  {

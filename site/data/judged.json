@@ -720,6 +720,15 @@
 "verdict": "skip",
 "why": "Learned chaotic dynamics emulator with boundedness constraints; outside MCSP and not a landmark AI-for-science method."
 },
+"10.1073/pnas.2536588123": {
+"date": "2026-12-05",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Generative AI for particle transport in nuclear engineering; unrelated to MCSP and not a landmark AI-for-science result"
+},
 "10.1073/pnas.2603996123": {
 "date": "2026-11-24",
 "lane": "ai4sci",
@@ -1003,6 +1012,15 @@
 "v": "2026-10-26.1",
 "verdict": "skip",
 "why": "Genomics nucleotide foundation model; unrelated to MCSP and not a landmark AI-for-science result"
+},
+"10.1126/sciadv.aej3160": {
+"date": "2026-12-05",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Experimental spintronic device for neuromorphic hardware; unrelated to MCSP or AI-for-science landmarks."
 },
 "10.1126/sciadv.aej5555": {
 "date": "2026-11-19",
