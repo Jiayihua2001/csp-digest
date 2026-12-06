@@ -93,52 +93,6 @@
  },
  {
   "src": "arXiv",
-  "title": "Learning free energy across a differentiable temperature range by deep generative modeling",
-  "date": "2026-11-21",
-  "arxiv_id": "2611.28810v1",
-  "url": "https://arxiv.org/abs/2611.28810v1",
-  "authors": [
-   "Yaowen Zhang",
-   "Chen Chen",
-   "Wanyu Lin"
-  ],
-  "authors_all": [
-   "Yaowen Zhang",
-   "Chen Chen",
-   "Wanyu Lin",
-   "Shuo-Hui Li",
-   "Ding Pan"
-  ],
-  "venue": "arXiv",
-  "abstract": "Free energy governs the directionality, stability, and temperature sensitivity of physical, chemical, and biological transformations. Conventional free energy calculations, such as thermodynamic integration and free energy perturbation, often have to be performed at individual temperatures and are limited by the high cost of sampling an extensive set of thermodynamic states. Here, we introduce learned temperature-differentiable free energy perturbation (TD-FEP), a deep generative framework that learns a temperature-conditioned, invertible mapping between reference and target systems through data-free, energy-based optimization. TD-FEP thereby unifies one-shot state generation and free energy calculation across a continuous temperature range. We validated TD-FEP across a broad range of applications, including isolated molecules, periodic materials, and chemical reactions.",
-  "matched": [
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
-  ],
-  "ai4sci": true,
-  "tags": [
-   "generative-model",
-   "free-energy"
-  ],
-  "relevance": 80,
-  "significance": 60,
-  "score": 66,
-  "verdict": "skim",
-  "lane": "ai4sci",
-  "rubric": {
-   "q1": 3,
-   "q2": 4,
-   "q3": 3,
-   "low_quality": false,
-   "why": "Boltzmann-generator extension directly relevant to finite-temperature polymorph ranking; promising idea, but the abstract gives no quantitative accuracy or cost comparisons.",
-   "stage": "judge",
-   "verdict": "skim"
-  },
-  "summary": "Temperature-conditioned normalizing-flow mapping for targeted free energy perturbation, trained data-free on energies, giving free energies continuously and differentiably across temperature for molecules, periodic solids, and reactions.",
-  "first_seen": "2026-11-24",
-  "is_new": false
- },
- {
-  "src": "arXiv",
   "title": "Anharmonic Lattice Free Energies of Molecular Crystals from Normalizing Flows and Fine-Tuned Machine Learning Interatomic Potentials",
   "date": "2026-12-03",
   "arxiv_id": "2612.05888v1",
@@ -157,8 +111,8 @@
   "venue": "arXiv",
   "abstract": "Predicting thermodynamic stability of molecular crystals requires accurate free energy calculations where both the energetic and entropic contributions are estimated from first-principles-derived anharmonic potential energy surfaces. Traditionally, thermodynamic integration-based approaches are used for free energy estimation, but the need for multiple intermediate states to achieve sufficient configurational overlap between consecutive states under free energy perturbation makes these approaches computationally expensive, even for simulations using (fine-tuned) foundation machine learning interatomic potentials. In this work, we apply normalizing flows in combination with fine-tuned machine learning interatomic potentials to estimate first-principles-quality anharmonic free energy in a computationally efficient single-shot manner. We use fine-tuned MACE-MP0-b3 foundation models at the vdW-DF2 level to sample potential energy surfaces via classical NVT simulations, thereby including anharmonic energetic contributions. Samples from molecular dynamics were then used to train normalizing-flow models to obtain anharmonic entropic contributions. Anharmonic lattice free energies calculat",
   "matched": [
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
-   "abs:\"molecular crystal\" AND abs:polymorph"
+   "abs:\"molecular crystal\" AND abs:polymorph",
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
   ],
   "tags": [
    "generative-model",

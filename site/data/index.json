@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-06",
+  "count": 11,
+  "new_count": 0,
+  "read_count": 2,
+  "skim_count": 9,
+  "synthesis": "Two Boltzmann-generator papers merit a full read: scalable generative sampling of molecular equilibrium ensembles and OMNIA's universal neural samplers, both pushing learned samplers toward transferable atomistic thermodynamics. Skim the normalizing-flow anharmonic lattice free energies paper, directly relevant to polymorph ranking. Landmark: Equivariant Diffusion (EDM).",
+  "landmark": {
+   "id": "arxiv:2203.17003",
+   "title": "Equivariant Diffusion for Molecule Generation in 3D",
+   "url": "https://arxiv.org/abs/2203.17003",
+   "lane": "ai4sci",
+   "year": 2022,
+   "area": "materials-discovery"
+  },
+  "top": [
+   {
+    "title": "Scalable and Accurate Generative Sampling of Molecular Equilibrium Ensembles",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "OMNIA: Universal Neural Samplers for Atomistic Simulation",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Anharmonic Lattice Free Energies of Molecular Crystals from Normalizing Flows and Fine-Tuned Machine Learning Interatomic Potentials",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-05",
   "count": 12,
   "new_count": 0,
