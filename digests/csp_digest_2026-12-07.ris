@@ -1,0 +1,29 @@
+TY  - GEN
+TI  - Scalable and Accurate Generative Sampling of Molecular Equilibrium Ensembles
+AU  - Jiajun He
+AU  - Denis Blessing
+AU  - Yuanqi Du
+DA  - 2026/11/23
+PY  - 2026
+JO  - arXiv
+UR  - https://arxiv.org/abs/2611.35022v1
+AB  - Sampling equilibrium ensembles is central to predicting molecular behavior and thermodynamic properties, yet becomes increasingly difficult as systems grow. Generative models offer a promising route to accelerating these calculations, but scaling them while retaining reliable statistical estimates remains a major challenge. Here we introduce Archimedes, a multiscale diffusion framework that uses physical hierarchies to generate molecular configurations from coarse to fine while retaining evaluable path probabilities for statistical correction. The framework enables physically realistic all-atom protein generation beyond 1,000 atoms and supports highly accurate free energy calculations for solvent dielectric change, host-guest binding and protein mutation. Archimedes also enables establishing transferable neural samplers that train primarily from molecular energies and transfer to unseen peptide sequences. Beyond biomolecules, the spatial hierarchy transfers to CO$_2$ boxes containing eight times as many molecules as in training and reproduces both the local structure of molten and glassy Cu-Zr and the reduced free energy difference between them. Together, these results establish ph
+KW  - CSP
+KW  - generative-model
+KW  - free-energy
+ER  - 
+
+TY  - GEN
+TI  - OMNIA: Universal Neural Samplers for Atomistic Simulation
+AU  - Mouyang Cheng
+AU  - Denis Blessing
+AU  - Jiajun He
+DA  - 2026/11/28
+PY  - 2026
+JO  - arXiv
+UR  - https://arxiv.org/abs/2611.39058v1
+AB  - A central goal of atomistic simulation is to predict the equilibrium behavior of materials by sampling thermodynamic ensembles. Yet large free energy barriers can prevent conventional simulations from exploring relevant configurations and determining their equilibrium probabilities. Here we introduce OMNIA, a universal neural framework for equilibrium sampling across thermodynamic ensembles. By combining conditional sampling with thermodynamic weights, OMNIA unifies ensembles with fixed or fluctuating volume, composition and particle number, encompassing $NVT$, $NPT$, $ΔμNPT$ and $μVT$. OMNIA learns diffusion processes that transport samples from simple prior distributions to the target ensemble. The associated path weights enable the estimation of thermodynamic properties, including free energy, as well as conditional steering at inference time. Applied to oxide glasses, polymorphs of SiO$_2$ and Ti, Cu-Ag and Cu-Ni alloys, hydrogen adsorption and absorption on Pt(111) and Pd(111), and sodium storage in hard carbon, OMNIA reproduces structural distributions, free energy landscapes, phase equilibria and particle uptake, while amortizing sampling across compositions, thermodynamic c
+KW  - CSP
+KW  - free-energy
+KW  - polymorphism
+ER  - 

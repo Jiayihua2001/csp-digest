@@ -139,50 +139,6 @@
  },
  {
   "src": "arXiv",
-  "title": "Reward Tilting via Semantic Noising",
-  "date": "2026-11-22",
-  "arxiv_id": "2611.29318v1",
-  "url": "https://arxiv.org/abs/2611.29318v1",
-  "authors": [
-   "Rafa\u0142 Karczewski",
-   "Peter Blohm",
-   "Markus Heinonen"
-  ],
-  "authors_all": [
-   "Rafa\u0142 Karczewski",
-   "Peter Blohm",
-   "Markus Heinonen",
-   "Vikas Garg"
-  ],
-  "venue": "arXiv",
-  "abstract": "Steering a generative model toward a desired property typically requires separate fine-tuning for each reward or additional computation during sampling. We propose semantic noising, which conditions generation on a noisy semantic representation of the data. The resulting posteriors correspond to exponential tilts by linear-quadratic rewards in semantic space, allowing a single model to support objectives and strengths chosen after training. A conditional generator can be trained to approximate these posteriors directly, while models that generate semantic representations by diffusion provide analytic tilted denoisers for the same family of rewards. We illustrate semantic noising in three settings. An autoregressive molecular generator trained with semantic noising controls properties individually and jointly, with a better reward--KL trade-off than property-conditioned models. On ImageNet, a joint diffusion model of images and their CLIP embeddings achieves FID comparable to REG, and tilting it toward a higher aesthetic score matches the best of 16 samples at the cost of a single sample. Finally, pretrained factorized models such as Kandinsky 2.2 support the same tilts without retr",
-  "matched": [
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
-  ],
-  "ai4sci": true,
-  "tags": [
-   "generative-model"
-  ],
-  "relevance": 60,
-  "significance": 60,
-  "score": 60,
-  "verdict": "skim",
-  "lane": "ai4sci",
-  "rubric": {
-   "q1": 3,
-   "q2": 3,
-   "q3": 3,
-   "low_quality": false,
-   "why": "A clean theoretical link between noisy conditioning and reward tilting, with molecule and ImageNet evidence; a useful steering technique, but not landmark-level and not MCSP.",
-   "stage": "judge",
-   "verdict": "skim"
-  },
-  "summary": "Conditioning generators on Gaussian-noised semantic embeddings yields posteriors equal to exponential tilts by linear-quadratic rewards, enabling post-hoc reward steering without per-reward fine-tuning or extra sampling cost.",
-  "first_seen": "2026-11-24",
-  "is_new": false
- },
- {
-  "src": "arXiv",
   "title": "What Do Co-Folding Models Learn? Insights from Enhanced Transition Path Sampling",
   "date": "2026-11-23",
   "arxiv_id": "2611.30062v1",
@@ -219,52 +175,6 @@
   },
   "summary": "Treats diffusion denoising trajectories as paths and runs transition path sampling MCMC with enhanced sampling to probe Boltz-2's learned conformational ensemble, revealing physics plus memorization bias.",
   "first_seen": "2026-11-24",
-  "is_new": false
- },
- {
-  "src": "arXiv",
-  "title": "Bayesian reconstruction of quantum free energies from path-integral molecular dynamics",
-  "date": "2026-11-26",
-  "arxiv_id": "2611.36489v1",
-  "url": "https://arxiv.org/abs/2611.36489v1",
-  "authors": [
-   "Alexander V. Shapeev",
-   "Ivan S. Novikov",
-   "Ekaterina Spirande"
-  ],
-  "authors_all": [
-   "Alexander V. Shapeev",
-   "Ivan S. Novikov",
-   "Ekaterina Spirande",
-   "Andrei Kolmakov",
-   "Nikita Rybin"
-  ],
-  "venue": "arXiv",
-  "abstract": "Predicting the relative stability of molecular crystals requires free energies that account for nuclear quantum motion and anharmonicity. We present a Gaussian-process method that combines path-integral molecular dynamics, phonon calculations, and physical constraints to reconstruct Gibbs free-energy differences. The method enables extrapolation to the quantum and thermodynamic limits and to zero integration time step, quantifies uncertainty, and guides further simulations through active learning. We demonstrate the method for two benzene phases using a machine-learned interatomic potential. The reconstructed free-energy advantage of the orthorhombic phase decreases from $18.18\\pm0.60$ meV per molecule at zero temperature to $15.32\\pm0.67$ meV per molecule at 200 K ($1\u03c3$ uncertainties). Harmonic and quantum-corrected classical approximations underestimate the reconstructed gap, demonstrating the importance of treating anharmonicity and quantum motion together, including their coupling.",
-  "matched": [
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
-  ],
-  "ai4sci": true,
-  "tags": [
-   "ML-potential",
-   "free-energy"
-  ],
-  "relevance": 60,
-  "significance": 60,
-  "score": 60,
-  "verdict": "skim",
-  "lane": "mcsp",
-  "rubric": {
-   "q1": 3,
-   "q2": 3,
-   "q3": 3,
-   "low_quality": false,
-   "why": "Directly relevant to polymorph free-energy ranking beyond the harmonic approximation, but it is a methodological refinement with a single-system demo, not a breakthrough.",
-   "stage": "judge",
-   "verdict": "skim"
-  },
-  "summary": "Gaussian-process reconstruction of quantum anharmonic Gibbs free-energy differences from PIMD plus phonons, extrapolating bead number, size, timestep with uncertainty and active learning; demonstrated on benzene polymorphs.",
-  "first_seen": "2026-12-02",
   "is_new": false
  },
  {

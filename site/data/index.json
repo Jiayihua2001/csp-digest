@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-07",
+  "count": 9,
+  "new_count": 0,
+  "read_count": 2,
+  "skim_count": 7,
+  "synthesis": "Two reads, both Boltzmann-generator tier: scalable generative sampling of molecular equilibrium ensembles, and OMNIA's universal neural samplers for atomistic simulation. Skim the normalizing-flow anharmonic lattice free energies paper, which bears directly on polymorph ranking. The landmark is CDVAE (2021), the root of MatterGen-style crystal generation.",
+  "landmark": {
+   "id": "arxiv:2110.06197",
+   "title": "Crystal Diffusion Variational Autoencoder for Periodic Material Generation",
+   "url": "https://arxiv.org/abs/2110.06197",
+   "lane": "ai4sci",
+   "year": 2021,
+   "area": "materials-discovery"
+  },
+  "top": [
+   {
+    "title": "Scalable and Accurate Generative Sampling of Molecular Equilibrium Ensembles",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "OMNIA: Universal Neural Samplers for Atomistic Simulation",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Anharmonic Lattice Free Energies of Molecular Crystals from Normalizing Flows and Fine-Tuned Machine Learning Interatomic Potentials",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-06",
   "count": 11,
   "new_count": 0,
