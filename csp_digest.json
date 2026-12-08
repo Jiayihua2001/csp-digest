@@ -1,51 +1,6 @@
 [
  {
   "src": "arXiv",
-  "title": "Scalable and Accurate Generative Sampling of Molecular Equilibrium Ensembles",
-  "date": "2026-11-23",
-  "arxiv_id": "2611.35022v1",
-  "url": "https://arxiv.org/abs/2611.35022v1",
-  "authors": [
-   "Jiajun He",
-   "Denis Blessing",
-   "Yuanqi Du"
-  ],
-  "authors_all": [
-   "Jiajun He",
-   "Denis Blessing",
-   "Yuanqi Du",
-   "Carles Domingo-Enrich"
-  ],
-  "venue": "arXiv",
-  "abstract": "Sampling equilibrium ensembles is central to predicting molecular behavior and thermodynamic properties, yet becomes increasingly difficult as systems grow. Generative models offer a promising route to accelerating these calculations, but scaling them while retaining reliable statistical estimates remains a major challenge. Here we introduce Archimedes, a multiscale diffusion framework that uses physical hierarchies to generate molecular configurations from coarse to fine while retaining evaluable path probabilities for statistical correction. The framework enables physically realistic all-atom protein generation beyond 1,000 atoms and supports highly accurate free energy calculations for solvent dielectric change, host-guest binding and protein mutation. Archimedes also enables establishing transferable neural samplers that train primarily from molecular energies and transfer to unseen peptide sequences. Beyond biomolecules, the spatial hierarchy transfers to CO$_2$ boxes containing eight times as many molecules as in training and reproduces both the local structure of molten and glassy Cu-Zr and the reduced free energy difference between them. Together, these results establish ph",
-  "matched": [
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
-  ],
-  "ai4sci": true,
-  "tags": [
-   "generative-model",
-   "free-energy"
-  ],
-  "relevance": 80,
-  "significance": 80,
-  "score": 80,
-  "verdict": "read",
-  "lane": "ai4sci",
-  "rubric": {
-   "q1": 4,
-   "q2": 4,
-   "q3": 4,
-   "low_quality": false,
-   "why": "Boltzmann-generator-tier advance addressing scalability with exact reweighting, by strong sampling researchers; molecular-box scaling is relevant to crystal free energies.",
-   "stage": "judge",
-   "verdict": "read"
-  },
-  "summary": "Multiscale coarse-to-fine diffusion sampler with evaluable path probabilities, enabling importance-reweighted free energies, energy-trained transferable samplers, and scaling to more than 1,000-atom proteins, molecular liquids, and alloys.",
-  "first_seen": "2026-12-02",
-  "is_new": false
- },
- {
-  "src": "arXiv",
   "title": "OMNIA: Universal Neural Samplers for Atomistic Simulation",
   "date": "2026-11-28",
   "arxiv_id": "2611.39058v1",
@@ -111,8 +66,8 @@
   "venue": "arXiv",
   "abstract": "Predicting thermodynamic stability of molecular crystals requires accurate free energy calculations where both the energetic and entropic contributions are estimated from first-principles-derived anharmonic potential energy surfaces. Traditionally, thermodynamic integration-based approaches are used for free energy estimation, but the need for multiple intermediate states to achieve sufficient configurational overlap between consecutive states under free energy perturbation makes these approaches computationally expensive, even for simulations using (fine-tuned) foundation machine learning interatomic potentials. In this work, we apply normalizing flows in combination with fine-tuned machine learning interatomic potentials to estimate first-principles-quality anharmonic free energy in a computationally efficient single-shot manner. We use fine-tuned MACE-MP0-b3 foundation models at the vdW-DF2 level to sample potential energy surfaces via classical NVT simulations, thereby including anharmonic energetic contributions. Samples from molecular dynamics were then used to train normalizing-flow models to obtain anharmonic entropic contributions. Anharmonic lattice free energies calculat",
   "matched": [
-   "abs:\"molecular crystal\" AND abs:polymorph",
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+   "abs:\"molecular crystal\" AND abs:polymorph"
   ],
   "tags": [
    "generative-model",
@@ -135,93 +90,6 @@
   },
   "summary": "Combines normalizing flows trained on fine-tuned MACE MD samples to estimate anharmonic lattice free energies of molecular crystals in a single shot, replacing multi-window thermodynamic integration.",
   "first_seen": "2026-12-04",
-  "is_new": false
- },
- {
-  "src": "arXiv",
-  "title": "What Do Co-Folding Models Learn? Insights from Enhanced Transition Path Sampling",
-  "date": "2026-11-23",
-  "arxiv_id": "2611.30062v1",
-  "url": "https://arxiv.org/abs/2611.30062v1",
-  "authors": [
-   "Muhammad R. Hasyim"
-  ],
-  "authors_all": [
-   "Muhammad R. Hasyim"
-  ],
-  "venue": "arXiv",
-  "abstract": "Co-folding models are diffusion-based generative models that sample biomolecular complexes from distributions learned on a large corpus of experimental data. Although these models are powerful for structure prediction, it remains unclear whether the conformational ensembles they learn resemble physically meaningful statistical ensembles. To understand what these models learn, we introduce transition path sampling (TPS), which uses Markov chain Monte Carlo over denoising trajectories to sample the learned distribution. Because its Monte Carlo trajectories resemble biomolecular dynamics, TPS couples directly with enhanced-sampling techniques to recover the full conformational ensemble. Applied to Boltz-2, enhanced TPS reveals physical conformational changes biased toward crystal-like states near the training data, indicating both learned physics and memorization. These results suggest new ways to evaluate and improve co-folding models by jointly assessing structural recovery, proximity to training data, and conformational ensembles.",
-  "matched": [
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
-  ],
-  "ai4sci": true,
-  "tags": [
-   "generative-model",
-   "conformational"
-  ],
-  "relevance": 60,
-  "significance": 60,
-  "score": 60,
-  "verdict": "skim",
-  "lane": "ai4sci",
-  "rubric": {
-   "q1": 3,
-   "q2": 3,
-   "q3": 3,
-   "low_quality": false,
-   "why": "Interesting conceptual probe linking diffusion generative models to statistical mechanics sampling, but single-author analysis of one model; modest relevance to MCSP.",
-   "stage": "judge",
-   "verdict": "skim"
-  },
-  "summary": "Treats diffusion denoising trajectories as paths and runs transition path sampling MCMC with enhanced sampling to probe Boltz-2's learned conformational ensemble, revealing physics plus memorization bias.",
-  "first_seen": "2026-11-24",
-  "is_new": false
- },
- {
-  "src": "arXiv",
-  "title": "Linking information entropy to atomistic thermodynamics by dynamically coarse-graining graph latent representations",
-  "date": "2026-11-29",
-  "arxiv_id": "2611.39626v1",
-  "url": "https://arxiv.org/abs/2611.39626v1",
-  "authors": [
-   "Mengyi Chen",
-   "Xintian Wang",
-   "Zihan Zhang"
-  ],
-  "authors_all": [
-   "Mengyi Chen",
-   "Xintian Wang",
-   "Zihan Zhang",
-   "Qianxiao Li",
-   "Peichen Zhong"
-  ],
-  "venue": "arXiv",
-  "abstract": "Predicting phase stability, transition temperatures, and polymorphic transformations requires accurate entropy and free-energy estimation. The thermodynamic entropy separates by timescale into electronic, vibrational and configurational parts, and the configurational part, set by slow hops between metastable configurations, remains the main computational bottleneck. Information entropy, by contrast, is easy to compute for any probability distribution over a set of states, but acquires a thermodynamic meaning only when the states are separated by slow hops. Here we introduce EntroVAMP, a site-free approach for computing entropy that learns coarse-grained atomic states from the slow motions in a molecular dynamics trajectory. A graph neural network encodes each atomic environment and is trained with the variational approach for Markov processes to find the metastable states that persist over time. The configurational entropy is then computed as the information entropy of these states, conditioned on the states of neighboring atoms. EntroVAMP reproduces the calorimetric transition entropy of the superionic conductor AgI and, combined with thermodynamic integration, recovers the polymo",
-  "matched": [
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
-  ],
-  "ai4sci": true,
-  "tags": [
-   "generative-model",
-   "free-energy",
-   "polymorphism"
-  ],
-  "relevance": 60,
-  "significance": 60,
-  "score": 60,
-  "verdict": "skim",
-  "lane": "ai4sci",
-  "rubric": {
-   "q1": 3,
-   "q2": 3,
-   "q3": 3,
-   "low_quality": false,
-   "why": "Principled link between VAMP-based coarse-graining and configurational entropy, relevant to polymorph free energies, but it is demonstrated on inorganic systems with limited validation.",
-   "stage": "judge",
-   "verdict": "skim"
-  },
-  "summary": "Uses a GNN trained with VAMP on MD trajectories to learn metastable per-atom coarse states; configurational entropy is computed as conditional information entropy, validated on AgI transition entropy.",
-  "first_seen": "2026-12-02",
   "is_new": false
  },
  {
@@ -398,5 +266,137 @@
   "summary": "Equivariant model trained on 18k DFT-experiment structure pairs predicts interatomic distance corrections, applied via a stiffness-weighted global fit; volume error drops from 4.12% to 0.85%.",
   "first_seen": "2026-12-02",
   "is_new": false
+ },
+ {
+  "src": "arXiv",
+  "title": "SimpleFold2: Efficient Biomolecular Co-folding with Transformers",
+  "date": "2026-12-05",
+  "arxiv_id": "2612.08478v1",
+  "url": "https://arxiv.org/abs/2612.08478v1",
+  "authors": [
+   "Yuyang Wang",
+   "Rohit Dilip",
+   "Joshua M. Susskind"
+  ],
+  "authors_all": [
+   "Yuyang Wang",
+   "Rohit Dilip",
+   "Joshua M. Susskind",
+   "Miguel Angel Bautista"
+  ],
+  "venue": "arXiv",
+  "abstract": "Biomolecular co-folding models jointly predict the 3D atomic structure of systems where a protein interacts with other proteins, ligands, and nucleic acids. Most modern co-folding models build on the AlphaFold architecture, which designed bespoke components like pair representations, triangle updates, and deep MSA encodings. In this work, we ask if co-folding models require these domain specific components or can instead be designed as general purpose generative models. We introduce SimpleFold2, a flow matching model for co-folding built exclusively using general purpose transformer blocks. Similar to text-to-image generation, we use pre-trained protein language models (pLMs) to embed sequence information, and its structure generator does not incorporate triangle updates, template stacks, recycling, or equivariant modules. Because every layer in its generator is ordinary attention or an MLP, it inherits the compute efficiency of modern transformer architectures. We scale SimpleFold2 to 3B parameters and demonstrate strong performance on protein-ligand co-folding and competitive performance on monomers. We then show how the efficiency of SimpleFold2 leads to strong test-time scaling",
+  "matched": [
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "generative-model"
+  ],
+  "relevance": 60,
+  "significance": 60,
+  "score": 56,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 2,
+   "low_quality": false,
+   "why": "Interesting simplification thesis from Apple group, but a sequel to SimpleFold with competitive rather than landmark results; architecture-focused, only loosely transferable to MCSP.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Flow-matching co-folding model built only from plain transformer blocks with pLM embeddings, dropping triangle updates, MSAs, templates and equivariance; scaled to 3B parameters with test-time scaling.",
+  "first_seen": "2026-12-08",
+  "is_new": true
+ },
+ {
+  "src": "arXiv",
+  "title": "Universal crystal structure determination from powder diffraction via deep learning and a closed-loop agentic framework",
+  "date": "2026-12-07",
+  "arxiv_id": "2612.11138v1",
+  "url": "https://arxiv.org/abs/2612.11138v1",
+  "authors": [
+   "Wendi Cai",
+   "Fanyang Mo"
+  ],
+  "authors_all": [
+   "Wendi Cai",
+   "Fanyang Mo"
+  ],
+  "venue": "arXiv",
+  "abstract": "Determining three-dimensional crystal structures from powder X-ray diffraction (PXRD) is a longstanding inverse problem in chemistry and materials science, because one-dimensional projection erases reflection phases and overlaps diffraction peaks. Existing machine-learning solvers remain chemically fragmented--largely limited to inorganic lattices or rigid frameworks--and rely on open-loop prediction that leaves forward diffraction physics untapped. Here we introduce PRISM, a universal powder-inversion framework spanning flexible organic molecules, inorganic solids and extended periodic networks across all seven crystal systems and 230 space groups. PRISM integrates two deep-learning models--a multimodal crystallographic symmetry predictor and a symmetry-manifold flow-matching crystal generator guided by real-time forward diffraction--within a closed-loop agent that interprets diffraction residuals to revise symmetry hypotheses, resample conformations and refine structures. On a 1,000-crystal benchmark, blind PRISM resolves 53.7% of targets within 2 \u00c5 packing RMSD in 53 s, rescues misranked symmetries beyond open-loop generation, responds causally to diffraction cues across pattern",
+  "matched": [
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "ML-potential",
+   "space-group",
+   "benchmark"
+  ],
+  "relevance": 60,
+  "significance": 60,
+  "score": 56,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 2,
+   "low_quality": false,
+   "why": "Relevant to organic crystals and uses flow matching with forward-physics guidance, but it is structure determination from data, not prediction; agentic framing and modest 53.7% success.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "PXRD-to-structure solver combining a symmetry predictor, a symmetry-manifold flow-matching generator with diffraction guidance, and an agentic loop revising symmetry hypotheses; covers organics and inorganics.",
+  "first_seen": "2026-12-08",
+  "is_new": true
+ },
+ {
+  "src": "arXiv",
+  "title": "Crystallographic disorder as a learning resource for molecular crystals",
+  "date": "2026-12-07",
+  "arxiv_id": "2612.10403v1",
+  "url": "https://arxiv.org/abs/2612.10403v1",
+  "authors": [
+   "Wen-Lin Luo",
+   "Cheng-Hui Li"
+  ],
+  "authors_all": [
+   "Wen-Lin Luo",
+   "Cheng-Hui Li"
+  ],
+  "venue": "arXiv",
+  "abstract": "Crystallographic disorder is a common feature in crystalline materials. Of the 1,413,222 entries in CSD version 2025.3, 394,800 (27.9%) are reported to exhibit disorder. However, disordered structures are often excluded from structure-based machine-learning datasets because many standard representations require a single, fully specified set of atomic positions. Herein, we curate 191,474 disorder assemblies from 126,135 Cambridge Structural Database entries and develop DisorderNet to learn from this resource. The model predicts occupancies with a mean absolute error of 0.0758 and identifies the dominant conformer with 86.0% accuracy. Without retraining, it ranks environments favouring alternative conformers in ordered crystals, reaching 94.1% top-ranked accuracy with experimental conformers and 85.1% with generated conformers in known packings. Disorder-derived pretraining also improves volumetric thermal-expansion prediction and reduces labelled-data requirements. Screening 24,840 ordered crystals prioritizes compounds with additional documented disorder or polymorphism, including rigid molecules overlooked by a bond-flexibility descriptor. With DisorderNet, crystallographic disord",
+  "matched": [
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "ML-potential",
+   "polymorphism",
+   "conformational",
+   "space-group"
+  ],
+  "relevance": 60,
+  "significance": 60,
+  "score": 56,
+  "verdict": "skim",
+  "lane": "mcsp",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 2,
+   "low_quality": false,
+   "why": "Original data-resource idea with relevant polymorphism links and concrete numbers, but it is mostly a dataset plus model with no direct advance in CSP search or ranking.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Curates 191k CSD disorder assemblies and trains DisorderNet to predict occupancies and favoured conformers, used for pretraining and for screening ordered crystals for latent disorder/polymorphism risk.",
+  "first_seen": "2026-12-08",
+  "is_new": true
  }
 ]
