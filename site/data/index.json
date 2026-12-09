@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-09",
+  "count": 9,
+  "new_count": 1,
+  "read_count": 1,
+  "skim_count": 8,
+  "synthesis": "OMNIA is the one read: universal neural samplers for atomistic simulation, a Boltzmann-generator-tier idea with direct relevance to sampling crystal energy landscapes. The normalizing-flow anharmonic lattice free energy paper is worth a skim for polymorph ranking beyond static DFT lattice energies.",
+  "landmark": {
+   "id": "doi:10.1038/s41586-023-06747-5",
+   "title": "Solving olympiad geometry without human demonstrations",
+   "url": "https://doi.org/10.1038/s41586-023-06747-5",
+   "lane": "ai4sci",
+   "year": 2024,
+   "area": "search-and-evolution"
+  },
+  "top": [
+   {
+    "title": "OMNIA: Universal Neural Samplers for Atomistic Simulation",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Anharmonic Lattice Free Energies of Molecular Crystals from Normalizing Flows and Fine-Tuned Machine Learning Interatomic Potentials",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   },
+   {
+    "title": "Inference-time noise as a control axis for frozen diffusion models",
+    "relevance": 60,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-08",
   "count": 9,
   "new_count": 3,

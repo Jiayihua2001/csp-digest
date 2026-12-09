@@ -152,7 +152,7 @@
   "corresponding": [
    "Philippe Schwaller"
   ],
-  "cited_by": 0,
+  "cited_by": 1,
   "venue": "Nature Machine Intelligence",
   "abstract": "Abstract Diffusion models promise to accelerate materials design by directly generating novel structures with desired properties, but existing approaches such as conditional generation typically require expensive and substantial labelled data (&gt;10,000) and lack adaptability. Here we present MatInvent, a general and efficient reinforcement learning workflow that optimizes diffusion models for goal-directed crystal generation. By formulating equivariant denoising as a multistep decision-making problem, MatInvent leverages policy gradient with reward-weighted Kullback\u2013Leibler regularization, including experience replay and diversity filters to enhance optimization efficiency and sample diversity. For single-objective designs, MatInvent rapidly converges to target values within 60 iterations (~1,000 property evaluations) across electronic, magnetic, mechanical, thermal and physicochemical properties. Furthermore, MatInvent achieves robust optimization in design tasks with multiple conflicting properties, successfully proposing low-supply-chain-risk magnets and high- \u03ba dielectrics. Compared with state-of-the-art methods, MatInvent exhibits comparable or superior generation performanc",
   "matched": [
@@ -224,51 +224,6 @@
  },
  {
   "src": "arXiv",
-  "title": "RECAST: Approaching experimental accuracy in theoretical calculations of crystal structures",
-  "date": "2026-11-29",
-  "arxiv_id": "2611.39971v1",
-  "url": "https://arxiv.org/abs/2611.39971v1",
-  "authors": [
-   "Utkarsh Singh",
-   "Pamela Costa Carvalho",
-   "Erna K. Delczeg-Czirjak"
-  ],
-  "authors_all": [
-   "Utkarsh Singh",
-   "Pamela Costa Carvalho",
-   "Erna K. Delczeg-Czirjak",
-   "Olle Eriksson",
-   "Sergei I. Simak"
-  ],
-  "venue": "arXiv",
-  "abstract": "Many physical properties of materials are highly sensitive to their crystal structures. However, density-functional theory (DFT) yields systematic errors in cell volumes, shapes and atomic positions - a trait that is inherited by machine-learned interatomic potentials (MLIPs) trained on DFT data. Here we introduce RECAST (refinement of calculated structures), an equivariant method that learns to transform calculated structures towards their experimental counterparts. Trained on 18,056 calculated-experimental structure pairs, it predicts how each interatomic distance should change. A global structural fit incorporates these corrections as an effective energy contribution balanced against crystal stiffness, concentrating deformation in softer modes. RECAST lowers the held-out mean volume error from 4.12% to 0.85% and removes a third of the cell-shape and half of the bond-length error. Training it on universal-MLIP relaxations yields comparable gains, enabling their structures to be corrected towards experiment on the fly. Calculated structures can thus approach experimental accuracy without measurement.",
-  "matched": [
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
-  ],
-  "ai4sci": true,
-  "tags": [
-   "ML-potential"
-  ],
-  "relevance": 60,
-  "significance": 60,
-  "score": 56,
-  "verdict": "skim",
-  "lane": "ai4sci",
-  "rubric": {
-   "q1": 3,
-   "q2": 3,
-   "q3": 2,
-   "low_quality": false,
-   "why": "Concrete, well-quantified idea of correcting DFT/MLIP structures towards experiment, but it targets inorganic crystals and does not advance search or ranking.",
-   "stage": "judge",
-   "verdict": "skim"
-  },
-  "summary": "Equivariant model trained on 18k DFT-experiment structure pairs predicts interatomic distance corrections, applied via a stiffness-weighted global fit; volume error drops from 4.12% to 0.85%.",
-  "first_seen": "2026-12-02",
-  "is_new": false
- },
- {
-  "src": "arXiv",
   "title": "SimpleFold2: Efficient Biomolecular Co-folding with Transformers",
   "date": "2026-12-05",
   "arxiv_id": "2612.08478v1",
@@ -309,7 +264,7 @@
   },
   "summary": "Flow-matching co-folding model built only from plain transformer blocks with pLM embeddings, dropping triangle updates, MSAs, templates and equivariance; scaled to 3B parameters with test-time scaling.",
   "first_seen": "2026-12-08",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "arXiv",
@@ -328,8 +283,8 @@
   "venue": "arXiv",
   "abstract": "Determining three-dimensional crystal structures from powder X-ray diffraction (PXRD) is a longstanding inverse problem in chemistry and materials science, because one-dimensional projection erases reflection phases and overlaps diffraction peaks. Existing machine-learning solvers remain chemically fragmented--largely limited to inorganic lattices or rigid frameworks--and rely on open-loop prediction that leaves forward diffraction physics untapped. Here we introduce PRISM, a universal powder-inversion framework spanning flexible organic molecules, inorganic solids and extended periodic networks across all seven crystal systems and 230 space groups. PRISM integrates two deep-learning models--a multimodal crystallographic symmetry predictor and a symmetry-manifold flow-matching crystal generator guided by real-time forward diffraction--within a closed-loop agent that interprets diffraction residuals to revise symmetry hypotheses, resample conformations and refine structures. On a 1,000-crystal benchmark, blind PRISM resolves 53.7% of targets within 2 \u00c5 packing RMSD in 53 s, rescues misranked symmetries beyond open-loop generation, responds causally to diffraction cues across pattern",
   "matched": [
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")",
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
   ],
   "ai4sci": true,
   "tags": [
@@ -353,7 +308,7 @@
   },
   "summary": "PXRD-to-structure solver combining a symmetry predictor, a symmetry-manifold flow-matching generator with diffraction guidance, and an agentic loop revising symmetry hypotheses; covers organics and inorganics.",
   "first_seen": "2026-12-08",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "arXiv",
@@ -397,6 +352,50 @@
   },
   "summary": "Curates 191k CSD disorder assemblies and trains DisorderNet to predict occupancies and favoured conformers, used for pretraining and for screening ordered crystals for latent disorder/polymorphism risk.",
   "first_seen": "2026-12-08",
+  "is_new": false
+ },
+ {
+  "src": "arXiv",
+  "title": "Molecules as Coulomb problems: all-particle neural quantum Monte Carlo",
+  "date": "2026-12-08",
+  "arxiv_id": "2612.13348v1",
+  "url": "https://arxiv.org/abs/2612.13348v1",
+  "authors": [
+   "Corey Adams",
+   "Alessandro Lovato",
+   "Kin Long Kelvin Lee"
+  ],
+  "authors_all": [
+   "Corey Adams",
+   "Alessandro Lovato",
+   "Kin Long Kelvin Lee"
+  ],
+  "venue": "arXiv",
+  "abstract": "Nonrelativistic molecular theory has rested for nearly a century upon the Born--Oppenheimer approximation, with non-physical fixed-location nuclei used to make many systems tractable. In this work, we show that neural-network wavefunctions are expressive enough to solve the full Coulomb problem of electrons and nuclei, and apply them to molecules of up to 27 particles, well beyond the few-particle systems that benchmark-quality all-particle calculations have reached. Physical symmetries are encoded natively, enabling compact networks with no pretraining required, reaching spectroscopic accuracy on the hydrogen isotopologues. Further, we show how the exactly rotationally invariant ground states can be used to construct ortho--para splittings that agree with experimental measurements: within 0.3\\% for H$_2$ and N$_2$, and within 2.1\\% for H$_2$O.",
+  "matched": [
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")",
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "benchmark"
+  ],
+  "relevance": 40,
+  "significance": 60,
+  "score": 54,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 2,
+   "q3": 3,
+   "low_quality": false,
+   "why": "Genuine, well-validated advance in neural QMC beyond Born-Oppenheimer, but small molecules only and far from crystal structure prediction needs.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Neural-network wavefunctions solving the full non-Born-Oppenheimer Coulomb problem for electrons and nuclei, up to 27 particles, with native symmetries; spectroscopic accuracy and ortho-para splittings matching experiment.",
+  "first_seen": "2026-12-09",
   "is_new": true
  }
 ]
