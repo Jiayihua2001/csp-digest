@@ -1,0 +1,386 @@
+{
+ "date": "2026-12-11",
+ "scope": "molecular",
+ "synthesis": "Read OMNIA, a universal neural sampler (Boltzmann-generator tier) aimed at atomistic simulation broadly. Skim the normalizing-flow anharmonic free energies of molecular crystals, which bears directly on going beyond static lattice-energy ranking. The landmark is GraphCast (2023), a learned global weather forecaster.",
+ "generated_at": "2026-12-11T00:30:18.446023Z",
+ "landmark": {
+  "id": "doi:10.1126/science.adi2336",
+  "doi": "10.1126/science.adi2336",
+  "arxiv_id": "",
+  "url": "https://doi.org/10.1126/science.adi2336",
+  "area": "other-ai4sci",
+  "title": "Learning skillful medium-range global weather forecasting",
+  "year": 2023,
+  "citations": 1453,
+  "venue": "Science",
+  "authors": [
+   "R\u00e9mi Lam",
+   "\u00c1lvaro S\u00e1nchez\u2010Gonz\u00e1lez",
+   "Matthew Willson"
+  ],
+  "authors_n": 18,
+  "abstract": "Global medium-range weather forecasting is critical to decision-making across many social and economic domains. Traditional numerical weather prediction uses increased compute resources to improve forecast accuracy but does not directly use historical weather data to improve the underlying model. Here, we introduce GraphCast, a machine learning-based method trained directly from reanalysis data. It predicts hundreds of weather variables for the next 10 days at 0.25\u00b0 resolution globally in under 1 minute. GraphCast significantly outperforms the most accurate operational deterministic systems on",
+  "seed_title": "Learning skillful medium-range global weather forecasting",
+  "match": 1.0,
+  "lane": "ai4sci",
+  "picked_on": "2026-12-11",
+  "worth_30_min": "GraphCast is a landmark AI-for-science result. A graph neural network trained on reanalysis data beat the leading operational numerical weather prediction system on most medium-range targets, and runs much faster. It showed that learned surrogates can outperform mature physics codes at scale. That set the template for later work, including GenCast and other learned simulators.",
+  "inspiration": "Learned autoregressive simulators trained on high-quality reference data could replace expensive inner loops, not just speed them up. For MCSP, that suggests learned relax-and-rank surrogates inside GA loops, with DFT kept for final ranking. The multi-step rollout loss also maps onto training models that stay stable over long structure relaxations. Mesh message passing shows how to capture long-range coupling cheaply.",
+  "foundations": "Encode-process-decode graph networks, building on Battaglia's graph networks and the earlier work on learning to simulate. Multi-mesh message passing for long-range interactions. Autoregressive rollout training with a curriculum to limit error accumulation. Evaluation against a strong physics baseline across many variables and lead times. Why a deterministic MSE loss produces blurred forecasts, which is what motivated the later diffusion-based GenCast.",
+  "reading_guide": "0-5 min: abstract and Fig. 1 (architecture, encoder-processor-decoder, multi-mesh). 5-15 min: methods on the mesh construction, the training objective and autoregressive fine-tuning. 15-25 min: the skill-comparison figure against the operational baseline, plus the extreme-event examples. 25-30 min: limitations on blurring and uncertainty. Skip the per-variable scorecards and the data-preprocessing details."
+ },
+ "items": [
+  {
+   "src": "arXiv",
+   "title": "OMNIA: Universal Neural Samplers for Atomistic Simulation",
+   "date": "2026-11-28",
+   "arxiv_id": "2611.39058v1",
+   "url": "https://arxiv.org/abs/2611.39058v1",
+   "authors": [
+    "Mouyang Cheng",
+    "Denis Blessing",
+    "Jiajun He"
+   ],
+   "authors_all": [
+    "Mouyang Cheng",
+    "Denis Blessing",
+    "Jiajun He",
+    "Mingda Li",
+    "Carles Domingo-Enrich",
+    "Yuanqi Du"
+   ],
+   "venue": "arXiv",
+   "abstract": "A central goal of atomistic simulation is to predict the equilibrium behavior of materials by sampling thermodynamic ensembles. Yet large free energy barriers can prevent conventional simulations from exploring relevant configurations and determining their equilibrium probabilities. Here we introduce OMNIA, a universal neural framework for equilibrium sampling across thermodynamic ensembles. By combining conditional sampling with thermodynamic weights, OMNIA unifies ensembles with fixed or fluctuating volume, composition and particle number, encompassing $NVT$, $NPT$, $\u0394\u03bcNPT$ and $\u03bcVT$. OMNIA learns diffusion processes that transport samples from simple prior distributions to the target ensemble. The associated path weights enable the estimation of thermodynamic properties, including free energy, as well as conditional steering at inference time. Applied to oxide glasses, polymorphs of SiO$_2$ and Ti, Cu-Ag and Cu-Ni alloys, hydrogen adsorption and absorption on Pt(111) and Pd(111), and sodium storage in hard carbon, OMNIA reproduces structural distributions, free energy landscapes, phase equilibria and particle uptake, while amortizing sampling across compositions, thermodynamic c",
+   "matched": [
+    "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+   ],
+   "ai4sci": true,
+   "tags": [
+    "free-energy",
+    "polymorphism"
+   ],
+   "relevance": 80,
+   "significance": 80,
+   "score": 80,
+   "verdict": "read",
+   "lane": "ai4sci",
+   "rubric": {
+    "q1": 4,
+    "q2": 4,
+    "q3": 4,
+    "low_quality": false,
+    "why": "Boltzmann-generator-tier ambition extended to variable-cell and variable-composition ensembles, with polymorph free energies directly relevant to finite-temperature MCSP ranking. Strong group, broad validation.",
+    "stage": "judge",
+    "verdict": "read"
+   },
+   "summary": "Diffusion-based neural samplers with path weights that unify NVT, NPT, semi-grand and grand canonical ensembles, enabling amortized free-energy estimation and phase equilibria across compositions and conditions.",
+   "first_seen": "2026-12-02",
+   "is_new": false
+  },
+  {
+   "src": "arXiv",
+   "title": "Anharmonic Lattice Free Energies of Molecular Crystals from Normalizing Flows and Fine-Tuned Machine Learning Interatomic Potentials",
+   "date": "2026-12-03",
+   "arxiv_id": "2612.05888v1",
+   "url": "https://arxiv.org/abs/2612.05888v1",
+   "authors": [
+    "Harveen Kaur",
+    "Edgar Olehnovics",
+    "Venkat Kapil"
+   ],
+   "authors_all": [
+    "Harveen Kaur",
+    "Edgar Olehnovics",
+    "Venkat Kapil",
+    "Matteo Salvalaglio"
+   ],
+   "venue": "arXiv",
+   "abstract": "Predicting thermodynamic stability of molecular crystals requires accurate free energy calculations where both the energetic and entropic contributions are estimated from first-principles-derived anharmonic potential energy surfaces. Traditionally, thermodynamic integration-based approaches are used for free energy estimation, but the need for multiple intermediate states to achieve sufficient configurational overlap between consecutive states under free energy perturbation makes these approaches computationally expensive, even for simulations using (fine-tuned) foundation machine learning interatomic potentials. In this work, we apply normalizing flows in combination with fine-tuned machine learning interatomic potentials to estimate first-principles-quality anharmonic free energy in a computationally efficient single-shot manner. We use fine-tuned MACE-MP0-b3 foundation models at the vdW-DF2 level to sample potential energy surfaces via classical NVT simulations, thereby including anharmonic energetic contributions. Samples from molecular dynamics were then used to train normalizing-flow models to obtain anharmonic entropic contributions. Anharmonic lattice free energies calculat",
+   "matched": [
+    "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+    "abs:\"molecular crystal\" AND abs:polymorph"
+   ],
+   "tags": [
+    "generative-model",
+    "ML-potential",
+    "free-energy"
+   ],
+   "relevance": 80,
+   "significance": 60,
+   "score": 66,
+   "verdict": "skim",
+   "lane": "mcsp",
+   "rubric": {
+    "q1": 3,
+    "q2": 4,
+    "q3": 3,
+    "low_quality": false,
+    "why": "Directly relevant to polymorph free-energy ranking with Boltzmann-generator-style flows, but mostly an application combining existing tools; validation scope unclear from truncated abstract.",
+    "stage": "judge",
+    "verdict": "skim"
+   },
+   "summary": "Combines normalizing flows trained on fine-tuned MACE MD samples to estimate anharmonic lattice free energies of molecular crystals in a single shot, replacing multi-window thermodynamic integration.",
+   "first_seen": "2026-12-04",
+   "is_new": false
+  },
+  {
+   "src": "arXiv",
+   "title": "Inference-time noise as a control axis for frozen diffusion models",
+   "date": "2026-12-01",
+   "arxiv_id": "2612.01015v1",
+   "url": "https://arxiv.org/abs/2612.01015v1",
+   "authors": [
+    "Hamidreza Behjoo",
+    "Yang Zhang"
+   ],
+   "authors_all": [
+    "Hamidreza Behjoo",
+    "Yang Zhang"
+   ],
+   "venue": "arXiv",
+   "abstract": "Generative diffusion models synthesize samples by progressively removing noise, yet the amount of noise injected at each step is fixed by convention rather than chosen for the task. We show that this noise amplitude is a control variable: with the trained network frozen, changing it---and compensating the drift so that an exact model would be unaffected---reshapes the generated ensemble without retraining. An optimal-control formulation yields a solvable Gaussian model in which the optimal correction acts late in generation, is directed by the model's variance error, and vanishes when the model is exact. The resulting two-parameter controller is a two-line change to standard DDPM samplers. In the protein structure model Boltz-2, opposite noise settings shift up to 23\\% of generated structures between the open and closed conformations of two-state proteins, with the direction reversing on a fold-switching protein; controls matched on which steps are modified attribute the shifts to noise injection itself. A late-noise window selected on one peptide transfers to four further fast-folding proteins and, with a reference-informed per-system gain, reduces divergence from molecular-dynami",
+   "matched": [
+    "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+   ],
+   "ai4sci": true,
+   "tags": [
+    "generative-model"
+   ],
+   "relevance": 60,
+   "significance": 60,
+   "score": 60,
+   "verdict": "skim",
+   "lane": "ai4sci",
+   "rubric": {
+    "q1": 3,
+    "q2": 3,
+    "q3": 3,
+    "low_quality": false,
+    "why": "Clean theory plus concrete Boltz-2 evidence; an interesting inference-time ensemble-control idea, but a modest sampler tweak rather than a landmark.",
+    "stage": "judge",
+    "verdict": "skim"
+   },
+   "summary": "Treats sampler noise amplitude as a control variable for frozen diffusion models with drift compensation; optimal-control Gaussian analysis; shifts Boltz-2 conformational ensembles toward MD distributions without retraining.",
+   "first_seen": "2026-12-02",
+   "is_new": false
+  },
+  {
+   "src": "arXiv",
+   "title": "Prefix-Conditioned Boltzmann Generators",
+   "date": "2026-11-27",
+   "arxiv_id": "2611.38317v1",
+   "url": "https://arxiv.org/abs/2611.38317v1",
+   "authors": [
+    "Niklas Rindtorff",
+    "Alexander Tong"
+   ],
+   "authors_all": [
+    "Niklas Rindtorff",
+    "Alexander Tong"
+   ],
+   "venue": "arXiv",
+   "abstract": "Reliable estimation of equilibrium molecular properties requires sampling the Boltzmann distribution, a central bottleneck in molecular simulation. Boltzmann Generators (BGs) use generative models with tractable likelihoods to enable importance reweighting to the Boltzmann distribution. Recent work has scaled BG training to larger and more diverse datasets, but existing approaches often specialize in particular molecular classes and single molecules. We introduce Prefix-Conditioned Boltzmann Generators (PBGs), a family of autoregressive Boltzmann generators conditioned on text and coordinate prefixes, without a specialized atom-wise molecular encoder. Across a series of models trained on Many Peptides, we identify scaling relationships linking sampling quality to model size, training tokens, training compute, atom count, and coordinate discretization resolution. Guided by these relationships, we scale PBGs up to 640M parameters, achieving state-of-the-art performance on unseen peptide systems containing up to 157 atoms. Beyond peptides, we demonstrate the versatility of PBGs through small-molecule sampling, solvation free energy estimation, and conditional microsolvation of systems",
+   "matched": [
+    "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+   ],
+   "ai4sci": true,
+   "tags": [
+    "generative-model",
+    "free-energy"
+   ],
+   "relevance": 60,
+   "significance": 60,
+   "score": 56,
+   "verdict": "skim",
+   "lane": "ai4sci",
+   "rubric": {
+    "q1": 3,
+    "q2": 3,
+    "q3": 2,
+    "low_quality": false,
+    "why": "Credible Boltzmann-generator scaling study from Tong's group; useful trend, but an incremental BG extension on peptides, not landmark theory or MCSP-relevant.",
+    "stage": "judge",
+    "verdict": "skim"
+   },
+   "summary": "Autoregressive Boltzmann generators conditioned on text and coordinate prefixes, with scaling laws for sampling quality; 640M model reaches SOTA on unseen peptides up to 157 atoms.",
+   "first_seen": "2026-12-02",
+   "is_new": false
+  },
+  {
+   "src": "arXiv",
+   "title": "SimpleFold2: Efficient Biomolecular Co-folding with Transformers",
+   "date": "2026-12-05",
+   "arxiv_id": "2612.08478v2",
+   "url": "https://arxiv.org/abs/2612.08478v2",
+   "authors": [
+    "Yuyang Wang",
+    "Rohit Dilip",
+    "Joshua M. Susskind"
+   ],
+   "authors_all": [
+    "Yuyang Wang",
+    "Rohit Dilip",
+    "Joshua M. Susskind",
+    "Miguel Angel Bautista"
+   ],
+   "venue": "arXiv",
+   "abstract": "Biomolecular co-folding models jointly predict the 3D atomic structure of systems where a protein interacts with other proteins, ligands, and nucleic acids. Most modern co-folding models build on the AlphaFold architecture, which designed bespoke components like pair representations, triangle updates, and deep MSA encodings. In this work, we ask if co-folding models require these domain specific components or can instead be designed as general purpose generative models. We introduce SimpleFold2, a flow matching model for co-folding built exclusively using general purpose transformer blocks. Similar to text-to-image generation, we use pre-trained protein language models (pLMs) to embed sequence information, and its structure generator does not incorporate triangle updates, template stacks, recycling, or equivariant modules. Because every layer in its generator is ordinary attention or an MLP, it inherits the compute efficiency of modern transformer architectures. We scale SimpleFold2 to 3B parameters and demonstrate strong performance on protein-ligand co-folding and competitive performance on monomers. We then show how the efficiency of SimpleFold2 leads to strong test-time scaling",
+   "matched": [
+    "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+   ],
+   "ai4sci": true,
+   "tags": [
+    "generative-model"
+   ],
+   "relevance": 60,
+   "significance": 60,
+   "score": 56,
+   "verdict": "skim",
+   "lane": "ai4sci",
+   "rubric": {
+    "q1": 3,
+    "q2": 3,
+    "q3": 2,
+    "low_quality": false,
+    "why": "Interesting simplification thesis from Apple group, but a sequel to SimpleFold with competitive rather than landmark results; architecture-focused, only loosely transferable to MCSP.",
+    "stage": "judge",
+    "verdict": "skim"
+   },
+   "summary": "Flow-matching co-folding model built only from plain transformer blocks with pLM embeddings, dropping triangle updates, MSAs, templates and equivariance; scaled to 3B parameters with test-time scaling.",
+   "first_seen": "2026-12-11",
+   "is_new": true
+  },
+  {
+   "src": "arXiv",
+   "title": "Universal crystal structure determination from powder diffraction via deep learning and a closed-loop agentic framework",
+   "date": "2026-12-07",
+   "arxiv_id": "2612.11138v1",
+   "url": "https://arxiv.org/abs/2612.11138v1",
+   "authors": [
+    "Wendi Cai",
+    "Fanyang Mo"
+   ],
+   "authors_all": [
+    "Wendi Cai",
+    "Fanyang Mo"
+   ],
+   "venue": "arXiv",
+   "abstract": "Determining three-dimensional crystal structures from powder X-ray diffraction (PXRD) is a longstanding inverse problem in chemistry and materials science, because one-dimensional projection erases reflection phases and overlaps diffraction peaks. Existing machine-learning solvers remain chemically fragmented--largely limited to inorganic lattices or rigid frameworks--and rely on open-loop prediction that leaves forward diffraction physics untapped. Here we introduce PRISM, a universal powder-inversion framework spanning flexible organic molecules, inorganic solids and extended periodic networks across all seven crystal systems and 230 space groups. PRISM integrates two deep-learning models--a multimodal crystallographic symmetry predictor and a symmetry-manifold flow-matching crystal generator guided by real-time forward diffraction--within a closed-loop agent that interprets diffraction residuals to revise symmetry hypotheses, resample conformations and refine structures. On a 1,000-crystal benchmark, blind PRISM resolves 53.7% of targets within 2 \u00c5 packing RMSD in 53 s, rescues misranked symmetries beyond open-loop generation, responds causally to diffraction cues across pattern",
+   "matched": [
+    "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+    "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+   ],
+   "ai4sci": true,
+   "tags": [
+    "ML-potential",
+    "space-group",
+    "benchmark"
+   ],
+   "relevance": 60,
+   "significance": 60,
+   "score": 56,
+   "verdict": "skim",
+   "lane": "ai4sci",
+   "rubric": {
+    "q1": 3,
+    "q2": 3,
+    "q3": 2,
+    "low_quality": false,
+    "why": "Relevant to organic crystals and uses flow matching with forward-physics guidance, but it is structure determination from data, not prediction; agentic framing and modest 53.7% success.",
+    "stage": "judge",
+    "verdict": "skim"
+   },
+   "summary": "PXRD-to-structure solver combining a symmetry predictor, a symmetry-manifold flow-matching generator with diffraction guidance, and an agentic loop revising symmetry hypotheses; covers organics and inorganics.",
+   "first_seen": "2026-12-08",
+   "is_new": false
+  },
+  {
+   "src": "arXiv",
+   "title": "Crystallographic disorder as a learning resource for molecular crystals",
+   "date": "2026-12-07",
+   "arxiv_id": "2612.10403v1",
+   "url": "https://arxiv.org/abs/2612.10403v1",
+   "authors": [
+    "Wen-Lin Luo",
+    "Cheng-Hui Li"
+   ],
+   "authors_all": [
+    "Wen-Lin Luo",
+    "Cheng-Hui Li"
+   ],
+   "venue": "arXiv",
+   "abstract": "Crystallographic disorder is a common feature in crystalline materials. Of the 1,413,222 entries in CSD version 2025.3, 394,800 (27.9%) are reported to exhibit disorder. However, disordered structures are often excluded from structure-based machine-learning datasets because many standard representations require a single, fully specified set of atomic positions. Herein, we curate 191,474 disorder assemblies from 126,135 Cambridge Structural Database entries and develop DisorderNet to learn from this resource. The model predicts occupancies with a mean absolute error of 0.0758 and identifies the dominant conformer with 86.0% accuracy. Without retraining, it ranks environments favouring alternative conformers in ordered crystals, reaching 94.1% top-ranked accuracy with experimental conformers and 85.1% with generated conformers in known packings. Disorder-derived pretraining also improves volumetric thermal-expansion prediction and reduces labelled-data requirements. Screening 24,840 ordered crystals prioritizes compounds with additional documented disorder or polymorphism, including rigid molecules overlooked by a bond-flexibility descriptor. With DisorderNet, crystallographic disord",
+   "matched": [
+    "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+   ],
+   "ai4sci": true,
+   "tags": [
+    "ML-potential",
+    "polymorphism",
+    "conformational",
+    "space-group"
+   ],
+   "relevance": 60,
+   "significance": 60,
+   "score": 56,
+   "verdict": "skim",
+   "lane": "mcsp",
+   "rubric": {
+    "q1": 3,
+    "q2": 3,
+    "q3": 2,
+    "low_quality": false,
+    "why": "Original data-resource idea with relevant polymorphism links and concrete numbers, but it is mostly a dataset plus model with no direct advance in CSP search or ranking.",
+    "stage": "judge",
+    "verdict": "skim"
+   },
+   "summary": "Curates 191k CSD disorder assemblies and trains DisorderNet to predict occupancies and favoured conformers, used for pretraining and for screening ordered crystals for latent disorder/polymorphism risk.",
+   "first_seen": "2026-12-08",
+   "is_new": false
+  },
+  {
+   "src": "arXiv",
+   "title": "Molecules as Coulomb problems: all-particle neural quantum Monte Carlo",
+   "date": "2026-12-08",
+   "arxiv_id": "2612.13348v1",
+   "url": "https://arxiv.org/abs/2612.13348v1",
+   "authors": [
+    "Corey Adams",
+    "Alessandro Lovato",
+    "Kin Long Kelvin Lee"
+   ],
+   "authors_all": [
+    "Corey Adams",
+    "Alessandro Lovato",
+    "Kin Long Kelvin Lee"
+   ],
+   "venue": "arXiv",
+   "abstract": "Nonrelativistic molecular theory has rested for nearly a century upon the Born--Oppenheimer approximation, with non-physical fixed-location nuclei used to make many systems tractable. In this work, we show that neural-network wavefunctions are expressive enough to solve the full Coulomb problem of electrons and nuclei, and apply them to molecules of up to 27 particles, well beyond the few-particle systems that benchmark-quality all-particle calculations have reached. Physical symmetries are encoded natively, enabling compact networks with no pretraining required, reaching spectroscopic accuracy on the hydrogen isotopologues. Further, we show how the exactly rotationally invariant ground states can be used to construct ortho--para splittings that agree with experimental measurements: within 0.3\\% for H$_2$ and N$_2$, and within 2.1\\% for H$_2$O.",
+   "matched": [
+    "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+    "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+   ],
+   "ai4sci": true,
+   "tags": [
+    "benchmark"
+   ],
+   "relevance": 40,
+   "significance": 60,
+   "score": 54,
+   "verdict": "skim",
+   "lane": "ai4sci",
+   "rubric": {
+    "q1": 3,
+    "q2": 2,
+    "q3": 3,
+    "low_quality": false,
+    "why": "Genuine, well-validated advance in neural QMC beyond Born-Oppenheimer, but small molecules only and far from crystal structure prediction needs.",
+    "stage": "judge",
+    "verdict": "skim"
+   },
+   "summary": "Neural-network wavefunctions solving the full non-Born-Oppenheimer Coulomb problem for electrons and nuclei, up to 27 particles, with native symmetries; spectroscopic accuracy and ortho-para splittings matching experiment.",
+   "first_seen": "2026-12-09",
+   "is_new": false
+  }
+ ]
+}

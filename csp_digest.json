@@ -134,53 +134,6 @@
   "is_new": false
  },
  {
-  "src": "journal",
-  "title": "Accelerating inverse materials design using generative diffusion models with reinforcement learning",
-  "date": "2026-11-26",
-  "doi": "10.1038/s42256-026-01334-5",
-  "authors": [
-   "Junwu Chen",
-   "Jeff Guo",
-   "Edvin Fako"
-  ],
-  "authors_all": [
-   "Junwu Chen",
-   "Jeff Guo",
-   "Edvin Fako",
-   "Philippe Schwaller"
-  ],
-  "corresponding": [
-   "Philippe Schwaller"
-  ],
-  "cited_by": 1,
-  "venue": "Nature Machine Intelligence",
-  "abstract": "Abstract Diffusion models promise to accelerate materials design by directly generating novel structures with desired properties, but existing approaches such as conditional generation typically require expensive and substantial labelled data (&gt;10,000) and lack adaptability. Here we present MatInvent, a general and efficient reinforcement learning workflow that optimizes diffusion models for goal-directed crystal generation. By formulating equivariant denoising as a multistep decision-making problem, MatInvent leverages policy gradient with reward-weighted Kullback\u2013Leibler regularization, including experience replay and diversity filters to enhance optimization efficiency and sample diversity. For single-objective designs, MatInvent rapidly converges to target values within 60 iterations (~1,000 property evaluations) across electronic, magnetic, mechanical, thermal and physicochemical properties. Furthermore, MatInvent achieves robust optimization in design tasks with multiple conflicting properties, successfully proposing low-supply-chain-risk magnets and high- \u03ba dielectrics. Compared with state-of-the-art methods, MatInvent exhibits comparable or superior generation performanc",
-  "matched": [
-   ""
-  ],
-  "ai4sci": true,
-  "tags": [
-   "generative-model"
-  ],
-  "relevance": 60,
-  "significance": 60,
-  "score": 56,
-  "verdict": "skim",
-  "lane": "ai4sci",
-  "rubric": {
-   "q1": 3,
-   "q2": 3,
-   "q3": 2,
-   "low_quality": false,
-   "why": "Competent transfer of DDPO-style RL fine-tuning to inorganic crystal diffusion; useful idea, but incremental relative to landmark generative work and not MCSP.",
-   "stage": "judge",
-   "verdict": "skim"
-  },
-  "summary": "RL fine-tuning of an equivariant crystal diffusion model (MatterGen-style) via policy gradient with reward-weighted KL, experience replay and diversity filters, reaching property targets with about 1,000 evaluations.",
-  "first_seen": "2026-12-02",
-  "is_new": false
- },
- {
   "src": "arXiv",
   "title": "Prefix-Conditioned Boltzmann Generators",
   "date": "2026-11-27",
@@ -226,8 +179,8 @@
   "src": "arXiv",
   "title": "SimpleFold2: Efficient Biomolecular Co-folding with Transformers",
   "date": "2026-12-05",
-  "arxiv_id": "2612.08478v1",
-  "url": "https://arxiv.org/abs/2612.08478v1",
+  "arxiv_id": "2612.08478v2",
+  "url": "https://arxiv.org/abs/2612.08478v2",
   "authors": [
    "Yuyang Wang",
    "Rohit Dilip",
@@ -263,8 +216,8 @@
    "verdict": "skim"
   },
   "summary": "Flow-matching co-folding model built only from plain transformer blocks with pLM embeddings, dropping triangle updates, MSAs, templates and equivariance; scaled to 3B parameters with test-time scaling.",
-  "first_seen": "2026-12-08",
-  "is_new": false
+  "first_seen": "2026-12-11",
+  "is_new": true
  },
  {
   "src": "arXiv",
@@ -283,8 +236,8 @@
   "venue": "arXiv",
   "abstract": "Determining three-dimensional crystal structures from powder X-ray diffraction (PXRD) is a longstanding inverse problem in chemistry and materials science, because one-dimensional projection erases reflection phases and overlaps diffraction peaks. Existing machine-learning solvers remain chemically fragmented--largely limited to inorganic lattices or rigid frameworks--and rely on open-loop prediction that leaves forward diffraction physics untapped. Here we introduce PRISM, a universal powder-inversion framework spanning flexible organic molecules, inorganic solids and extended periodic networks across all seven crystal systems and 230 space groups. PRISM integrates two deep-learning models--a multimodal crystallographic symmetry predictor and a symmetry-manifold flow-matching crystal generator guided by real-time forward diffraction--within a closed-loop agent that interprets diffraction residuals to revise symmetry hypotheses, resample conformations and refine structures. On a 1,000-crystal benchmark, blind PRISM resolves 53.7% of targets within 2 \u00c5 packing RMSD in 53 s, rescues misranked symmetries beyond open-loop generation, responds causally to diffraction cues across pattern",
   "matched": [
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")",
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
   ],
   "ai4sci": true,
   "tags": [
@@ -373,8 +326,8 @@
   "venue": "arXiv",
   "abstract": "Nonrelativistic molecular theory has rested for nearly a century upon the Born--Oppenheimer approximation, with non-physical fixed-location nuclei used to make many systems tractable. In this work, we show that neural-network wavefunctions are expressive enough to solve the full Coulomb problem of electrons and nuclei, and apply them to molecules of up to 27 particles, well beyond the few-particle systems that benchmark-quality all-particle calculations have reached. Physical symmetries are encoded natively, enabling compact networks with no pretraining required, reaching spectroscopic accuracy on the hydrogen isotopologues. Further, we show how the exactly rotationally invariant ground states can be used to construct ortho--para splittings that agree with experimental measurements: within 0.3\\% for H$_2$ and N$_2$, and within 2.1\\% for H$_2$O.",
   "matched": [
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")",
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
   ],
   "ai4sci": true,
   "tags": [
@@ -396,6 +349,6 @@
   },
   "summary": "Neural-network wavefunctions solving the full non-Born-Oppenheimer Coulomb problem for electrons and nuclei, up to 27 particles, with native symmetries; spectroscopic accuracy and ortho-para splittings matching experiment.",
   "first_seen": "2026-12-09",
-  "is_new": true
+  "is_new": false
  }
 ]

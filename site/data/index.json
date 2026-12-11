@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-11",
+  "count": 8,
+  "new_count": 1,
+  "read_count": 1,
+  "skim_count": 7,
+  "synthesis": "Read OMNIA, a universal neural sampler (Boltzmann-generator tier) aimed at atomistic simulation broadly. Skim the normalizing-flow anharmonic free energies of molecular crystals, which bears directly on going beyond static lattice-energy ranking. The landmark is GraphCast (2023), a learned global weather forecaster.",
+  "landmark": {
+   "id": "doi:10.1126/science.adi2336",
+   "title": "Learning skillful medium-range global weather forecasting",
+   "url": "https://doi.org/10.1126/science.adi2336",
+   "lane": "ai4sci",
+   "year": 2023,
+   "area": "other-ai4sci"
+  },
+  "top": [
+   {
+    "title": "OMNIA: Universal Neural Samplers for Atomistic Simulation",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Anharmonic Lattice Free Energies of Molecular Crystals from Normalizing Flows and Fine-Tuned Machine Learning Interatomic Potentials",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   },
+   {
+    "title": "Inference-time noise as a control axis for frozen diffusion models",
+    "relevance": 60,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-09",
   "count": 9,
   "new_count": 1,
