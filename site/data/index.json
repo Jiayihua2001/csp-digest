@@ -5,14 +5,14 @@
   "new_count": 2,
   "read_count": 2,
   "skim_count": 7,
-  "synthesis": "Read OMNIA, universal neural samplers for atomistic simulation in the Boltzmann-generator line, and MatterGen2, which scales diffusion-based inorganic inverse design to 100-atom cells. If time remains, skim the normalizing-flow anharmonic lattice free energy paper, which bears directly on polymorph ranking. Landmark: GFlowNets (2021).",
+  "synthesis": "Read OMNIA, a universal neural sampler for atomistic systems in the Boltzmann-generator line, and MatterGen2, which scales generative inverse design to 100-atom cells. If time remains, skim the normalizing-flow anharmonic lattice free energies paper, which bears directly on polymorph ranking. Landmark: DiffCSP's joint equivariant diffusion for CSP.",
   "landmark": {
-   "id": "arxiv:2106.04399",
-   "title": "Flow Network based Generative Models for Non-Iterative Diverse Candidate Generation",
-   "url": "https://arxiv.org/abs/2106.04399",
+   "id": "arxiv:2309.04475",
+   "title": "Crystal Structure Prediction by Joint Equivariant Diffusion",
+   "url": "https://arxiv.org/abs/2309.04475",
    "lane": "ai4sci",
-   "year": 2021,
-   "area": "generative-theory"
+   "year": 2023,
+   "area": "materials-discovery"
   },
   "top": [
    {

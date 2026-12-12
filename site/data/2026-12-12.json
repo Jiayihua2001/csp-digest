@@ -1,33 +1,33 @@
 {
  "date": "2026-12-12",
  "scope": "molecular",
- "synthesis": "Read OMNIA, universal neural samplers for atomistic simulation in the Boltzmann-generator line, and MatterGen2, which scales diffusion-based inorganic inverse design to 100-atom cells. If time remains, skim the normalizing-flow anharmonic lattice free energy paper, which bears directly on polymorph ranking. Landmark: GFlowNets (2021).",
- "generated_at": "2026-12-12T00:45:15.775992Z",
+ "synthesis": "Read OMNIA, a universal neural sampler for atomistic systems in the Boltzmann-generator line, and MatterGen2, which scales generative inverse design to 100-atom cells. If time remains, skim the normalizing-flow anharmonic lattice free energies paper, which bears directly on polymorph ranking. Landmark: DiffCSP's joint equivariant diffusion for CSP.",
+ "generated_at": "2026-12-12T23:19:17.231609Z",
  "landmark": {
-  "id": "arxiv:2106.04399",
-  "doi": "10.48550/arxiv.2106.04399",
-  "arxiv_id": "2106.04399",
-  "url": "https://arxiv.org/abs/2106.04399",
-  "area": "generative-theory",
-  "title": "Flow Network based Generative Models for Non-Iterative Diverse Candidate Generation",
-  "year": 2021,
-  "citations": 70,
-  "venue": "arXiv (Cornell University)",
+  "id": "arxiv:2309.04475",
+  "doi": "10.52202/075280-0767",
+  "arxiv_id": "2309.04475",
+  "url": "https://arxiv.org/abs/2309.04475",
+  "area": "materials-discovery",
+  "title": "Crystal Structure Prediction by Joint Equivariant Diffusion",
+  "year": 2023,
+  "citations": 45,
+  "venue": "neural information processing systems",
   "authors": [
-   "Emmanuel Bengio",
-   "Moksh Jain",
-   "Maksym Korablyov"
+   "Rui Jiao",
+   "Wenbing Huang",
+   "Peijia Lin"
   ],
-  "authors_n": 5,
-  "abstract": "This paper is about the problem of learning a stochastic policy for generating an object (like a molecular graph) from a sequence of actions, such that the probability of generating an object is proportional to a given positive reward for that object. Whereas standard return maximization tends to converge to a single return-maximizing sequence, there are cases where we would like to sample a diverse set of high-return solutions. These arise, for example, in black-box function optimization when few rounds are possible, each with large batches of queries, where the batches should be diverse, e.g",
-  "seed_title": "Flow Network based Generative Models for Non-Iterative Diverse Candidate Generation",
+  "authors_n": 7,
+  "abstract": "Crystal Structure Prediction (CSP) is crucial in various scientific disciplines. While CSP can be addressed by employing currently-prevailing generative models (e.g. diffusion models), this task encounters unique challenges owing to the symmetric geometry of crystal structures -- the invariance of translation, rotation, and periodicity. To incorporate the above symmetries, this paper proposes DiffCSP, a novel diffusion model to learn the structure distribution from stable crystals. To be specific, DiffCSP jointly generates the lattice and atom coordinates for each crystal by employing a period",
+  "seed_title": "Crystal Structure Prediction by Joint Equivariant Diffusion",
   "match": 1.0,
   "lane": "ai4sci",
   "picked_on": "2026-12-12",
-  "worth_30_min": "This is the founding GFlowNet paper. It reframes generation as learning a policy that samples objects with probability proportional to a reward, rather than maximizing return. That gives diverse, high-reward candidates instead of mode collapse onto a single optimum. It spawned a family of amortized samplers used in molecule, materials and crystal generation, and it formally links RL, MCMC and generative modeling.",
-  "inspiration": "Polymorph search needs many diverse low-energy structures, not one global minimum, which is exactly what GFlowNets target. You could swap a GA's selection pressure for a learned sampler with reward exp(-E/kT) on lattice energy. You could also use a GFlowNet as an amortized proposal for Genarris/GAtor-style generation, or treat GA crossover and mutation as an action space for a learned policy.",
-  "foundations": "Key ideas to learn: the flow-network view of a DAG of construction steps, and the flow-matching consistency condition (inflow equals outflow). Also why reward-proportional terminal sampling follows from it, and how this differs from max-entropy RL and from MCMC mixing. It sets up later trajectory-balance objectives and the Boltzmann-generator view of sampling unnormalized densities.",
-  "reading_guide": "Spend 10 minutes on the introduction and the problem statement contrasting return maximization with proportional sampling. Spend 12 minutes on the flow-network section: the flow-matching loss, the theorem giving reward-proportional sampling, and the DAG/parent-state construction. Spend 8 minutes on the molecule-generation experiment results on diversity versus reward. Skip the hypergrid toy details, the appendix proofs and the architecture specifics."
+  "worth_30_min": "DiffCSP showed that diffusion models can do crystal structure prediction directly. It jointly denoises the lattice and fractional coordinates for a fixed composition, respecting periodic E(3) symmetry. It became the reference generative-CSP baseline and template, alongside CDVAE and before MatterGen. It is the closest bridge between the diffusion-model tier you want and your own polymorph-search problem.",
+  "inspiration": "Use a learned generative prior in place of, or alongside, random symmetric generation in Genarris. Seed GAtor populations with diffusion samples, or use partial noising and denoising as a learned mutation or crossover operator. Extending it to rigid molecules would need rotational degrees of freedom on SO(3), plus Z' and space-group conditioning. Then rank with dispersion-corrected DFT as usual.",
+  "foundations": "Score-based diffusion on non-Euclidean spaces: wrapped normal noise on the torus for fractional coordinates, versus Gaussian diffusion for the lattice. Periodic translation invariance and O(3) equivariance via lattice inner products and Fourier features of relative fractional coordinates. Why fractional coordinates, not Cartesian ones, make periodicity tractable. Joint generation of coupled variables, and how lattice permutation invariance is handled.",
+  "reading_guide": "Read the intro and the problem formulation, especially the symmetry desiderata (about 5 min). Then go through the method: lattice diffusion, wrapped-normal coordinate diffusion and the CSPNet denoiser (12 min). Study the overview figure and the equivariance proofs only at the statement level. Skim the CSP results tables against CDVAE and random or optimization baselines, plus the ab initio generation section (8 min). Skip the appendix derivations and hyperparameters, but keep 5 min to think about molecular extensions."
  },
  "items": [
   {
@@ -117,8 +117,8 @@
    "venue": "arXiv",
    "abstract": "Generative models promise to accelerate materials discovery by directly proposing candidates that meet target properties. Yet most existing models struggle to generate stable, symmetric structures with more than 20 atoms, restricting the potential search space. We present MatterGen2, a diffusion model for generating highly symmetric structures with up to 100 atoms that is adaptable to inverse design tasks via iterative fine-tuning. Compared with MatterGen, our model is trained on 3.8 times as many structures and has a more expressive architecture with ten times as many parameters, yet generates structures almost 70 times faster. In contrast to other generative models, MatterGen2 generates structures with more than 20 atoms of which, on average, 20% meet our stability, uniqueness, and novelty criteria. These criteria require symmetry and reduce overcounting of alloys of known structures as novel. We also demonstrate that MatterGen2 explores materials beyond the reach of element substitution by proposing stable structures from more than 8,000 novel structure prototypes. Finally, we show that MatterGen2's performance in unconditional generation transfers to inverse design. When steere",
    "matched": [
-    "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")",
-    "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+    "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+    "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
    ],
    "ai4sci": true,
    "tags": [
@@ -334,8 +334,8 @@
    "venue": "arXiv",
    "abstract": "Determining three-dimensional crystal structures from powder X-ray diffraction (PXRD) is a longstanding inverse problem in chemistry and materials science, because one-dimensional projection erases reflection phases and overlaps diffraction peaks. Existing machine-learning solvers remain chemically fragmented--largely limited to inorganic lattices or rigid frameworks--and rely on open-loop prediction that leaves forward diffraction physics untapped. Here we introduce PRISM, a universal powder-inversion framework spanning flexible organic molecules, inorganic solids and extended periodic networks across all seven crystal systems and 230 space groups. PRISM integrates two deep-learning models--a multimodal crystallographic symmetry predictor and a symmetry-manifold flow-matching crystal generator guided by real-time forward diffraction--within a closed-loop agent that interprets diffraction residuals to revise symmetry hypotheses, resample conformations and refine structures. On a 1,000-crystal benchmark, blind PRISM resolves 53.7% of targets within 2 \u00c5 packing RMSD in 53 s, rescues misranked symmetries beyond open-loop generation, responds causally to diffraction cues across pattern",
    "matched": [
-    "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")",
-    "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+    "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+    "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
    ],
    "ai4sci": true,
    "tags": [
@@ -424,8 +424,8 @@
    "venue": "arXiv",
    "abstract": "Nonrelativistic molecular theory has rested for nearly a century upon the Born--Oppenheimer approximation, with non-physical fixed-location nuclei used to make many systems tractable. In this work, we show that neural-network wavefunctions are expressive enough to solve the full Coulomb problem of electrons and nuclei, and apply them to molecules of up to 27 particles, well beyond the few-particle systems that benchmark-quality all-particle calculations have reached. Physical symmetries are encoded natively, enabling compact networks with no pretraining required, reaching spectroscopic accuracy on the hydrogen isotopologues. Further, we show how the exactly rotationally invariant ground states can be used to construct ortho--para splittings that agree with experimental measurements: within 0.3\\% for H$_2$ and N$_2$, and within 2.1\\% for H$_2$O.",
    "matched": [
-    "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")",
-    "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+    "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+    "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
    ],
    "ai4sci": true,
    "tags": [

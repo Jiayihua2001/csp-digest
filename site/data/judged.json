@@ -125,6 +125,15 @@
 "verdict": "skip",
 "why": "Experimental implantation and characterization of Ga2O3 polymorphs; no computational or AI method evident."
 },
+"10.1016/j.molstruc.2026.148391": {
+"date": "2026-12-12",
+"lane": "mcsp",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Application of crystal structure and energetics analysis to one specific compound (Sutezolid), not a methodological adva"
+},
 "10.1016/j.mtchem.2026.104153": {
 "date": "2026-11-05",
 "lane": "mcsp",
