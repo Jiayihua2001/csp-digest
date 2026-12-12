@@ -48,6 +48,71 @@
  },
  {
   "src": "arXiv",
+  "title": "MatterGen2: Inverse design of inorganic materials with up to 100 atoms",
+  "date": "2026-12-10",
+  "arxiv_id": "2612.17224v1",
+  "url": "https://arxiv.org/abs/2612.17224v1",
+  "authors": [
+   "Daniel Z\u00fcgner",
+   "Andrew Fowler",
+   "Max Gro\u00dfmann"
+  ],
+  "authors_all": [
+   "Daniel Z\u00fcgner",
+   "Andrew Fowler",
+   "Max Gro\u00dfmann",
+   "Daniel de Souza",
+   "Bastiaan S. Veeling",
+   "Cristiana Diaconu",
+   "Arnab Mondal",
+   "Yuhyun Cha",
+   "Rui Jiao",
+   "Yeqi Bai",
+   "Fabian L. Thiemann",
+   "Rafa\u0142 Karczewski",
+   "Rianne van den Berg",
+   "Luigi Carratino",
+   "Maik Riechert",
+   "Hannes Schulz",
+   "Deniz Gunceler",
+   "Ryota Tomioka",
+   "Roberto Sordillo",
+   "Rosa De Rosa",
+   "Shoko Ueda",
+   "Tian Xie",
+   "Claudio Zeni",
+   "Robert Pinsler"
+  ],
+  "venue": "arXiv",
+  "abstract": "Generative models promise to accelerate materials discovery by directly proposing candidates that meet target properties. Yet most existing models struggle to generate stable, symmetric structures with more than 20 atoms, restricting the potential search space. We present MatterGen2, a diffusion model for generating highly symmetric structures with up to 100 atoms that is adaptable to inverse design tasks via iterative fine-tuning. Compared with MatterGen, our model is trained on 3.8 times as many structures and has a more expressive architecture with ten times as many parameters, yet generates structures almost 70 times faster. In contrast to other generative models, MatterGen2 generates structures with more than 20 atoms of which, on average, 20% meet our stability, uniqueness, and novelty criteria. These criteria require symmetry and reduce overcounting of alloys of known structures as novel. We also demonstrate that MatterGen2 explores materials beyond the reach of element substitution by proposing stable structures from more than 8,000 novel structure prototypes. Finally, we show that MatterGen2's performance in unconditional generation transfers to inverse design. When steere",
+  "matched": [
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")",
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "generative-model"
+  ],
+  "relevance": 80,
+  "significance": 80,
+  "score": 76,
+  "verdict": "read",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 4,
+   "q2": 4,
+   "q3": 3,
+   "low_quality": false,
+   "why": "Successor to a landmark (MatterGen) from a strong group, with concrete numbers; large-cell symmetric generation is directly relevant to the molecular crystal Z'/cell-size problem.",
+   "stage": "judge",
+   "verdict": "read"
+  },
+  "summary": "Diffusion generator for symmetric inorganic crystals up to 100 atoms; 10x parameters, 70x faster than MatterGen, ~20% stable-unique-novel above 20 atoms, 8,000+ novel prototypes, iterative fine-tuning for inverse design.",
+  "first_seen": "2026-12-12",
+  "is_new": true
+ },
+ {
+  "src": "arXiv",
   "title": "Anharmonic Lattice Free Energies of Molecular Crystals from Normalizing Flows and Fine-Tuned Machine Learning Interatomic Potentials",
   "date": "2026-12-03",
   "arxiv_id": "2612.05888v1",
@@ -94,6 +159,50 @@
  },
  {
   "src": "arXiv",
+  "title": "Conformational Free Energies from Within-State Fluctuations",
+  "date": "2026-12-10",
+  "arxiv_id": "2612.16911v1",
+  "url": "https://arxiv.org/abs/2612.16911v1",
+  "authors": [
+   "Eli Eydlin",
+   "Zohar Ringel",
+   "Dan Mendels"
+  ],
+  "authors_all": [
+   "Eli Eydlin",
+   "Zohar Ringel",
+   "Dan Mendels"
+  ],
+  "venue": "arXiv",
+  "abstract": "Free energy differences between conformational states of a molecular system determine their equilibrium populations and play a central role in governing the system's functional behavior. For states separated by high barriers, between which transitions are rare, computing these differences remains challenging. Here, we present an approach for computing free energy differences between states without sampling such transitions. Instead, the free energy of each state is obtained from its mean energy and configurational entropy. The latter is estimated with a neural network that learns the Kullback-Leibler divergence between the state's probability density and a tractable base density via the Donsker-Varadhan representation, using only within-state samples. With exact expectation values, the resulting entropy estimate provides an upper bound on the true entropy. We test the method on four systems: an ideal polymer chain, the M\u00fcller-Brown potential, a coarse-grained self-interacting peptide, and alanine dipeptide in vacuum. In all cases, the estimated free energy differences agree with reference values to within $0.2\\,k_BT$.",
+  "matched": [
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "free-energy",
+   "conformational"
+  ],
+  "relevance": 80,
+  "significance": 60,
+  "score": 66,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 4,
+   "q3": 3,
+   "low_quality": false,
+   "why": "Relevant to polymorph free-energy ranking without transition sampling, but validation limited to toy systems and alanine dipeptide; solid, not landmark.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Per-state absolute free energies from within-state samples: mean energy plus configurational entropy estimated via neural Donsker-Varadhan KL bound to a tractable base density, avoiding sampling transitions.",
+  "first_seen": "2026-12-12",
+  "is_new": true
+ },
+ {
+  "src": "arXiv",
   "title": "Inference-time noise as a control axis for frozen diffusion models",
   "date": "2026-12-01",
   "arxiv_id": "2612.01015v1",
@@ -130,48 +239,6 @@
    "verdict": "skim"
   },
   "summary": "Treats sampler noise amplitude as a control variable for frozen diffusion models with drift compensation; optimal-control Gaussian analysis; shifts Boltz-2 conformational ensembles toward MD distributions without retraining.",
-  "first_seen": "2026-12-02",
-  "is_new": false
- },
- {
-  "src": "arXiv",
-  "title": "Prefix-Conditioned Boltzmann Generators",
-  "date": "2026-11-27",
-  "arxiv_id": "2611.38317v1",
-  "url": "https://arxiv.org/abs/2611.38317v1",
-  "authors": [
-   "Niklas Rindtorff",
-   "Alexander Tong"
-  ],
-  "authors_all": [
-   "Niklas Rindtorff",
-   "Alexander Tong"
-  ],
-  "venue": "arXiv",
-  "abstract": "Reliable estimation of equilibrium molecular properties requires sampling the Boltzmann distribution, a central bottleneck in molecular simulation. Boltzmann Generators (BGs) use generative models with tractable likelihoods to enable importance reweighting to the Boltzmann distribution. Recent work has scaled BG training to larger and more diverse datasets, but existing approaches often specialize in particular molecular classes and single molecules. We introduce Prefix-Conditioned Boltzmann Generators (PBGs), a family of autoregressive Boltzmann generators conditioned on text and coordinate prefixes, without a specialized atom-wise molecular encoder. Across a series of models trained on Many Peptides, we identify scaling relationships linking sampling quality to model size, training tokens, training compute, atom count, and coordinate discretization resolution. Guided by these relationships, we scale PBGs up to 640M parameters, achieving state-of-the-art performance on unseen peptide systems containing up to 157 atoms. Beyond peptides, we demonstrate the versatility of PBGs through small-molecule sampling, solvation free energy estimation, and conditional microsolvation of systems",
-  "matched": [
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
-  ],
-  "ai4sci": true,
-  "tags": [
-   "generative-model",
-   "free-energy"
-  ],
-  "relevance": 60,
-  "significance": 60,
-  "score": 56,
-  "verdict": "skim",
-  "lane": "ai4sci",
-  "rubric": {
-   "q1": 3,
-   "q2": 3,
-   "q3": 2,
-   "low_quality": false,
-   "why": "Credible Boltzmann-generator scaling study from Tong's group; useful trend, but an incremental BG extension on peptides, not landmark theory or MCSP-relevant.",
-   "stage": "judge",
-   "verdict": "skim"
-  },
-  "summary": "Autoregressive Boltzmann generators conditioned on text and coordinate prefixes, with scaling laws for sampling quality; 640M model reaches SOTA on unseen peptides up to 157 atoms.",
   "first_seen": "2026-12-02",
   "is_new": false
  },
@@ -217,7 +284,7 @@
   },
   "summary": "Flow-matching co-folding model built only from plain transformer blocks with pLM embeddings, dropping triangle updates, MSAs, templates and equivariance; scaled to 3B parameters with test-time scaling.",
   "first_seen": "2026-12-11",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "arXiv",
@@ -236,8 +303,8 @@
   "venue": "arXiv",
   "abstract": "Determining three-dimensional crystal structures from powder X-ray diffraction (PXRD) is a longstanding inverse problem in chemistry and materials science, because one-dimensional projection erases reflection phases and overlaps diffraction peaks. Existing machine-learning solvers remain chemically fragmented--largely limited to inorganic lattices or rigid frameworks--and rely on open-loop prediction that leaves forward diffraction physics untapped. Here we introduce PRISM, a universal powder-inversion framework spanning flexible organic molecules, inorganic solids and extended periodic networks across all seven crystal systems and 230 space groups. PRISM integrates two deep-learning models--a multimodal crystallographic symmetry predictor and a symmetry-manifold flow-matching crystal generator guided by real-time forward diffraction--within a closed-loop agent that interprets diffraction residuals to revise symmetry hypotheses, resample conformations and refine structures. On a 1,000-crystal benchmark, blind PRISM resolves 53.7% of targets within 2 \u00c5 packing RMSD in 53 s, rescues misranked symmetries beyond open-loop generation, responds causally to diffraction cues across pattern",
   "matched": [
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")",
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
   ],
   "ai4sci": true,
   "tags": [
@@ -326,8 +393,8 @@
   "venue": "arXiv",
   "abstract": "Nonrelativistic molecular theory has rested for nearly a century upon the Born--Oppenheimer approximation, with non-physical fixed-location nuclei used to make many systems tractable. In this work, we show that neural-network wavefunctions are expressive enough to solve the full Coulomb problem of electrons and nuclei, and apply them to molecules of up to 27 particles, well beyond the few-particle systems that benchmark-quality all-particle calculations have reached. Physical symmetries are encoded natively, enabling compact networks with no pretraining required, reaching spectroscopic accuracy on the hydrogen isotopologues. Further, we show how the exactly rotationally invariant ground states can be used to construct ortho--para splittings that agree with experimental measurements: within 0.3\\% for H$_2$ and N$_2$, and within 2.1\\% for H$_2$O.",
   "matched": [
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")",
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
   ],
   "ai4sci": true,
   "tags": [

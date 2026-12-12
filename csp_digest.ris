@@ -12,3 +12,17 @@ KW  - CSP
 KW  - free-energy
 KW  - polymorphism
 ER  - 
+
+TY  - GEN
+TI  - MatterGen2: Inverse design of inorganic materials with up to 100 atoms
+AU  - Daniel Zügner
+AU  - Andrew Fowler
+AU  - Max Großmann
+DA  - 2026/12/10
+PY  - 2026
+JO  - arXiv
+UR  - https://arxiv.org/abs/2612.17224v1
+AB  - Generative models promise to accelerate materials discovery by directly proposing candidates that meet target properties. Yet most existing models struggle to generate stable, symmetric structures with more than 20 atoms, restricting the potential search space. We present MatterGen2, a diffusion model for generating highly symmetric structures with up to 100 atoms that is adaptable to inverse design tasks via iterative fine-tuning. Compared with MatterGen, our model is trained on 3.8 times as many structures and has a more expressive architecture with ten times as many parameters, yet generates structures almost 70 times faster. In contrast to other generative models, MatterGen2 generates structures with more than 20 atoms of which, on average, 20% meet our stability, uniqueness, and novelty criteria. These criteria require symmetry and reduce overcounting of alloys of known structures as novel. We also demonstrate that MatterGen2 explores materials beyond the reach of element substitution by proposing stable structures from more than 8,000 novel structure prototypes. Finally, we show that MatterGen2's performance in unconditional generation transfers to inverse design. When steere
+KW  - CSP
+KW  - generative-model
+ER  - 

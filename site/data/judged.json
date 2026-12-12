@@ -53,6 +53,15 @@
 "verdict": "skip",
 "why": "Experimental electrocatalysis study on Cu2S heterointerfaces; no computational or AI method evident."
 },
+"10.1016/j.ceramint.2026.155955": {
+"date": "2026-12-12",
+"lane": "mcsp",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Experimental sol-gel synthesis and optical characterization of nanocrystals; no computational or AI method."
+},
 "10.1016/j.colsurfa.2026.142102": {
 "date": "2026-10-26",
 "lane": "mcsp",
@@ -133,6 +142,20 @@
 "v": "2026-10-26.1",
 "verdict": "skip",
 "why": "ML prediction of thermal conductivity via topological features; a property-prediction tweak, not MCSP or landmark AI-for"
+},
+"10.1016/j.nxmate.2026.104258": {
+"contribution": "Claims a proof that the body-centred cubic lattice globally minimizes Coulomb (Jellium-type) lattice energy among lattices; no abstract to verify.",
+"date": "2026-12-12",
+"lane": "off_topic",
+"low_quality": true,
+"model": "claude-opus-5-5",
+"q1": 1,
+"q2": 1,
+"q3": 2,
+"stage": "judge",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Pure lattice-energy math claim in a minor venue by unexpected authors, with no abstract. Not relevant to molecular CSP. A major open problem is an implausible fit."
 },
 "10.1016/j.rechem.2026.104104": {
 "date": "2026-12-02",
@@ -341,6 +364,15 @@
 "v": "2026-10-26.1",
 "verdict": "skip",
 "why": "Perspective surveying generative AI for inorganic compounds; broad survey rather than a landmark or methodological advan"
+},
+"10.1021/jacs.6c18363": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Biomedical nanozyme application with ML screening; not MCSP, not landmark AI-for-science theory."
 },
 "10.1021/jacs.6c18435": {
 "date": "2026-12-07",
@@ -697,6 +729,20 @@
 "verdict": "skip",
 "why": "Policy/perspective piece on AI in Africa; not a methodological or landmark AI-for-science result."
 },
+"10.1038/s43588-026-01087-6": {
+"contribution": "Conditional diffusion model generating 3D molecular structures directly from multimodal spectra (likely IR/Raman/NMR), framing structure elucidation as spectrum-conditioned generation.",
+"date": "2026-12-12",
+"lane": "ai4sci",
+"low_quality": false,
+"model": "claude-opus-5-5",
+"q1": 2,
+"q2": 2,
+"q3": 1,
+"stage": "judge",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Application of existing conditional diffusion to spectra-to-structure; no abstract to judge, likely not foundational. Loosely relevant via spectra-guided structure determination."
+},
 "10.1038/s43588-026-01094-7": {
 "date": "2026-11-12",
 "lane": "ai4sci",
@@ -1018,6 +1064,15 @@
 "verdict": "skip",
 "why": "Drosophila circadian neuroscience with a tooling platform; unrelated to MCSP or AI-for-science landmarks."
 },
+"10.1126/sciadv.aee0404": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Medical histopathology interpretability application; unrelated to MCSP or landmark AI-for-science theory."
+},
 "10.1126/sciadv.aef0400": {
 "date": "2026-12-02",
 "lane": "ai4sci",
@@ -1071,6 +1126,15 @@
 "v": "2026-10-26.1",
 "verdict": "skip",
 "why": "Applies ML to one alloy system (ductile iron) with experiments; not MCSP or landmark AI-for-science theory"
+},
+"10.1126/sciadv.aeh3739": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Clinical rehabilitation application of wearable sensing and avatars; unrelated to MCSP or landmark AI-for-science method"
 },
 "10.1126/sciadv.aeh5673": {
 "date": "2026-11-14",
@@ -1152,6 +1216,15 @@
 "v": "2026-10-26.1",
 "verdict": "skip",
 "why": "Application of deep learning to ENSO climate forecasting; outside MCSP and not a landmark AI-for-science method"
+},
+"10.1126/sciadv.aej4830": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Physical neural network hardware with experimental device work; not MCSP, not a landmark AI-for-science method."
 },
 "10.1126/sciadv.aej5555": {
 "date": "2026-11-19",
@@ -18361,5 +18434,403 @@
 "v": "2026-10-26.1",
 "verdict": "skip",
 "why": "Heavy-ion event generator GPU optimization; unrelated to MCSP or landmark AI-for-science methods, and is software engine"
+},
+"2612.15586": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Uncertainty-driven active learning for MLIP training data on one Li-ion system; incremental ML-potential training method"
+},
+"2612.15588": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "General chemistry LLM assistant with drug design case study; not MCSP, not a landmark AI-for-science method."
+},
+"2612.15593": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Protein-ligand affinity scoring with self-explaining architecture; off-topic for MCSP and an ML-potential/architecture v"
+},
+"2612.15597": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Spectrum-to-structure ML method for vibrational spectra; not MCSP, not a landmark or foundational AI-for-science result."
+},
+"2612.15610": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Benchmark decontamination for LLM evaluation; unrelated to MCSP or landmark AI-for-science methods."
+},
+"2612.15619": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Open quantum systems model of a specific photosynthetic protein; unrelated to MCSP or AI-for-science landmarks."
+},
+"2612.15802": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Application of LLM/optimizer workflow to redesign one steel alloy; tooling-style pipeline, not MCSP or landmark AI-for-s"
+},
+"2612.15818": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "LLM KV-cache compression; unrelated to MCSP or landmark AI-for-science methods."
+},
+"2612.15846": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Systematic fine-tuning comparison of GNN foundation models; benchmark-style evaluation, not a landmark or MCSP advance."
+},
+"2612.15849": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Air-quality forecasting GNN; unrelated to MCSP and not a landmark AI-for-science method"
+},
+"2612.15881": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Many-body electronic structure methodology for molecules and magnets; not MCSP, not landmark AI-for-science, not CSP-rel"
+},
+"2612.15904": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Experimental oxidation study of irradiated tungsten via thermogravimetry; no computational or AI method"
+},
+"2612.15914": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Application of an LLM agent to QSAR/ADMET blind challenge; not MCSP, not a landmark AI-for-science advance."
+},
+"2612.15932": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Inference engine/software tooling for MACE potentials; an ML-potential engineering paper, not a landmark or MCSP methodo"
+},
+"2612.15987": {
+"contribution": "Flow matching for inorganic crystal generation using per-structure optimal couplings (resolving atom permutation/periodic ambiguity) to shorten displacement paths, giving few-step sampling and better generalization to larger cells.",
+"date": "2026-12-12",
+"lane": "ai4sci",
+"low_quality": false,
+"model": "claude-opus-5-5",
+"q1": 2,
+"q2": 3,
+"q3": 2,
+"stage": "judge",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Incremental flow-matching variant on MP-20/MPTS-52 benchmarks; inorganic, not molecular crystals. The OT-coupling idea is loosely transferable but not landmark."
+},
+"2612.16006": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Deep Ritz biharmonic PDE solver optimization; not MCSP or landmark AI-for-science; incremental training/optimizer work"
+},
+"2612.16031": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Chemical master equation formalism with a companion software package; not MCSP or landmark AI-for-science work."
+},
+"2612.16035": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Primarily an RL environment and dataset/infrastructure paper for LLM materials editing; not MCSP or landmark theory."
+},
+"2612.16089": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Application/diagnostic of an existing pLM for protein stability; outside MCSP and not a landmark or foundational AI-for-"
+},
+"2612.16142": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Application of existing RFQ design procedure to one accelerator system; not MCSP or landmark AI-for-science."
+},
+"2612.16168": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Narrow survey on surrogate modeling of stochastic engineering simulators; not MCSP or landmark AI-for-science work."
+},
+"2612.16232": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Mechanics of fiber-matrix composites; unrelated to MCSP or landmark AI-for-science work."
+},
+"2612.16251": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Molecular editing method for drug design; not MCSP, not a landmark AI-for-science result"
+},
+"2612.16312": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Small-angle scattering theory for mesoporous silica; unrelated to MCSP or AI-for-science landmarks."
+},
+"2612.16451": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Application of semi-supervised conditional VAE to airfoil design; not MCSP or landmark AI-for-science theory"
+},
+"2612.16505": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Application of diffusion models to 2-D turbulence emulation; not MCSP, not a landmark or foundational AI-for-science adv"
+},
+"2612.16598": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Magnetic optical probing of layered CrSBr; unrelated to MCSP or AI-for-science landmarks"
+},
+"2612.16718": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Incremental ML-potential architecture and engine co-design for speed; not MCSP or landmark AI-for-science theory"
+},
+"2612.16752": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "New ML-potential architecture for interatomic potentials; explicitly excluded incremental ML-potential architecture work"
+},
+"2612.16800": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "LLM agent workflow tooling for soft-matter particle simulations; not MCSP or landmark AI-for-science theory"
+},
+"2612.16911": {
+"contribution": "Per-state absolute free energies from within-state samples: mean energy plus configurational entropy estimated via neural Donsker-Varadhan KL bound to a tractable base density, avoiding sampling transitions.",
+"date": "2026-12-12",
+"lane": "ai4sci",
+"low_quality": false,
+"model": "claude-opus-5-5",
+"q1": 3,
+"q2": 4,
+"q3": 3,
+"stage": "judge",
+"v": "2026-10-26.1",
+"verdict": "skim",
+"why": "Relevant to polymorph free-energy ranking without transition sampling, but validation limited to toy systems and alanine dipeptide; solid, not landmark."
+},
+"2612.16988": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "LLM agentic workflow tooling for theoretical physics; a pipeline/tooling paper outside MCSP and landmark AI-for-science "
+},
+"2612.17005": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Computational CD theory for chiral molecules/nanostructures; not MCSP or landmark AI-for-science work."
+},
+"2612.17102": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Application of neural surrogate to laser-irradiated nickel; not crystal structure prediction or landmark AI-for-science "
+},
+"2612.17105": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Experimental surface-science study of Au on Si(775) with LEED and EELS; no computational or AI method."
+},
+"2612.17203": {
+"contribution": "Iterative alternation of soft-value learning from model samples and value-guided tilting updates to fine-tune discrete diffusion models on black-box rewards, without reward gradients or labeled data.",
+"date": "2026-12-12",
+"lane": "ai4sci",
+"low_quality": false,
+"model": "claude-opus-5-5",
+"q1": 2,
+"q2": 2,
+"q3": 2,
+"stage": "judge",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Competent but incremental reward fine-tuning variant for discrete diffusion; claims only competitive results, with little transfer to crystal structure prediction."
+},
+"2612.17205": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Inverse microkinetic modeling benchmark on specific catalysis mechanisms; benchmark/pipeline paper outside MCSP and land"
+},
+"2612.17224": {
+"contribution": "Diffusion generator for symmetric inorganic crystals up to 100 atoms; 10x parameters, 70x faster than MatterGen, ~20% stable-unique-novel above 20 atoms, 8,000+ novel prototypes, iterative fine-tuning for inverse design.",
+"date": "2026-12-12",
+"lane": "ai4sci",
+"low_quality": false,
+"model": "claude-opus-5-5",
+"q1": 4,
+"q2": 4,
+"q3": 3,
+"stage": "judge",
+"v": "2026-10-26.1",
+"verdict": "read",
+"why": "Successor to a landmark (MatterGen) from a strong group, with concrete numbers; large-cell symmetric generation is directly relevant to the molecular crystal Z'/cell-size problem."
+},
+"2612.17236": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Coarse-grained DNA model parameterization; not MCSP, landmark AI-for-science, or foundational ML theory"
+},
+"2612.17251": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Bioconvection heat transfer fluid dynamics; unrelated to MCSP or AI-for-science landmark work."
+},
+"2612.17267": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Simulation software and dataset paper on peptide interactions; tooling/dataset category, outside MCSP and landmark AI-fo"
+},
+"2612.17340": {
+"date": "2026-12-12",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "ML electron-density framework for biomolecules; not MCSP and not a landmark AI-for-science method."
 }
 }
