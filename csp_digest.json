@@ -1,53 +1,6 @@
 [
  {
   "src": "arXiv",
-  "title": "OMNIA: Universal Neural Samplers for Atomistic Simulation",
-  "date": "2026-11-28",
-  "arxiv_id": "2611.39058v1",
-  "url": "https://arxiv.org/abs/2611.39058v1",
-  "authors": [
-   "Mouyang Cheng",
-   "Denis Blessing",
-   "Jiajun He"
-  ],
-  "authors_all": [
-   "Mouyang Cheng",
-   "Denis Blessing",
-   "Jiajun He",
-   "Mingda Li",
-   "Carles Domingo-Enrich",
-   "Yuanqi Du"
-  ],
-  "venue": "arXiv",
-  "abstract": "A central goal of atomistic simulation is to predict the equilibrium behavior of materials by sampling thermodynamic ensembles. Yet large free energy barriers can prevent conventional simulations from exploring relevant configurations and determining their equilibrium probabilities. Here we introduce OMNIA, a universal neural framework for equilibrium sampling across thermodynamic ensembles. By combining conditional sampling with thermodynamic weights, OMNIA unifies ensembles with fixed or fluctuating volume, composition and particle number, encompassing $NVT$, $NPT$, $\u0394\u03bcNPT$ and $\u03bcVT$. OMNIA learns diffusion processes that transport samples from simple prior distributions to the target ensemble. The associated path weights enable the estimation of thermodynamic properties, including free energy, as well as conditional steering at inference time. Applied to oxide glasses, polymorphs of SiO$_2$ and Ti, Cu-Ag and Cu-Ni alloys, hydrogen adsorption and absorption on Pt(111) and Pd(111), and sodium storage in hard carbon, OMNIA reproduces structural distributions, free energy landscapes, phase equilibria and particle uptake, while amortizing sampling across compositions, thermodynamic c",
-  "matched": [
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
-  ],
-  "ai4sci": true,
-  "tags": [
-   "free-energy",
-   "polymorphism"
-  ],
-  "relevance": 80,
-  "significance": 80,
-  "score": 80,
-  "verdict": "read",
-  "lane": "ai4sci",
-  "rubric": {
-   "q1": 4,
-   "q2": 4,
-   "q3": 4,
-   "low_quality": false,
-   "why": "Boltzmann-generator-tier ambition extended to variable-cell and variable-composition ensembles, with polymorph free energies directly relevant to finite-temperature MCSP ranking. Strong group, broad validation.",
-   "stage": "judge",
-   "verdict": "read"
-  },
-  "summary": "Diffusion-based neural samplers with path weights that unify NVT, NPT, semi-grand and grand canonical ensembles, enabling amortized free-energy estimation and phase equilibria across compositions and conditions.",
-  "first_seen": "2026-12-02",
-  "is_new": false
- },
- {
-  "src": "arXiv",
   "title": "MatterGen2: Inverse design of inorganic materials with up to 100 atoms",
   "date": "2026-12-10",
   "arxiv_id": "2612.17224v1",
@@ -109,7 +62,7 @@
   },
   "summary": "Diffusion generator for symmetric inorganic crystals up to 100 atoms; 10x parameters, 70x faster than MatterGen, ~20% stable-unique-novel above 20 atoms, 8,000+ novel prototypes, iterative fine-tuning for inverse design.",
   "first_seen": "2026-12-12",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "arXiv",
@@ -199,7 +152,7 @@
   },
   "summary": "Per-state absolute free energies from within-state samples: mean energy plus configurational entropy estimated via neural Donsker-Varadhan KL bound to a tractable base density, avoiding sampling transitions.",
   "first_seen": "2026-12-12",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "arXiv",
