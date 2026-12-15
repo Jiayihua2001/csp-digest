@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-15",
+  "count": 9,
+  "new_count": 1,
+  "read_count": 1,
+  "skim_count": 8,
+  "synthesis": "MatterGen2 is the one read: generative inverse design scaled to inorganic cells of up to 100 atoms, a direct successor to the MatterGen landmark. If time allows, skim the normalizing-flow anharmonic lattice free energies for molecular crystals, which bears directly on polymorph ranking. Landmark: ESMFold's language-model structure prediction.",
+  "landmark": {
+   "id": "doi:10.1126/science.ade2574",
+   "title": "Evolutionary-scale prediction of atomic-level protein structure with a language model",
+   "url": "https://doi.org/10.1126/science.ade2574",
+   "lane": "ai4sci",
+   "year": 2023,
+   "area": "protein"
+  },
+  "top": [
+   {
+    "title": "MatterGen2: Inverse design of inorganic materials with up to 100 atoms",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Anharmonic Lattice Free Energies of Molecular Crystals from Normalizing Flows and Fine-Tuned Machine Learning Interatomic Potentials",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   },
+   {
+    "title": "Conformational Free Energies from Within-State Fluctuations",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-13",
   "count": 8,
   "new_count": 0,
