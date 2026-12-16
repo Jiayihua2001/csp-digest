@@ -1,20 +1,26 @@
 [
  {
   "date": "2026-12-16",
-  "count": 8,
-  "new_count": 2,
-  "read_count": 1,
+  "count": 9,
+  "new_count": 3,
+  "read_count": 2,
   "skim_count": 7,
-  "synthesis": "MatterGen2 is the one read: it extends generative inverse design to inorganic cells of up to 100 atoms, a step toward the cell sizes molecular crystals need. If time allows, skim the normalizing-flow anharmonic lattice free energies paper, which bears directly on finite-temperature polymorph ranking.",
+  "synthesis": "Read the energy-based diffusion paper: it learns free-energy equations of state, which points directly at finite-temperature polymorph ranking beyond static lattice energies. MatterGen2 is worth a look for scaling generative crystal design to 100-atom cells. The landmark is Rives et al. (2021) on protein language models.",
   "landmark": {
-   "id": "doi:10.1126/science.ads0018",
-   "title": "Simulating 500 million years of evolution with a language model",
-   "url": "https://doi.org/10.1126/science.ads0018",
+   "id": "doi:10.1073/pnas.2016239118",
+   "title": "Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences",
+   "url": "https://doi.org/10.1073/pnas.2016239118",
    "lane": "ai4sci",
-   "year": 2025,
+   "year": 2021,
    "area": "protein"
   },
   "top": [
+   {
+    "title": "Learning free-energy equations of state from energy-based diffusion models",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
    {
     "title": "MatterGen2: Inverse design of inorganic materials with up to 100 atoms",
     "relevance": 80,
@@ -23,12 +29,6 @@
    },
    {
     "title": "Anharmonic Lattice Free Energies of Molecular Crystals from Normalizing Flows and Fine-Tuned Machine Learning Interatomic Potentials",
-    "relevance": 80,
-    "significance": 60,
-    "verdict": "skim"
-   },
-   {
-    "title": "Conformational Free Energies from Within-State Fluctuations",
     "relevance": 80,
     "significance": 60,
     "verdict": "skim"

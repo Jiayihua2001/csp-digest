@@ -1,35 +1,76 @@
 {
  "date": "2026-12-16",
  "scope": "molecular",
- "synthesis": "MatterGen2 is the one read: it extends generative inverse design to inorganic cells of up to 100 atoms, a step toward the cell sizes molecular crystals need. If time allows, skim the normalizing-flow anharmonic lattice free energies paper, which bears directly on finite-temperature polymorph ranking.",
- "generated_at": "2026-12-16T03:05:54.539309Z",
+ "synthesis": "Read the energy-based diffusion paper: it learns free-energy equations of state, which points directly at finite-temperature polymorph ranking beyond static lattice energies. MatterGen2 is worth a look for scaling generative crystal design to 100-atom cells. The landmark is Rives et al. (2021) on protein language models.",
+ "generated_at": "2026-12-16T18:13:03.879029Z",
  "landmark": {
-  "id": "doi:10.1126/science.ads0018",
-  "doi": "10.1126/science.ads0018",
+  "id": "doi:10.1073/pnas.2016239118",
+  "doi": "10.1073/pnas.2016239118",
   "arxiv_id": "",
-  "url": "https://doi.org/10.1126/science.ads0018",
+  "url": "https://doi.org/10.1073/pnas.2016239118",
   "area": "protein",
-  "title": "Simulating 500 million years of evolution with a language model",
-  "year": 2025,
-  "citations": 934,
-  "venue": "Science",
+  "title": "Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences",
+  "year": 2021,
+  "citations": 3270,
+  "venue": "Proceedings of the National Academy of Sciences",
   "authors": [
-   "Thomas Hayes",
-   "Roshan Rao",
-   "Halil Akin"
+   "Alexander W. Rives",
+   "Joshua Meier",
+   "Tom Sercu"
   ],
-  "authors_n": 25,
-  "abstract": "More than 3 billion years of evolution have produced an image of biology encoded into the space of natural proteins. Here, we show that language models trained at scale on evolutionary data can generate functional proteins that are far away from known proteins. We present ESM3, a frontier multimodal generative language model that reasons over the sequence, structure, and function of proteins. ESM3 can follow complex prompts combining its modalities and is highly responsive to alignment to improve its fidelity. We have prompted ESM3 to generate fluorescent proteins. Among the generations that w",
-  "seed_title": "Simulating 500 million years of evolution with a language model",
+  "authors_n": 11,
+  "abstract": "In the field of artificial intelligence, a combination of scale in data and model capacity enabled by unsupervised learning has led to major advances in representation learning and statistical generation. In the life sciences, the anticipated growth of sequencing promises unprecedented data on natural sequence diversity. Protein language modeling at the scale of evolution is a logical step toward predictive and generative artificial intelligence for biology. To this end, we use unsupervised learning to train a deep contextual language model on 86 billion amino acids across 250 million protein ",
+  "seed_title": "Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences",
   "match": 1.0,
   "lane": "ai4sci",
   "picked_on": "2026-12-16",
-  "worth_30_min": "ESM3 is a landmark in generative AI for science. A language model trained at scale on evolutionary data reasons jointly over protein sequence, structure and function, and generates functional proteins far from known ones. It moved protein design from structure-prediction-then-design pipelines to one promptable multimodal generator, sitting in the AlphaFold tier of milestones the reader wants.",
-  "inspiration": "Tokenizing 3D structure into discrete codes plus masked generative training suggests a route for crystals: tokenize molecular packings or Z' motifs and learn a promptable prior over plausible lattices. That prior could seed or mutate GAtor/Genarris populations, with DFT-D ranking kept as the arbiter. Prompting with partial constraints (space group, synthons) mirrors conditional polymorph search.",
-  "foundations": "Masked language modeling as a generative model, including iterative unmasking and sampling schedules. Discrete structure tokenization with VQ-VAE-style autoencoders over local geometry. Multimodal conditioning across tracks. Scaling behavior of model capacity versus data. Evaluating whether generated samples are novel and functional, not memorized. Links to diffusion and discrete-diffusion views of masked generation.",
-  "reading_guide": "Read the abstract and first figure (architecture and tracks) first, about 8 min. Then study the structure tokenizer and masked-generation training sections, about 10 min. Next the scaling and prompting results figures, about 7 min. Skim the esmGFP case study for the generate-then-validate logic, about 5 min. Skip wet-lab protocols, alignment/preference-tuning details and supplementary benchmark tables."
+  "worth_30_min": "ESM-1b (Rives et al.) is a landmark AI4Sci result. A transformer trained only on masked prediction over 250M protein sequences learned secondary structure, residue contacts and mutational effects without any structural labels. It established protein language models and led to ESMFold and the sequence-embedding side of the AlphaFold-era toolkit, showing that scale plus self-supervision yields physically meaningful representations.",
+  "inspiration": "It asks whether self-supervised pretraining on CSD or CSP-landscape data could produce embeddings that encode packing motifs and synthons. Such embeddings could guide GA mutation and crossover in GAtor, prescreen Genarris candidates, or define structure fingerprints for clustering. More broadly, it is a template for probing what a pretrained model has learned by using linear probes against known physics.",
+  "foundations": "Masked language modeling and transformer self-attention, and how unsupervised representation learning scales with data and model size. Covers linear probing and evaluation via contact prediction and remote homology. The co-evolution idea is central: attention and embeddings recover couplings like those in Potts and direct-coupling models. Also important are data splits by sequence identity to avoid leakage.",
+  "reading_guide": "Read the abstract and introduction (5 min). Then study the figures on embedding structure: amino-acid clustering, secondary structure and contact-prediction probes (12 min). Next, read the scaling comparisons across model sizes and datasets (5 min). Finish with the mutational-effect results and discussion (5 min). Skim the methods for the masking objective and dataset filtering, and skip the detailed hyperparameter tables."
  },
  "items": [
+  {
+   "src": "arXiv",
+   "title": "Learning free-energy equations of state from energy-based diffusion models",
+   "date": "2026-12-15",
+   "arxiv_id": "2612.24550v1",
+   "url": "https://arxiv.org/abs/2612.24550v1",
+   "authors": [
+    "Gerrit Gerhartz",
+    "Tristan Bereau"
+   ],
+   "authors_all": [
+    "Gerrit Gerhartz",
+    "Tristan Bereau"
+   ],
+   "venue": "arXiv",
+   "abstract": "Free energies determine equations of state and phase diagrams, but standard simulation methods compute them one state point at a time. We show that equilibrium configurations at a few state points of a single temperature suffice to obtain accurate free energies, all thermodynamic observables and the phase diagram across densities, temperatures and compositions. An energy-based diffusion model trained on these configurations defines, for every state point, a path from the ideal gas to the target system. Thermodynamic integration along this path, with Metropolis-adjusted Monte Carlo correctors and free-energy perturbation at both ends, is asymptotically unbiased. The quality of the model affects only the efficiency of the estimate. The correctors sample the tempered path at any temperature, so the transfer to other temperatures does not require the network to generalize. The free energies are condensed into a smooth surface, from which all thermodynamic observables follow by automatic differentiation and phase diagrams by a convex-hull construction. For the Lennard-Jones fluid, a model trained on five state points at one temperature reproduces exact free energies in the same simulati",
+   "matched": [
+    "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+   ],
+   "ai4sci": true,
+   "tags": [
+    "generative-model"
+   ],
+   "relevance": 80,
+   "significance": 80,
+   "score": 80,
+   "verdict": "read",
+   "lane": "ai4sci",
+   "rubric": {
+    "q1": 4,
+    "q2": 4,
+    "q3": 4,
+    "low_quality": false,
+    "why": "Principled, unbiased generative free-energy method yielding full phase diagrams; directly relevant to finite-temperature polymorph ranking, though only Lennard-Jones validation is shown.",
+    "stage": "judge",
+    "verdict": "read"
+   },
+   "summary": "Energy-based diffusion model defines ideal-gas-to-target paths; thermodynamic integration with MCMC correctors and FEP gives asymptotically unbiased free energies across densities, temperatures, compositions from few training state points.",
+   "first_seen": "2026-12-16",
+   "is_new": true
+  },
   {
    "src": "arXiv",
    "title": "MatterGen2: Inverse design of inorganic materials with up to 100 atoms",
