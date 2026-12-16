@@ -113,8 +113,8 @@
   "src": "arXiv",
   "title": "Conformational Free Energies from Within-State Fluctuations",
   "date": "2026-12-10",
-  "arxiv_id": "2612.16911v1",
-  "url": "https://arxiv.org/abs/2612.16911v1",
+  "arxiv_id": "2612.16911v2",
+  "url": "https://arxiv.org/abs/2612.16911v2",
   "authors": [
    "Eli Eydlin",
    "Zohar Ringel",
@@ -150,49 +150,8 @@
    "verdict": "skim"
   },
   "summary": "Per-state absolute free energies from within-state samples: mean energy plus configurational entropy estimated via neural Donsker-Varadhan KL bound to a tractable base density, avoiding sampling transitions.",
-  "first_seen": "2026-12-12",
-  "is_new": false
- },
- {
-  "src": "arXiv",
-  "title": "Inference-time noise as a control axis for frozen diffusion models",
-  "date": "2026-12-01",
-  "arxiv_id": "2612.01015v1",
-  "url": "https://arxiv.org/abs/2612.01015v1",
-  "authors": [
-   "Hamidreza Behjoo",
-   "Yang Zhang"
-  ],
-  "authors_all": [
-   "Hamidreza Behjoo",
-   "Yang Zhang"
-  ],
-  "venue": "arXiv",
-  "abstract": "Generative diffusion models synthesize samples by progressively removing noise, yet the amount of noise injected at each step is fixed by convention rather than chosen for the task. We show that this noise amplitude is a control variable: with the trained network frozen, changing it---and compensating the drift so that an exact model would be unaffected---reshapes the generated ensemble without retraining. An optimal-control formulation yields a solvable Gaussian model in which the optimal correction acts late in generation, is directed by the model's variance error, and vanishes when the model is exact. The resulting two-parameter controller is a two-line change to standard DDPM samplers. In the protein structure model Boltz-2, opposite noise settings shift up to 23\\% of generated structures between the open and closed conformations of two-state proteins, with the direction reversing on a fold-switching protein; controls matched on which steps are modified attribute the shifts to noise injection itself. A late-noise window selected on one peptide transfers to four further fast-folding proteins and, with a reference-informed per-system gain, reduces divergence from molecular-dynami",
-  "matched": [
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
-  ],
-  "ai4sci": true,
-  "tags": [
-   "generative-model"
-  ],
-  "relevance": 60,
-  "significance": 60,
-  "score": 60,
-  "verdict": "skim",
-  "lane": "ai4sci",
-  "rubric": {
-   "q1": 3,
-   "q2": 3,
-   "q3": 3,
-   "low_quality": false,
-   "why": "Clean theory plus concrete Boltz-2 evidence; an interesting inference-time ensemble-control idea, but a modest sampler tweak rather than a landmark.",
-   "stage": "judge",
-   "verdict": "skim"
-  },
-  "summary": "Treats sampler noise amplitude as a control variable for frozen diffusion models with drift compensation; optimal-control Gaussian analysis; shifts Boltz-2 conformational ensembles toward MD distributions without retraining.",
-  "first_seen": "2026-12-02",
-  "is_new": false
+  "first_seen": "2026-12-16",
+  "is_new": true
  },
  {
   "src": "arXiv",
@@ -234,6 +193,50 @@
   },
   "summary": "Exact effective jump-process representation of any generative probability path, factorizing KL rate into redistribution activity and effectiveness; applied to diffusion/flow/transition/generator matching on Trp-cage ensembles.",
   "first_seen": "2026-12-15",
+  "is_new": false
+ },
+ {
+  "src": "arXiv",
+  "title": "On Data-Regularized Entropic Optimal Transport and Exponentially-Tilted Joint Diffusion Models",
+  "date": "2026-12-15",
+  "arxiv_id": "2612.24153v1",
+  "url": "https://arxiv.org/abs/2612.24153v1",
+  "authors": [
+   "Marco Bertolini",
+   "Tuan Le",
+   "Djork-Arn\u00e9 Clevert"
+  ],
+  "authors_all": [
+   "Marco Bertolini",
+   "Tuan Le",
+   "Djork-Arn\u00e9 Clevert"
+  ],
+  "venue": "arXiv",
+  "abstract": "We show that any exponentially-tilted diffusion model trained on a joint distribution solves an entropy-regularized optimal transport (OT) problem with the data coupling as reference, which we denote ``data-regularized'' entropic OT problem. We show that our proposed solution is optimal with respect to shifted marginals and we derive its exact relation to the classical entropic OT plan through a mutual information identity. Thanks to the flexibility in choosing data couplings and cost functions, our framework readily applies across diverse domains in chemistry and biology that typically require computationally intensive OT or Schr\u00f6dinger Bridge algorithms. Crucially, by training a single joint diffusion model with standard score matching, our approach avoids complex iterative training schemes while achieving near state-of-the-art performance on several challenging tasks: molecular detoxification (mapping toxic molecules to inactive counterparts), single-cell perturbation response prediction, and transition path sampling in molecular dynamics.",
+  "matched": [
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "generative-model",
+   "free-energy"
+  ],
+  "relevance": 60,
+  "significance": 60,
+  "score": 60,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 3,
+   "low_quality": false,
+   "why": "Clean theoretical link between diffusion and entropic OT, but near-SOTA results and niche framing; useful theory, not landmark, little direct MCSP relevance.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Proves exponentially-tilted joint diffusion models solve entropic OT with data coupling as reference; relates to classical EOT via mutual information; avoids iterative Schrodinger-bridge training.",
+  "first_seen": "2026-12-16",
   "is_new": true
  },
  {
@@ -297,8 +300,7 @@
   "venue": "arXiv",
   "abstract": "Determining three-dimensional crystal structures from powder X-ray diffraction (PXRD) is a longstanding inverse problem in chemistry and materials science, because one-dimensional projection erases reflection phases and overlaps diffraction peaks. Existing machine-learning solvers remain chemically fragmented--largely limited to inorganic lattices or rigid frameworks--and rely on open-loop prediction that leaves forward diffraction physics untapped. Here we introduce PRISM, a universal powder-inversion framework spanning flexible organic molecules, inorganic solids and extended periodic networks across all seven crystal systems and 230 space groups. PRISM integrates two deep-learning models--a multimodal crystallographic symmetry predictor and a symmetry-manifold flow-matching crystal generator guided by real-time forward diffraction--within a closed-loop agent that interprets diffraction residuals to revise symmetry hypotheses, resample conformations and refine structures. On a 1,000-crystal benchmark, blind PRISM resolves 53.7% of targets within 2 \u00c5 packing RMSD in 53 s, rescues misranked symmetries beyond open-loop generation, responds causally to diffraction cues across pattern",
   "matched": [
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")",
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
   ],
   "ai4sci": true,
   "tags": [
@@ -321,50 +323,6 @@
    "verdict": "skim"
   },
   "summary": "PXRD-to-structure solver combining a symmetry predictor, a symmetry-manifold flow-matching generator with diffraction guidance, and an agentic loop revising symmetry hypotheses; covers organics and inorganics.",
-  "first_seen": "2026-12-08",
-  "is_new": false
- },
- {
-  "src": "arXiv",
-  "title": "Crystallographic disorder as a learning resource for molecular crystals",
-  "date": "2026-12-07",
-  "arxiv_id": "2612.10403v1",
-  "url": "https://arxiv.org/abs/2612.10403v1",
-  "authors": [
-   "Wen-Lin Luo",
-   "Cheng-Hui Li"
-  ],
-  "authors_all": [
-   "Wen-Lin Luo",
-   "Cheng-Hui Li"
-  ],
-  "venue": "arXiv",
-  "abstract": "Crystallographic disorder is a common feature in crystalline materials. Of the 1,413,222 entries in CSD version 2025.3, 394,800 (27.9%) are reported to exhibit disorder. However, disordered structures are often excluded from structure-based machine-learning datasets because many standard representations require a single, fully specified set of atomic positions. Herein, we curate 191,474 disorder assemblies from 126,135 Cambridge Structural Database entries and develop DisorderNet to learn from this resource. The model predicts occupancies with a mean absolute error of 0.0758 and identifies the dominant conformer with 86.0% accuracy. Without retraining, it ranks environments favouring alternative conformers in ordered crystals, reaching 94.1% top-ranked accuracy with experimental conformers and 85.1% with generated conformers in known packings. Disorder-derived pretraining also improves volumetric thermal-expansion prediction and reduces labelled-data requirements. Screening 24,840 ordered crystals prioritizes compounds with additional documented disorder or polymorphism, including rigid molecules overlooked by a bond-flexibility descriptor. With DisorderNet, crystallographic disord",
-  "matched": [
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
-  ],
-  "ai4sci": true,
-  "tags": [
-   "ML-potential",
-   "polymorphism",
-   "conformational",
-   "space-group"
-  ],
-  "relevance": 60,
-  "significance": 60,
-  "score": 56,
-  "verdict": "skim",
-  "lane": "mcsp",
-  "rubric": {
-   "q1": 3,
-   "q2": 3,
-   "q3": 2,
-   "low_quality": false,
-   "why": "Original data-resource idea with relevant polymorphism links and concrete numbers, but it is mostly a dataset plus model with no direct advance in CSP search or ranking.",
-   "stage": "judge",
-   "verdict": "skim"
-  },
-  "summary": "Curates 191k CSD disorder assemblies and trains DisorderNet to predict occupancies and favoured conformers, used for pretraining and for screening ordered crystals for latent disorder/polymorphism risk.",
   "first_seen": "2026-12-08",
   "is_new": false
  },

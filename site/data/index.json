@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-16",
+  "count": 8,
+  "new_count": 2,
+  "read_count": 1,
+  "skim_count": 7,
+  "synthesis": "MatterGen2 is the one read: it extends generative inverse design to inorganic cells of up to 100 atoms, a step toward the cell sizes molecular crystals need. If time allows, skim the normalizing-flow anharmonic lattice free energies paper, which bears directly on finite-temperature polymorph ranking.",
+  "landmark": {
+   "id": "doi:10.1126/science.ads0018",
+   "title": "Simulating 500 million years of evolution with a language model",
+   "url": "https://doi.org/10.1126/science.ads0018",
+   "lane": "ai4sci",
+   "year": 2025,
+   "area": "protein"
+  },
+  "top": [
+   {
+    "title": "MatterGen2: Inverse design of inorganic materials with up to 100 atoms",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Anharmonic Lattice Free Energies of Molecular Crystals from Normalizing Flows and Fine-Tuned Machine Learning Interatomic Potentials",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   },
+   {
+    "title": "Conformational Free Energies from Within-State Fluctuations",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-15",
   "count": 9,
   "new_count": 1,
