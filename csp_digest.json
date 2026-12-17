@@ -38,7 +38,7 @@
   },
   "summary": "Energy-based diffusion model defines ideal-gas-to-target paths; thermodynamic integration with MCMC correctors and FEP gives asymptotically unbiased free energies across densities, temperatures, compositions from few training state points.",
   "first_seen": "2026-12-16",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "arXiv",
@@ -80,8 +80,8 @@
   "venue": "arXiv",
   "abstract": "Generative models promise to accelerate materials discovery by directly proposing candidates that meet target properties. Yet most existing models struggle to generate stable, symmetric structures with more than 20 atoms, restricting the potential search space. We present MatterGen2, a diffusion model for generating highly symmetric structures with up to 100 atoms that is adaptable to inverse design tasks via iterative fine-tuning. Compared with MatterGen, our model is trained on 3.8 times as many structures and has a more expressive architecture with ten times as many parameters, yet generates structures almost 70 times faster. In contrast to other generative models, MatterGen2 generates structures with more than 20 atoms of which, on average, 20% meet our stability, uniqueness, and novelty criteria. These criteria require symmetry and reduce overcounting of alloys of known structures as novel. We also demonstrate that MatterGen2 explores materials beyond the reach of element substitution by proposing stable structures from more than 8,000 novel structure prototypes. Finally, we show that MatterGen2's performance in unconditional generation transfers to inverse design. When steere",
   "matched": [
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")",
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
   ],
   "ai4sci": true,
   "tags": [
@@ -192,7 +192,7 @@
   },
   "summary": "Per-state absolute free energies from within-state samples: mean energy plus configurational entropy estimated via neural Donsker-Varadhan KL bound to a tractable base density, avoiding sampling transitions.",
   "first_seen": "2026-12-16",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "arXiv",
@@ -278,7 +278,7 @@
   },
   "summary": "Proves exponentially-tilted joint diffusion models solve entropic OT with data coupling as reference; relates to classical EOT via mutual information; avoids iterative Schrodinger-bridge training.",
   "first_seen": "2026-12-16",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "arXiv",
@@ -368,6 +368,60 @@
   "is_new": false
  },
  {
+  "src": "ChemRxiv",
+  "title": "Unified Development of Polarization-Embedded Hybrid Ab Initio/Empirical Force-Fields for Crystal Structure Prediction",
+  "date": "2026-12-17",
+  "doi": "10.26434/chemrxiv.15014204/v1",
+  "authors": [
+   "Benjamin I. Tan",
+   "Yizu Zhang",
+   "David H. Bowskill"
+  ],
+  "authors_all": [
+   "Benjamin I. Tan",
+   "Yizu Zhang",
+   "David H. Bowskill",
+   "Adam Keates",
+   "Isaac J. Sugden",
+   "Constantinos C. Pantelides",
+   "Claire S. Adjiman"
+  ],
+  "corresponding": [
+   "Claire S. Adjiman"
+  ],
+  "cited_by": 0,
+  "venue": "ChemRxiv",
+  "abstract": "Classical force-field models routinely used in computational Crystal Structure Prediction (CSP) either completely neglect induction in the electrostatic contribution, or approximate it using implicit solvation models like the polarizable continuum model (PCM). In this work, we integrate an explicit model for polarization, the self-consistent electronic response to point-charge field (SCERP) model, into the hybrid ab initio/empirical force-field (HAIEFF) class of CSP force-fields. In addition, we parameterize an empirical Mie potential in a manner consistent with the modified electrostatic model. The performance of the SCERP-embedded HAIEFF is benchmarked against a PCM counterpart across organic crystals from the CE\u2013755 dataset. Based on single-point evaluations of crystal cohesive energy, the SCERP model is found to rectify errors associated with the choice of PCM dielectric constant as well as the non-specific nature of the PCM approximation. When used in rigid-body minimizations, the two models perform largely on par with each other in predictions of crystal geometries and absolute cohesive energies. However, the packing-specific nature of the SCERP approach enhances its ability ",
+  "matched": [
+   "genetic algorithm crystal structure prediction",
+   "organic crystal polymorph prediction",
+   "crystal energy landscape molecular",
+   "molecular crystal structure prediction"
+  ],
+  "tags": [
+   "lattice-energy",
+   "space-group",
+   "benchmark"
+  ],
+  "relevance": 60,
+  "significance": 60,
+  "score": 56,
+  "verdict": "skim",
+  "lane": "mcsp",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 2,
+   "low_quality": false,
+   "why": "Competent Adjiman-group CSP energy-model refinement. Geometries and cohesive energies are roughly on par with PCM, so the gain looks incremental, not a ranking breakthrough.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Embeds explicit self-consistent polarization (SCERP) into hybrid ab initio/empirical CSP force fields with a reparameterized Mie potential, replacing PCM-based induction; benchmarked on the CE-755 cohesive energies.",
+  "first_seen": "2026-12-17",
+  "is_new": true
+ },
+ {
   "src": "arXiv",
   "title": "Molecules as Coulomb problems: all-particle neural quantum Monte Carlo",
   "date": "2026-12-08",
@@ -386,8 +440,7 @@
   "venue": "arXiv",
   "abstract": "Nonrelativistic molecular theory has rested for nearly a century upon the Born--Oppenheimer approximation, with non-physical fixed-location nuclei used to make many systems tractable. In this work, we show that neural-network wavefunctions are expressive enough to solve the full Coulomb problem of electrons and nuclei, and apply them to molecules of up to 27 particles, well beyond the few-particle systems that benchmark-quality all-particle calculations have reached. Physical symmetries are encoded natively, enabling compact networks with no pretraining required, reaching spectroscopic accuracy on the hydrogen isotopologues. Further, we show how the exactly rotationally invariant ground states can be used to construct ortho--para splittings that agree with experimental measurements: within 0.3\\% for H$_2$ and N$_2$, and within 2.1\\% for H$_2$O.",
   "matched": [
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")",
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
   ],
   "ai4sci": true,
   "tags": [

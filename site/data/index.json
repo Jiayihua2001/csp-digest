@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-17",
+  "count": 10,
+  "new_count": 1,
+  "read_count": 2,
+  "skim_count": 8,
+  "synthesis": "Two reads: the energy-based diffusion paper learns free-energy equations of state directly, which bears on finite-temperature polymorph ranking, and MatterGen2 extends generative inverse design to 100-atom cells. Optionally skim the normalizing-flow anharmonic lattice free energies for molecular crystals. Landmark: Discrete Flow Matching (2024).",
+  "landmark": {
+   "id": "arxiv:2407.15595",
+   "title": "Discrete Flow Matching",
+   "url": "https://arxiv.org/abs/2407.15595",
+   "lane": "ai4sci",
+   "year": 2024,
+   "area": "generative-theory"
+  },
+  "top": [
+   {
+    "title": "Learning free-energy equations of state from energy-based diffusion models",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "MatterGen2: Inverse design of inorganic materials with up to 100 atoms",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Anharmonic Lattice Free Energies of Molecular Crystals from Normalizing Flows and Fine-Tuned Machine Learning Interatomic Potentials",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-16",
   "count": 9,
   "new_count": 3,
