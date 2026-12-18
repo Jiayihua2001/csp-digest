@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-18",
+  "count": 10,
+  "new_count": 1,
+  "read_count": 2,
+  "skim_count": 8,
+  "synthesis": "Read the energy-based diffusion paper on learning free-energy equations of state, which bears directly on finite-temperature polymorph ranking beyond static lattice energies. Also read MatterGen2, which scales generative crystal design to 100-atom cells. The landmark, Equivariant Flow Matching (2023), is the theory underneath both.",
+  "landmark": {
+   "id": "arxiv:2306.15030",
+   "title": "Equivariant flow matching",
+   "url": "https://arxiv.org/abs/2306.15030",
+   "lane": "ai4sci",
+   "year": 2023,
+   "area": "simulation-and-sampling"
+  },
+  "top": [
+   {
+    "title": "Learning free-energy equations of state from energy-based diffusion models",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "MatterGen2: Inverse design of inorganic materials with up to 100 atoms",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Conformational Free Energies from Within-State Fluctuations",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-17",
   "count": 10,
   "new_count": 1,
