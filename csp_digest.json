@@ -273,7 +273,7 @@
   },
   "summary": "Poisson-summation reduction of separable-kernel n-body periodic energies to n-1 particle-mesh sums without cutoff; applied to many-body dispersion, giving 200-14,000x speedups over diagonalization.",
   "first_seen": "2026-12-18",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "arXiv",
@@ -390,8 +390,8 @@
   "matched": [
    "organic crystal polymorph prediction",
    "genetic algorithm crystal structure prediction",
-   "crystal energy landscape molecular",
-   "molecular crystal structure prediction"
+   "molecular crystal structure prediction",
+   "crystal energy landscape molecular"
   ],
   "tags": [
    "lattice-energy",

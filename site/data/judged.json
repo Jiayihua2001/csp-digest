@@ -243,6 +243,15 @@
 "verdict": "skip",
 "why": "Experimental mechanochemical synthesis of one MOF polymorph; no computational or AI method."
 },
+"10.1021/acs.inorgchem.6c05071": {
+"date": "2026-12-19",
+"lane": "mcsp",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Experimental synchrotron XRD structure determination of one specific MOF system; no computational or AI method."
+},
 "10.1021/acs.jctc.6c01715": {
 "date": "2026-12-09",
 "lane": "mcsp",
@@ -919,6 +928,15 @@
 "verdict": "skip",
 "why": "No abstract, and possibly a news or commentary piece; it is tangential to MCSP. Formal-verification-plus-search is interesting AI4Sci context but unverifiable here."
 },
+"10.1038/s43588-026-01104-8": {
+"date": "2026-12-19",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Perspective on generative structure-based drug design; outside MCSP and not a landmark AI-for-science method paper."
+},
 "10.1038/s43588-026-01106-6": {
 "date": "2026-12-17",
 "lane": "ai4sci",
@@ -1022,6 +1040,15 @@
 "v": "2026-10-26.1",
 "verdict": "skip",
 "why": "Learned chaotic dynamics emulator with boundedness constraints; outside MCSP and not a landmark AI-for-science method."
+},
+"10.1073/pnas.2535282123": {
+"date": "2026-12-19",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Theory of GNN node classification under heterophily; not MCSP nor landmark AI-for-science work."
 },
 "10.1073/pnas.2536588123": {
 "date": "2026-12-05",
@@ -1333,6 +1360,15 @@
 "v": "2026-10-26.1",
 "verdict": "skip",
 "why": "Application of ML to storm surge forecasting; unrelated to MCSP or landmark AI-for-science theory."
+},
+"10.1126/sciadv.aeh9050": {
+"date": "2026-12-19",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Neuroscience neuron reconstruction tool/pipeline; unrelated to MCSP or landmark AI-for-science theory"
 },
 "10.1126/sciadv.aeh9058": {
 "date": "2026-11-14",
