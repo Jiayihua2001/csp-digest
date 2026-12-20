@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-20",
+  "count": 9,
+  "new_count": 0,
+  "read_count": 2,
+  "skim_count": 7,
+  "synthesis": "Read the energy-based diffusion paper learning free-energy equations of state, directly relevant to finite-temperature polymorph ranking beyond static lattice energies, and MatterGen2, which scales generative inverse design to 100-atom cells. The landmark is AlphaEvolve, an LLM coding agent with evolutionary search for algorithmic discovery.",
+  "landmark": {
+   "id": "arxiv:2506.13131",
+   "title": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
+   "url": "https://arxiv.org/abs/2506.13131",
+   "lane": "ai4sci",
+   "year": 2025,
+   "area": "search-and-evolution"
+  },
+  "top": [
+   {
+    "title": "Learning free-energy equations of state from energy-based diffusion models",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "MatterGen2: Inverse design of inorganic materials with up to 100 atoms",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Conformational Free Energies from Within-State Fluctuations",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-19",
   "count": 10,
   "new_count": 0,

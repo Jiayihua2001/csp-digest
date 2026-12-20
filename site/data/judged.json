@@ -1700,6 +1700,15 @@
 "verdict": "skip",
 "why": "Experimental synthesis and ionic conductivity of a specific material; no computational or AI method."
 },
+"10.64972/dea.2025.v4i4.5414d:47-65": {
+"date": "2026-12-20",
+"lane": "mcsp",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Applies ChemBERTa with solvent descriptors to a 2,400-record benchmark; incremental model tweak, not a landmark or new M"
+},
 "2610.16051": {
 "date": "2026-10-26",
 "lane": "ai4sci",

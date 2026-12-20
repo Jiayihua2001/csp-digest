@@ -80,8 +80,8 @@
   "venue": "arXiv",
   "abstract": "Generative models promise to accelerate materials discovery by directly proposing candidates that meet target properties. Yet most existing models struggle to generate stable, symmetric structures with more than 20 atoms, restricting the potential search space. We present MatterGen2, a diffusion model for generating highly symmetric structures with up to 100 atoms that is adaptable to inverse design tasks via iterative fine-tuning. Compared with MatterGen, our model is trained on 3.8 times as many structures and has a more expressive architecture with ten times as many parameters, yet generates structures almost 70 times faster. In contrast to other generative models, MatterGen2 generates structures with more than 20 atoms of which, on average, 20% meet our stability, uniqueness, and novelty criteria. These criteria require symmetry and reduce overcounting of alloys of known structures as novel. We also demonstrate that MatterGen2 explores materials beyond the reach of element substitution by proposing stable structures from more than 8,000 novel structure prototypes. Finally, we show that MatterGen2's performance in unconditional generation transfers to inverse design. When steere",
   "matched": [
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")",
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
   ],
   "ai4sci": true,
   "tags": [
@@ -277,50 +277,6 @@
  },
  {
   "src": "arXiv",
-  "title": "SimpleFold2: Efficient Biomolecular Co-folding with Transformers",
-  "date": "2026-12-05",
-  "arxiv_id": "2612.08478v2",
-  "url": "https://arxiv.org/abs/2612.08478v2",
-  "authors": [
-   "Yuyang Wang",
-   "Rohit Dilip",
-   "Joshua M. Susskind"
-  ],
-  "authors_all": [
-   "Yuyang Wang",
-   "Rohit Dilip",
-   "Joshua M. Susskind",
-   "Miguel Angel Bautista"
-  ],
-  "venue": "arXiv",
-  "abstract": "Biomolecular co-folding models jointly predict the 3D atomic structure of systems where a protein interacts with other proteins, ligands, and nucleic acids. Most modern co-folding models build on the AlphaFold architecture, which designed bespoke components like pair representations, triangle updates, and deep MSA encodings. In this work, we ask if co-folding models require these domain specific components or can instead be designed as general purpose generative models. We introduce SimpleFold2, a flow matching model for co-folding built exclusively using general purpose transformer blocks. Similar to text-to-image generation, we use pre-trained protein language models (pLMs) to embed sequence information, and its structure generator does not incorporate triangle updates, template stacks, recycling, or equivariant modules. Because every layer in its generator is ordinary attention or an MLP, it inherits the compute efficiency of modern transformer architectures. We scale SimpleFold2 to 3B parameters and demonstrate strong performance on protein-ligand co-folding and competitive performance on monomers. We then show how the efficiency of SimpleFold2 leads to strong test-time scaling",
-  "matched": [
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
-  ],
-  "ai4sci": true,
-  "tags": [
-   "generative-model"
-  ],
-  "relevance": 60,
-  "significance": 60,
-  "score": 56,
-  "verdict": "skim",
-  "lane": "ai4sci",
-  "rubric": {
-   "q1": 3,
-   "q2": 3,
-   "q3": 2,
-   "low_quality": false,
-   "why": "Interesting simplification thesis from Apple group, but a sequel to SimpleFold with competitive rather than landmark results; architecture-focused, only loosely transferable to MCSP.",
-   "stage": "judge",
-   "verdict": "skim"
-  },
-  "summary": "Flow-matching co-folding model built only from plain transformer blocks with pLM embeddings, dropping triangle updates, MSAs, templates and equivariance; scaled to 3B parameters with test-time scaling.",
-  "first_seen": "2026-12-11",
-  "is_new": false
- },
- {
-  "src": "arXiv",
   "title": "Universal crystal structure determination from powder diffraction via deep learning and a closed-loop agentic framework",
   "date": "2026-12-07",
   "arxiv_id": "2612.11138v1",
@@ -388,9 +344,9 @@
   "venue": "ChemRxiv",
   "abstract": "Classical force-field models routinely used in computational Crystal Structure Prediction (CSP) either completely neglect induction in the electrostatic contribution, or approximate it using implicit solvation models like the polarizable continuum model (PCM). In this work, we integrate an explicit model for polarization, the self-consistent electronic response to point-charge field (SCERP) model, into the hybrid ab initio/empirical force-field (HAIEFF) class of CSP force-fields. In addition, we parameterize an empirical Mie potential in a manner consistent with the modified electrostatic model. The performance of the SCERP-embedded HAIEFF is benchmarked against a PCM counterpart across organic crystals from the CE\u2013755 dataset. Based on single-point evaluations of crystal cohesive energy, the SCERP model is found to rectify errors associated with the choice of PCM dielectric constant as well as the non-specific nature of the PCM approximation. When used in rigid-body minimizations, the two models perform largely on par with each other in predictions of crystal geometries and absolute cohesive energies. However, the packing-specific nature of the SCERP approach enhances its ability ",
   "matched": [
-   "organic crystal polymorph prediction",
    "genetic algorithm crystal structure prediction",
    "molecular crystal structure prediction",
+   "organic crystal polymorph prediction",
    "crystal energy landscape molecular"
   ],
   "tags": [
