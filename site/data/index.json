@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-21",
+  "count": 10,
+  "new_count": 3,
+  "read_count": 2,
+  "skim_count": 8,
+  "synthesis": "Read the energy-based diffusion paper learning free-energy equations of state, which bears directly on finite-temperature polymorph ranking beyond static lattice energies. MatterGen2 is also worth reading as the next step in generative inverse design at 100-atom cells. FlowMM, the landmark, grounds both in Riemannian flow matching.",
+  "landmark": {
+   "id": "arxiv:2406.04713",
+   "title": "FlowMM: Generating Materials with Riemannian Flow Matching",
+   "url": "https://arxiv.org/abs/2406.04713",
+   "lane": "ai4sci",
+   "year": 2024,
+   "area": "materials-discovery"
+  },
+  "top": [
+   {
+    "title": "Learning free-energy equations of state from energy-based diffusion models",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "MatterGen2: Inverse design of inorganic materials with up to 100 atoms",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Crystal Structure Prediction Guided by Unindexed Powder X-Ray Diffraction in mol-CSPy",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-20",
   "count": 9,
   "new_count": 0,

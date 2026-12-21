@@ -80,8 +80,7 @@
   "venue": "arXiv",
   "abstract": "Generative models promise to accelerate materials discovery by directly proposing candidates that meet target properties. Yet most existing models struggle to generate stable, symmetric structures with more than 20 atoms, restricting the potential search space. We present MatterGen2, a diffusion model for generating highly symmetric structures with up to 100 atoms that is adaptable to inverse design tasks via iterative fine-tuning. Compared with MatterGen, our model is trained on 3.8 times as many structures and has a more expressive architecture with ten times as many parameters, yet generates structures almost 70 times faster. In contrast to other generative models, MatterGen2 generates structures with more than 20 atoms of which, on average, 20% meet our stability, uniqueness, and novelty criteria. These criteria require symmetry and reduce overcounting of alloys of known structures as novel. We also demonstrate that MatterGen2 explores materials beyond the reach of element substitution by proposing stable structures from more than 8,000 novel structure prototypes. Finally, we show that MatterGen2's performance in unconditional generation transfers to inverse design. When steere",
   "matched": [
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")",
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
   ],
   "ai4sci": true,
   "tags": [
@@ -106,48 +105,54 @@
   "is_new": false
  },
  {
-  "src": "arXiv",
-  "title": "Conformational Free Energies from Within-State Fluctuations",
-  "date": "2026-12-10",
-  "arxiv_id": "2612.16911v2",
-  "url": "https://arxiv.org/abs/2612.16911v2",
+  "src": "ChemRxiv",
+  "title": "Crystal Structure Prediction Guided by Unindexed Powder X-Ray Diffraction in mol-CSPy",
+  "date": "2026-12-21",
+  "doi": "10.26434/chemrxiv.15014534/v1",
   "authors": [
-   "Eli Eydlin",
-   "Zohar Ringel",
-   "Dan Mendels"
+   "James O. D. Bramley",
+   "Payam Kalhor",
+   "Graeme M. Day"
   ],
   "authors_all": [
-   "Eli Eydlin",
-   "Zohar Ringel",
-   "Dan Mendels"
+   "James O. D. Bramley",
+   "Payam Kalhor",
+   "Graeme M. Day"
   ],
-  "venue": "arXiv",
-  "abstract": "Free energy differences between conformational states of a molecular system determine their equilibrium populations and play a central role in governing the system's functional behavior. For states separated by high barriers, between which transitions are rare, computing these differences remains challenging. Here, we present an approach for computing free energy differences between states without sampling such transitions. Instead, the free energy of each state is obtained from its mean energy and configurational entropy. The latter is estimated with a neural network that learns the Kullback-Leibler divergence between the state's probability density and a tractable base density via the Donsker-Varadhan representation, using only within-state samples. With exact expectation values, the resulting entropy estimate provides an upper bound on the true entropy. We test the method on four systems: an ideal polymer chain, the M\u00fcller-Brown potential, a coarse-grained self-interacting peptide, and alanine dipeptide in vacuum. In all cases, the estimated free energy differences agree with reference values to within $0.2\\,k_BT$.",
+  "corresponding": [
+   "Graeme M. Day"
+  ],
+  "cited_by": 0,
+  "venue": "ChemRxiv",
+  "abstract": "We present a framework in which unindexed powder X-ray diffraction (PXRD) patterns are used as an active bias within crystal structure prediction (CSP)-like simulations, rather than as a post hoc criterion for comparing fixed predicted crystal structures to lab data. The objective function guiding crystal structure optimisation combines the calculated crystal energy with a constrained dynamic time warping measure of disagreement between simulated and target diffraction patterns. We evaluate two applications of this approach. First, structures from an existing CSP landscape are locally refined against the PXRD data; for experimental PXRD patterns of benzimidazole and 5methyl-2-[(2-nitrophenyl) amino]-3-thiophenecarbonitrile (ROY), refinement substantially improves identification of the experimentally observed packing relative to direct comparison of the unrefined CSP structures. Second, we assess the same objective during Monte Carlo simulated annealing from quasi-random starting structures, so that PXRD data steer structure generation itself. This de novo workflow successfully recovers three benzimidazole polymorphs, including searches over competing space groups, whereas the flexi",
   "matched": [
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+   "crystal energy landscape molecular",
+   "organic crystal polymorph prediction",
+   "genetic algorithm crystal structure prediction",
+   "molecular crystal structure prediction"
   ],
-  "ai4sci": true,
   "tags": [
-   "free-energy",
-   "conformational"
+   "polymorphism",
+   "space-group",
+   "benchmark"
   ],
   "relevance": 80,
   "significance": 60,
-  "score": 66,
+  "score": 62,
   "verdict": "skim",
-  "lane": "ai4sci",
+  "lane": "mcsp",
   "rubric": {
    "q1": 3,
    "q2": 4,
-   "q3": 3,
+   "q3": 2,
    "low_quality": false,
-   "why": "Relevant to polymorph free-energy ranking without transition sampling, but validation limited to toy systems and alanine dipeptide; solid, not landmark.",
+   "why": "Directly relevant MCSP method from the Day group; experiment-guided search could fit a GA fitness function, but validation is limited to benzimidazole and ROY.",
    "stage": "judge",
    "verdict": "skim"
   },
-  "summary": "Per-state absolute free energies from within-state samples: mean energy plus configurational entropy estimated via neural Donsker-Varadhan KL bound to a tractable base density, avoiding sampling transitions.",
-  "first_seen": "2026-12-16",
-  "is_new": false
+  "summary": "Uses unindexed PXRD as an active bias in CSP, combining lattice energy with constrained dynamic-time-warping pattern dissimilarity for both local refinement and de novo simulated-annealing structure generation.",
+  "first_seen": "2026-12-21",
+  "is_new": true
  },
  {
   "src": "arXiv",
@@ -195,8 +200,8 @@
   "src": "arXiv",
   "title": "On Data-Regularized Entropic Optimal Transport and Exponentially-Tilted Joint Diffusion Models",
   "date": "2026-12-15",
-  "arxiv_id": "2612.24153v1",
-  "url": "https://arxiv.org/abs/2612.24153v1",
+  "arxiv_id": "2612.24153v2",
+  "url": "https://arxiv.org/abs/2612.24153v2",
   "authors": [
    "Marco Bertolini",
    "Tuan Le",
@@ -232,8 +237,8 @@
    "verdict": "skim"
   },
   "summary": "Proves exponentially-tilted joint diffusion models solve entropic OT with data coupling as reference; relates to classical EOT via mutual information; avoids iterative Schrodinger-bridge training.",
-  "first_seen": "2026-12-16",
-  "is_new": false
+  "first_seen": "2026-12-21",
+  "is_new": true
  },
  {
   "src": "arXiv",
@@ -274,6 +279,53 @@
   "summary": "Poisson-summation reduction of separable-kernel n-body periodic energies to n-1 particle-mesh sums without cutoff; applied to many-body dispersion, giving 200-14,000x speedups over diagonalization.",
   "first_seen": "2026-12-18",
   "is_new": false
+ },
+ {
+  "src": "journal",
+  "title": "Differentiable free-energy surface as a variational approach to directly observing rare events using generative deep learning models",
+  "date": "2026-12-21",
+  "doi": "10.1038/s42256-026-01361-2",
+  "authors": [
+   "Shuo-Hui Li",
+   "Chen Chen",
+   "Yao-Wen Zhang"
+  ],
+  "authors_all": [
+   "Shuo-Hui Li",
+   "Chen Chen",
+   "Yao-Wen Zhang",
+   "Ding Pan"
+  ],
+  "corresponding": [
+   "Ding Pan"
+  ],
+  "cited_by": 0,
+  "venue": "Nature Machine Intelligence",
+  "abstract": "",
+  "matched": [
+   ""
+  ],
+  "ai4sci": true,
+  "tags": [
+   "generative-model"
+  ],
+  "relevance": 60,
+  "significance": 60,
+  "score": 60,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 3,
+   "low_quality": false,
+   "why": "Boltzmann-generator-adjacent rare-event sampling in a strong venue, relevant to polymorph transitions, but with no abstract the novelty and evidence cannot be verified.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Apparently a generative model (likely flow/Boltzmann-generator style) trained variationally on a differentiable free-energy surface to sample rare events directly, bypassing long MD or enhanced sampling.",
+  "first_seen": "2026-12-21",
+  "is_new": true
  },
  {
   "src": "arXiv",
@@ -344,10 +396,10 @@
   "venue": "ChemRxiv",
   "abstract": "Classical force-field models routinely used in computational Crystal Structure Prediction (CSP) either completely neglect induction in the electrostatic contribution, or approximate it using implicit solvation models like the polarizable continuum model (PCM). In this work, we integrate an explicit model for polarization, the self-consistent electronic response to point-charge field (SCERP) model, into the hybrid ab initio/empirical force-field (HAIEFF) class of CSP force-fields. In addition, we parameterize an empirical Mie potential in a manner consistent with the modified electrostatic model. The performance of the SCERP-embedded HAIEFF is benchmarked against a PCM counterpart across organic crystals from the CE\u2013755 dataset. Based on single-point evaluations of crystal cohesive energy, the SCERP model is found to rectify errors associated with the choice of PCM dielectric constant as well as the non-specific nature of the PCM approximation. When used in rigid-body minimizations, the two models perform largely on par with each other in predictions of crystal geometries and absolute cohesive energies. However, the packing-specific nature of the SCERP approach enhances its ability ",
   "matched": [
-   "genetic algorithm crystal structure prediction",
-   "molecular crystal structure prediction",
+   "crystal energy landscape molecular",
    "organic crystal polymorph prediction",
-   "crystal energy landscape molecular"
+   "genetic algorithm crystal structure prediction",
+   "molecular crystal structure prediction"
   ],
   "tags": [
    "lattice-energy",
