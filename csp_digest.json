@@ -105,6 +105,54 @@
   "is_new": false
  },
  {
+  "src": "arXiv",
+  "title": "A unifying approach to generative denoising and classical and quantum annealing",
+  "date": "2026-12-21",
+  "arxiv_id": "2612.35169v1",
+  "url": "https://arxiv.org/abs/2612.35169v1",
+  "authors": [
+   "Alfredo Fiorentino",
+   "Timo Reents",
+   "Filippo Montorsi"
+  ],
+  "authors_all": [
+   "Alfredo Fiorentino",
+   "Timo Reents",
+   "Filippo Montorsi",
+   "Enrico Drigo",
+   "Giovanni Pizzi",
+   "Federico Grasselli",
+   "Nicola Marzari"
+  ],
+  "venue": "arXiv",
+  "abstract": "Finding the optimal atomic configuration under given thermodynamic or chemical conditions is a central challenge in materials science. A wide range of approaches has been proposed for this task, from simulated and quantum annealing to score-based denoising with generative models. However, no method is considered universally optimal, and systematic comparisons are often lacking, limiting our ability to understand, select, and improve these strategies. In this work, we propose a unifying perspective on annealing and denoising methods through a twofold analysis. First, we highlight their common adiabatic structure by using the mapping between the Fokker--Planck equation and an imaginary-time quantum evolution, whose Hamiltonian depends on the control parameter of each method. This unified adiabatic framework allows us to identify qualitative differences between the methods and to design more efficient control-parameter schedules for illustrative problems. Second, we analyze the properties of the force field driving the optimization. Simulated annealing, quantum annealing, and simulated quantum annealing rely on the Born--Oppenheimer potential, whereas score-based generative models are",
+  "matched": [
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "generative-model",
+   "lattice-energy"
+  ],
+  "relevance": 80,
+  "significance": 60,
+  "score": 70,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 4,
+   "q3": 4,
+   "low_quality": false,
+   "why": "Theoretical unification relevant to structure search and generative models, potentially useful for schedule design; but results appear limited to illustrative problems rather than demonstrated SOTA.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Maps simulated/quantum annealing and score-based denoising onto a common adiabatic imaginary-time quantum evolution via Fokker-Planck, enabling comparison of driving forces and design of better control schedules.",
+  "first_seen": "2026-12-22",
+  "is_new": true
+ },
+ {
   "src": "ChemRxiv",
   "title": "Crystal Structure Prediction Guided by Unindexed Powder X-Ray Diffraction in mol-CSPy",
   "date": "2026-12-21",
@@ -127,9 +175,9 @@
   "abstract": "We present a framework in which unindexed powder X-ray diffraction (PXRD) patterns are used as an active bias within crystal structure prediction (CSP)-like simulations, rather than as a post hoc criterion for comparing fixed predicted crystal structures to lab data. The objective function guiding crystal structure optimisation combines the calculated crystal energy with a constrained dynamic time warping measure of disagreement between simulated and target diffraction patterns. We evaluate two applications of this approach. First, structures from an existing CSP landscape are locally refined against the PXRD data; for experimental PXRD patterns of benzimidazole and 5methyl-2-[(2-nitrophenyl) amino]-3-thiophenecarbonitrile (ROY), refinement substantially improves identification of the experimentally observed packing relative to direct comparison of the unrefined CSP structures. Second, we assess the same objective during Monte Carlo simulated annealing from quasi-random starting structures, so that PXRD data steer structure generation itself. This de novo workflow successfully recovers three benzimidazole polymorphs, including searches over competing space groups, whereas the flexi",
   "matched": [
    "crystal energy landscape molecular",
+   "molecular crystal structure prediction",
    "organic crystal polymorph prediction",
-   "genetic algorithm crystal structure prediction",
-   "molecular crystal structure prediction"
+   "genetic algorithm crystal structure prediction"
   ],
   "tags": [
    "polymorphism",
@@ -152,48 +200,6 @@
   },
   "summary": "Uses unindexed PXRD as an active bias in CSP, combining lattice energy with constrained dynamic-time-warping pattern dissimilarity for both local refinement and de novo simulated-annealing structure generation.",
   "first_seen": "2026-12-21",
-  "is_new": true
- },
- {
-  "src": "arXiv",
-  "title": "Not How Much, but Where: A Jump-Process Theory of Probability Redistribution and Convergence in Generative Models",
-  "date": "2026-12-11",
-  "arxiv_id": "2612.18355v1",
-  "url": "https://arxiv.org/abs/2612.18355v1",
-  "authors": [
-   "Nagesh B. E.",
-   "Jagannath Mondal"
-  ],
-  "authors_all": [
-   "Nagesh B. E.",
-   "Jagannath Mondal"
-  ],
-  "venue": "arXiv",
-  "abstract": "Diffusion, flow-matching, transition-matching and generator-matching models generate images, molecules and protein conformations by gradually transforming noise into data. Each family, however, describes this transformation in its own language (stochastic denoising, continuous transport or discrete transitions), so there is no common way to ask how much probability a model moves during sampling, and whether that movement brings it closer to the target. Here we show that any generative probability path can be represented exactly by an effective jump process, in which probability hops from regions whose density is falling to regions whose density is rising. Requiring only the marginal densities, it yields an exact factorization of the rate of change of the Kullback--Leibler divergence into a redistribution activity, which measures how much probability is moved, and a redistribution effectiveness, which measures whether it is moved in the right direction. Applying the theory to four model families trained on the conformational ensemble of the Trp-cage miniprotein, we find that convergence is controlled by effectiveness rather than activity and, for flow, transition and generator match",
-  "matched": [
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
-  ],
-  "ai4sci": true,
-  "tags": [
-   "generative-model",
-   "conformational"
-  ],
-  "relevance": 60,
-  "significance": 60,
-  "score": 60,
-  "verdict": "skim",
-  "lane": "ai4sci",
-  "rubric": {
-   "q1": 3,
-   "q2": 3,
-   "q3": 3,
-   "low_quality": false,
-   "why": "A unifying theoretical lens on generative models with a concrete derivation, but it is an analysis tool evaluated on one small system rather than a landmark.",
-   "stage": "judge",
-   "verdict": "skim"
-  },
-  "summary": "Exact effective jump-process representation of any generative probability path, factorizing KL rate into redistribution activity and effectiveness; applied to diffusion/flow/transition/generator matching on Trp-cage ensembles.",
-  "first_seen": "2026-12-15",
   "is_new": false
  },
  {
@@ -238,14 +244,14 @@
   },
   "summary": "Proves exponentially-tilted joint diffusion models solve entropic OT with data coupling as reference; relates to classical EOT via mutual information; avoids iterative Schrodinger-bridge training.",
   "first_seen": "2026-12-21",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "arXiv",
   "title": "Ewaldian Dualectics",
   "date": "2026-12-17",
-  "arxiv_id": "2612.28211v1",
-  "url": "https://arxiv.org/abs/2612.28211v1",
+  "arxiv_id": "2612.28211v2",
+  "url": "https://arxiv.org/abs/2612.28211v2",
   "authors": [
    "Victoria Valeeva"
   ],
@@ -253,7 +259,7 @@
    "Victoria Valeeva"
   ],
   "venue": "arXiv",
-  "abstract": "Thesis. Ewald summation is long-range, but defined only for pair interactions. Antithesis. The atomic cluster expansion is many-body, but defined only within a cutoff radius. Synthesis. We reconcile the two on the dual lattice: by Poisson summation, an $n$-body energy of a periodic system reduces, term by term, to $n-1$ particle-mesh sums, without a real-space cutoff, whenever its kernel is a sum of products of one-particle functions. We apply this construction to many-body dispersion, whose energy is a series of $n$-body energies with ring kernels, the traces of products of $n$ damped dipole couplings. On one GPU, the resulting method, which we call dualectic, sums the two-, three- and four-body terms over all distances, 200 to 14,000 times faster than direct diagonalization, and returns deterministic energies, forces and stresses. This makes long-range many-body interactions available to machine-learned interatomic potentials.",
+  "abstract": "Thesis. Ewald summation is long-range, but defined only for pair interactions. Antithesis. The atomic cluster expansion is many-body, but defined only within a cutoff radius. Synthesis. We reconcile the two on the dual lattice: by Poisson summation, an $n$-body energy of a periodic system reduces, term by term, to $n-1$ particle-mesh sums, without a real-space cutoff, whenever its kernel is a sum of products of one-particle functions. We apply this construction to many-body dispersion, whose energy is a series of $n$-body energies with ring kernels, the traces of products of $n$ damped dipole couplings. On one GPU, the resulting method, which we call dualectic, sums the two-, three- and four-body terms over all distances, 200 to 60,000 times faster than direct diagonalization, and returns deterministic energies, forces and stresses. This makes long-range many-body interactions available to machine-learned interatomic potentials.",
   "matched": [
    "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
   ],
@@ -277,8 +283,8 @@
    "verdict": "skim"
   },
   "summary": "Poisson-summation reduction of separable-kernel n-body periodic energies to n-1 particle-mesh sums without cutoff; applied to many-body dispersion, giving 200-14,000x speedups over diagonalization.",
-  "first_seen": "2026-12-18",
-  "is_new": false
+  "first_seen": "2026-12-22",
+  "is_new": true
  },
  {
   "src": "journal",
@@ -325,50 +331,52 @@
   },
   "summary": "Apparently a generative model (likely flow/Boltzmann-generator style) trained variationally on a differentiable free-energy surface to sample rare events directly, bypassing long MD or enhanced sampling.",
   "first_seen": "2026-12-21",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "arXiv",
-  "title": "Universal crystal structure determination from powder diffraction via deep learning and a closed-loop agentic framework",
-  "date": "2026-12-07",
-  "arxiv_id": "2612.11138v1",
-  "url": "https://arxiv.org/abs/2612.11138v1",
+  "title": "Ab initio learning of electronic ground states and responses",
+  "date": "2026-12-21",
+  "arxiv_id": "2612.34181v1",
+  "url": "https://arxiv.org/abs/2612.34181v1",
   "authors": [
-   "Wendi Cai",
-   "Fanyang Mo"
+   "Tianyu Zhang",
+   "Roy Liu",
+   "Tong Su"
   ],
   "authors_all": [
-   "Wendi Cai",
-   "Fanyang Mo"
+   "Tianyu Zhang",
+   "Roy Liu",
+   "Tong Su",
+   "Yongqiang Cheng",
+   "Zhantao Chen"
   ],
   "venue": "arXiv",
-  "abstract": "Determining three-dimensional crystal structures from powder X-ray diffraction (PXRD) is a longstanding inverse problem in chemistry and materials science, because one-dimensional projection erases reflection phases and overlaps diffraction peaks. Existing machine-learning solvers remain chemically fragmented--largely limited to inorganic lattices or rigid frameworks--and rely on open-loop prediction that leaves forward diffraction physics untapped. Here we introduce PRISM, a universal powder-inversion framework spanning flexible organic molecules, inorganic solids and extended periodic networks across all seven crystal systems and 230 space groups. PRISM integrates two deep-learning models--a multimodal crystallographic symmetry predictor and a symmetry-manifold flow-matching crystal generator guided by real-time forward diffraction--within a closed-loop agent that interprets diffraction residuals to revise symmetry hypotheses, resample conformations and refine structures. On a 1,000-crystal benchmark, blind PRISM resolves 53.7% of targets within 2 \u00c5 packing RMSD in 53 s, rescues misranked symmetries beyond open-loop generation, responds causally to diffraction cues across pattern",
+  "abstract": "Electronic structure underlies many materials properties and provides a fundamental basis for understanding and discovering materials. Ab initio methods such as density functional theory (DFT) and density functional perturbation theory (DFPT) provide predictive access to electronic ground states and their responses, but their computational cost limits the exploration of vast configurational and compositional spaces, a challenge further amplified by generative models. Here, we introduce Implicit Neural Electronic Structure (INES), a framework for the ab initio learning of electronic ground states and first-order responses directly from the governing variational and perturbative equations, without requiring DFT- or DFPT-generated electronic-state labels. We show that INES captures ground-state and response physics across crystal structures and chemical compositions, generalizes to substantially larger systems, and enables systematic refinement toward first-principles accuracy. Across diverse materials, refinement yields a median relative polarizability error of approximately 0.2% with respect to DFPT. These capabilities establish a route toward scalable and transferable electronic-st",
   "matched": [
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
   ],
   "ai4sci": true,
   "tags": [
-   "ML-potential",
-   "space-group",
-   "benchmark"
+   "generative-model"
   ],
   "relevance": 60,
   "significance": 60,
-  "score": 56,
+  "score": 60,
   "verdict": "skim",
   "lane": "ai4sci",
   "rubric": {
    "q1": 3,
    "q2": 3,
-   "q3": 2,
+   "q3": 3,
    "low_quality": false,
-   "why": "Relevant to organic crystals and uses flow matching with forward-physics guidance, but it is structure determination from data, not prediction; agentic framing and modest 53.7% success.",
+   "why": "Interesting label-free physics-informed electronic structure idea with numbers, but early-stage, not MCSP, and evidence of landmark impact is limited.",
    "stage": "judge",
    "verdict": "skim"
   },
-  "summary": "PXRD-to-structure solver combining a symmetry predictor, a symmetry-manifold flow-matching generator with diffraction guidance, and an agentic loop revising symmetry hypotheses; covers organics and inorganics.",
-  "first_seen": "2026-12-08",
-  "is_new": false
+  "summary": "Label-free neural representation of electron density/wavefunctions trained directly on DFT variational and DFPT perturbative equations, transferable across crystals and compositions, refinable to about 0.2% polarizability error.",
+  "first_seen": "2026-12-22",
+  "is_new": true
  },
  {
   "src": "ChemRxiv",
@@ -397,9 +405,9 @@
   "abstract": "Classical force-field models routinely used in computational Crystal Structure Prediction (CSP) either completely neglect induction in the electrostatic contribution, or approximate it using implicit solvation models like the polarizable continuum model (PCM). In this work, we integrate an explicit model for polarization, the self-consistent electronic response to point-charge field (SCERP) model, into the hybrid ab initio/empirical force-field (HAIEFF) class of CSP force-fields. In addition, we parameterize an empirical Mie potential in a manner consistent with the modified electrostatic model. The performance of the SCERP-embedded HAIEFF is benchmarked against a PCM counterpart across organic crystals from the CE\u2013755 dataset. Based on single-point evaluations of crystal cohesive energy, the SCERP model is found to rectify errors associated with the choice of PCM dielectric constant as well as the non-specific nature of the PCM approximation. When used in rigid-body minimizations, the two models perform largely on par with each other in predictions of crystal geometries and absolute cohesive energies. However, the packing-specific nature of the SCERP approach enhances its ability ",
   "matched": [
    "crystal energy landscape molecular",
+   "molecular crystal structure prediction",
    "organic crystal polymorph prediction",
-   "genetic algorithm crystal structure prediction",
-   "molecular crystal structure prediction"
+   "genetic algorithm crystal structure prediction"
   ],
   "tags": [
    "lattice-energy",

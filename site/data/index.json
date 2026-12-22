@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-22",
+  "count": 10,
+  "new_count": 3,
+  "read_count": 2,
+  "skim_count": 8,
+  "synthesis": "Read the energy-based diffusion paper on learning free-energy equations of state; it bears directly on moving polymorph ranking from lattice energies to free energies. MatterGen2 is worth a look as the next step in generative inverse design at larger cells. The landmark, Riemannian flow matching, underpins both.",
+  "landmark": {
+   "id": "arxiv:2302.03660",
+   "title": "Flow Matching on General Geometries",
+   "url": "https://arxiv.org/abs/2302.03660",
+   "lane": "ai4sci",
+   "year": 2023,
+   "area": "generative-theory"
+  },
+  "top": [
+   {
+    "title": "Learning free-energy equations of state from energy-based diffusion models",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "MatterGen2: Inverse design of inorganic materials with up to 100 atoms",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "A unifying approach to generative denoising and classical and quantum annealing",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-21",
   "count": 10,
   "new_count": 3,
