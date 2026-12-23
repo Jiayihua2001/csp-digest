@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-23",
+  "count": 10,
+  "new_count": 1,
+  "read_count": 3,
+  "skim_count": 7,
+  "synthesis": "Read the energy-based diffusion paper on learning free-energy equations of state, which bears directly on finite-temperature polymorph ranking. MatterGen2 (inverse design up to 100 atoms) and non-parametric protein diffusion are also worth reading. If time allows, skim the PXRD-guided mol-CSPy paper, the one MCSP-specific item today.",
+  "landmark": {
+   "id": "arxiv:1406.2661",
+   "title": "Generative Adversarial Networks",
+   "url": "https://arxiv.org/abs/1406.2661",
+   "lane": "ai4sci",
+   "year": 2014,
+   "area": "generative-theory"
+  },
+  "top": [
+   {
+    "title": "Learning free-energy equations of state from energy-based diffusion models",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "MatterGen2: Inverse design of inorganic materials with up to 100 atoms",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Non-parametric diffusion models for proteins",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   }
+  ]
+ },
+ {
   "date": "2026-12-22",
   "count": 10,
   "new_count": 3,

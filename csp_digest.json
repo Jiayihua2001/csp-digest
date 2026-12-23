@@ -106,6 +106,53 @@
  },
  {
   "src": "arXiv",
+  "title": "Non-parametric diffusion models for proteins",
+  "date": "2026-12-22",
+  "arxiv_id": "2612.37480v1",
+  "url": "https://arxiv.org/abs/2612.37480v1",
+  "authors": [
+   "Wujie Wang",
+   "Junhao Xiong",
+   "Liam Bai"
+  ],
+  "authors_all": [
+   "Wujie Wang",
+   "Junhao Xiong",
+   "Liam Bai",
+   "Rian Kormos",
+   "John Ingraham",
+   "Gevorg Grigoryan"
+  ],
+  "venue": "arXiv",
+  "abstract": "Most modern generative protein design methods rely on neural networks. Can new proteins instead be generated directly from data? Diffusion models offer a natural setting for non-parametric generation: recurring local geometry in proteins can guide denoising across scales without copying training structures. We introduce OracleDiff, a family of protein diffusion models that constructs an approximate denoiser from known structures. At each step, OracleDiff retrieves and averages fragments across unrelated proteins to assemble new structures. Without training, OracleDiff generates designable, novel, and diverse backbones competitive with trained models, while sampling a chain takes seconds on a CPU. The same framework extends without retraining to motif scaffolding, unseen topologies from sketches, and all-atom sequence and side-chain design. Explicit retrieval also yields approximate likelihoods and energies for ranking structures and sequences. Generating directly from data also provides an interpretable probe of protein space, showing where retrieval memorizes training structures and where it generalizes.",
+  "matched": [
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "generative-model"
+  ],
+  "relevance": 80,
+  "significance": 80,
+  "score": 76,
+  "verdict": "read",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 4,
+   "q2": 4,
+   "q3": 3,
+   "low_quality": false,
+   "why": "Conceptually fresh challenge to parametric generative models; retrieval denoiser idea transfers to crystal packing motifs; strong group, concrete claims, probes memorization vs generalization.",
+   "stage": "judge",
+   "verdict": "read"
+  },
+  "summary": "Training-free protein diffusion using retrieval-based empirical denoiser averaging fragments across known structures; competitive designability on CPU, extends to motif scaffolding, sketches, all-atom design, and approximate likelihoods.",
+  "first_seen": "2026-12-23",
+  "is_new": true
+ },
+ {
+  "src": "arXiv",
   "title": "A unifying approach to generative denoising and classical and quantum annealing",
   "date": "2026-12-21",
   "arxiv_id": "2612.35169v1",
@@ -150,7 +197,7 @@
   },
   "summary": "Maps simulated/quantum annealing and score-based denoising onto a common adiabatic imaginary-time quantum evolution via Fokker-Planck, enabling comparison of driving forces and design of better control schedules.",
   "first_seen": "2026-12-22",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "ChemRxiv",
@@ -175,9 +222,9 @@
   "abstract": "We present a framework in which unindexed powder X-ray diffraction (PXRD) patterns are used as an active bias within crystal structure prediction (CSP)-like simulations, rather than as a post hoc criterion for comparing fixed predicted crystal structures to lab data. The objective function guiding crystal structure optimisation combines the calculated crystal energy with a constrained dynamic time warping measure of disagreement between simulated and target diffraction patterns. We evaluate two applications of this approach. First, structures from an existing CSP landscape are locally refined against the PXRD data; for experimental PXRD patterns of benzimidazole and 5methyl-2-[(2-nitrophenyl) amino]-3-thiophenecarbonitrile (ROY), refinement substantially improves identification of the experimentally observed packing relative to direct comparison of the unrefined CSP structures. Second, we assess the same objective during Monte Carlo simulated annealing from quasi-random starting structures, so that PXRD data steer structure generation itself. This de novo workflow successfully recovers three benzimidazole polymorphs, including searches over competing space groups, whereas the flexi",
   "matched": [
    "crystal energy landscape molecular",
-   "molecular crystal structure prediction",
+   "genetic algorithm crystal structure prediction",
    "organic crystal polymorph prediction",
-   "genetic algorithm crystal structure prediction"
+   "molecular crystal structure prediction"
   ],
   "tags": [
    "polymorphism",
@@ -284,7 +331,7 @@
   },
   "summary": "Poisson-summation reduction of separable-kernel n-body periodic energies to n-1 particle-mesh sums without cutoff; applied to many-body dispersion, giving 200-14,000x speedups over diagonalization.",
   "first_seen": "2026-12-22",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "journal",
@@ -376,7 +423,7 @@
   },
   "summary": "Label-free neural representation of electron density/wavefunctions trained directly on DFT variational and DFPT perturbative equations, transferable across crystals and compositions, refinable to about 0.2% polarizability error.",
   "first_seen": "2026-12-22",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "ChemRxiv",
@@ -405,9 +452,9 @@
   "abstract": "Classical force-field models routinely used in computational Crystal Structure Prediction (CSP) either completely neglect induction in the electrostatic contribution, or approximate it using implicit solvation models like the polarizable continuum model (PCM). In this work, we integrate an explicit model for polarization, the self-consistent electronic response to point-charge field (SCERP) model, into the hybrid ab initio/empirical force-field (HAIEFF) class of CSP force-fields. In addition, we parameterize an empirical Mie potential in a manner consistent with the modified electrostatic model. The performance of the SCERP-embedded HAIEFF is benchmarked against a PCM counterpart across organic crystals from the CE\u2013755 dataset. Based on single-point evaluations of crystal cohesive energy, the SCERP model is found to rectify errors associated with the choice of PCM dielectric constant as well as the non-specific nature of the PCM approximation. When used in rigid-body minimizations, the two models perform largely on par with each other in predictions of crystal geometries and absolute cohesive energies. However, the packing-specific nature of the SCERP approach enhances its ability ",
   "matched": [
    "crystal energy landscape molecular",
-   "molecular crystal structure prediction",
+   "genetic algorithm crystal structure prediction",
    "organic crystal polymorph prediction",
-   "genetic algorithm crystal structure prediction"
+   "molecular crystal structure prediction"
   ],
   "tags": [
    "lattice-energy",
@@ -430,49 +477,6 @@
   },
   "summary": "Embeds explicit self-consistent polarization (SCERP) into hybrid ab initio/empirical CSP force fields with a reparameterized Mie potential, replacing PCM-based induction; benchmarked on the CE-755 cohesive energies.",
   "first_seen": "2026-12-17",
-  "is_new": false
- },
- {
-  "src": "arXiv",
-  "title": "Molecules as Coulomb problems: all-particle neural quantum Monte Carlo",
-  "date": "2026-12-08",
-  "arxiv_id": "2612.13348v1",
-  "url": "https://arxiv.org/abs/2612.13348v1",
-  "authors": [
-   "Corey Adams",
-   "Alessandro Lovato",
-   "Kin Long Kelvin Lee"
-  ],
-  "authors_all": [
-   "Corey Adams",
-   "Alessandro Lovato",
-   "Kin Long Kelvin Lee"
-  ],
-  "venue": "arXiv",
-  "abstract": "Nonrelativistic molecular theory has rested for nearly a century upon the Born--Oppenheimer approximation, with non-physical fixed-location nuclei used to make many systems tractable. In this work, we show that neural-network wavefunctions are expressive enough to solve the full Coulomb problem of electrons and nuclei, and apply them to molecules of up to 27 particles, well beyond the few-particle systems that benchmark-quality all-particle calculations have reached. Physical symmetries are encoded natively, enabling compact networks with no pretraining required, reaching spectroscopic accuracy on the hydrogen isotopologues. Further, we show how the exactly rotationally invariant ground states can be used to construct ortho--para splittings that agree with experimental measurements: within 0.3\\% for H$_2$ and N$_2$, and within 2.1\\% for H$_2$O.",
-  "matched": [
-   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
-  ],
-  "ai4sci": true,
-  "tags": [
-   "benchmark"
-  ],
-  "relevance": 40,
-  "significance": 60,
-  "score": 54,
-  "verdict": "skim",
-  "lane": "ai4sci",
-  "rubric": {
-   "q1": 3,
-   "q2": 2,
-   "q3": 3,
-   "low_quality": false,
-   "why": "Genuine, well-validated advance in neural QMC beyond Born-Oppenheimer, but small molecules only and far from crystal structure prediction needs.",
-   "stage": "judge",
-   "verdict": "skim"
-  },
-  "summary": "Neural-network wavefunctions solving the full non-Born-Oppenheimer Coulomb problem for electrons and nuclei, up to 27 particles, with native symmetries; spectroscopic accuracy and ortho-para splittings matching experiment.",
-  "first_seen": "2026-12-09",
   "is_new": false
  }
 ]
