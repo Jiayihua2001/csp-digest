@@ -1,47 +1,6 @@
 [
  {
   "src": "arXiv",
-  "title": "Learning free-energy equations of state from energy-based diffusion models",
-  "date": "2026-12-15",
-  "arxiv_id": "2612.24550v1",
-  "url": "https://arxiv.org/abs/2612.24550v1",
-  "authors": [
-   "Gerrit Gerhartz",
-   "Tristan Bereau"
-  ],
-  "authors_all": [
-   "Gerrit Gerhartz",
-   "Tristan Bereau"
-  ],
-  "venue": "arXiv",
-  "abstract": "Free energies determine equations of state and phase diagrams, but standard simulation methods compute them one state point at a time. We show that equilibrium configurations at a few state points of a single temperature suffice to obtain accurate free energies, all thermodynamic observables and the phase diagram across densities, temperatures and compositions. An energy-based diffusion model trained on these configurations defines, for every state point, a path from the ideal gas to the target system. Thermodynamic integration along this path, with Metropolis-adjusted Monte Carlo correctors and free-energy perturbation at both ends, is asymptotically unbiased. The quality of the model affects only the efficiency of the estimate. The correctors sample the tempered path at any temperature, so the transfer to other temperatures does not require the network to generalize. The free energies are condensed into a smooth surface, from which all thermodynamic observables follow by automatic differentiation and phase diagrams by a convex-hull construction. For the Lennard-Jones fluid, a model trained on five state points at one temperature reproduces exact free energies in the same simulati",
-  "matched": [
-   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
-  ],
-  "ai4sci": true,
-  "tags": [
-   "generative-model"
-  ],
-  "relevance": 80,
-  "significance": 80,
-  "score": 80,
-  "verdict": "read",
-  "lane": "ai4sci",
-  "rubric": {
-   "q1": 4,
-   "q2": 4,
-   "q3": 4,
-   "low_quality": false,
-   "why": "Principled, unbiased generative free-energy method yielding full phase diagrams; directly relevant to finite-temperature polymorph ranking, though only Lennard-Jones validation is shown.",
-   "stage": "judge",
-   "verdict": "read"
-  },
-  "summary": "Energy-based diffusion model defines ideal-gas-to-target paths; thermodynamic integration with MCMC correctors and FEP gives asymptotically unbiased free energies across densities, temperatures, compositions from few training state points.",
-  "first_seen": "2026-12-16",
-  "is_new": false
- },
- {
-  "src": "arXiv",
   "title": "MatterGen2: Inverse design of inorganic materials with up to 100 atoms",
   "date": "2026-12-10",
   "arxiv_id": "2612.17224v1",
@@ -149,7 +108,7 @@
   },
   "summary": "Training-free protein diffusion using retrieval-based empirical denoiser averaging fragments across known structures; competitive designability on CPU, extends to motif scaffolding, sketches, all-atom design, and approximate likelihoods.",
   "first_seen": "2026-12-23",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "arXiv",
@@ -221,10 +180,10 @@
   "venue": "ChemRxiv",
   "abstract": "We present a framework in which unindexed powder X-ray diffraction (PXRD) patterns are used as an active bias within crystal structure prediction (CSP)-like simulations, rather than as a post hoc criterion for comparing fixed predicted crystal structures to lab data. The objective function guiding crystal structure optimisation combines the calculated crystal energy with a constrained dynamic time warping measure of disagreement between simulated and target diffraction patterns. We evaluate two applications of this approach. First, structures from an existing CSP landscape are locally refined against the PXRD data; for experimental PXRD patterns of benzimidazole and 5methyl-2-[(2-nitrophenyl) amino]-3-thiophenecarbonitrile (ROY), refinement substantially improves identification of the experimentally observed packing relative to direct comparison of the unrefined CSP structures. Second, we assess the same objective during Monte Carlo simulated annealing from quasi-random starting structures, so that PXRD data steer structure generation itself. This de novo workflow successfully recovers three benzimidazole polymorphs, including searches over competing space groups, whereas the flexi",
   "matched": [
-   "crystal energy landscape molecular",
+   "molecular crystal structure prediction",
    "genetic algorithm crystal structure prediction",
-   "organic crystal polymorph prediction",
-   "molecular crystal structure prediction"
+   "crystal energy landscape molecular",
+   "organic crystal polymorph prediction"
   ],
   "tags": [
    "polymorphism",
@@ -248,6 +207,57 @@
   "summary": "Uses unindexed PXRD as an active bias in CSP, combining lattice energy with constrained dynamic-time-warping pattern dissimilarity for both local refinement and de novo simulated-annealing structure generation.",
   "first_seen": "2026-12-21",
   "is_new": false
+ },
+ {
+  "src": "ChemRxiv",
+  "title": "GenPaCH: MLIP-Driven Crystal Structure Prediction with Generation-based Parent Selection and a Contact-Based Descriptor",
+  "date": "2026-12-24",
+  "doi": "10.26434/chemrxiv.15014829/v1",
+  "authors": [
+   "Norito Kawanaka",
+   "Vic Austen",
+   "Kazuhiro J. Fujimoto"
+  ],
+  "authors_all": [
+   "Norito Kawanaka",
+   "Vic Austen",
+   "Kazuhiro J. Fujimoto",
+   "Takeshi Yanai"
+  ],
+  "corresponding": [
+   "Takeshi Yanai"
+  ],
+  "cited_by": 0,
+  "venue": "ChemRxiv",
+  "abstract": "We developed GenPaCH, a genetic algorithm (GA) framework for molecular crystal structure prediction (CSP) based on the genetic algorithm Python package GAtor that accelerates structure relaxation using the UMA machine-learning interatomic potential (MLIP) and incorporates concurrent CPU-GPU execution. GenPaCH combines clustering based on the Hirshfeld Surface Descriptor (HSD) with a generation-based Boltzmann-type fitness function that progressively shifts the emphasis of parent selection from cluster size to intracluster energy differences and finally to individual relative energies. In searches targeting six crystal structures of four polycyclic aromatic hydrocarbons (PAHs), with the number of molecules per unit cell (Z) fixed to the experimental values, GenPaCH recovered experimental packings absent from the initial populations and improved existing structural matches. Lineage analysis showed that the generation-based selection pressure contributed to improving matches by reusing promising matching candidates, and that classification by the descriptor governed",
+  "matched": [
+   "molecular crystal structure prediction",
+   "genetic algorithm crystal structure prediction",
+   "crystal energy landscape molecular",
+   "organic crystal polymorph prediction"
+  ],
+  "tags": [
+   "genetic-algorithm",
+   "ML-potential",
+   "space-group"
+  ],
+  "relevance": 80,
+  "significance": 60,
+  "score": 62,
+  "verdict": "skim",
+  "lane": "mcsp",
+  "rubric": {
+   "q1": 3,
+   "q2": 4,
+   "q3": 2,
+   "low_quality": false,
+   "why": "Directly in reader's GAtor niche with transferable selection ideas, but validation is limited to six easy rigid PAH targets with fixed Z.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "GAtor-based GA using UMA MLIP relaxation, Hirshfeld-surface-descriptor clustering, and a generation-dependent Boltzmann fitness shifting selection from cluster size to individual energies; tested on PAHs.",
+  "first_seen": "2026-12-24",
+  "is_new": true
  },
  {
   "src": "arXiv",
@@ -451,10 +461,10 @@
   "venue": "ChemRxiv",
   "abstract": "Classical force-field models routinely used in computational Crystal Structure Prediction (CSP) either completely neglect induction in the electrostatic contribution, or approximate it using implicit solvation models like the polarizable continuum model (PCM). In this work, we integrate an explicit model for polarization, the self-consistent electronic response to point-charge field (SCERP) model, into the hybrid ab initio/empirical force-field (HAIEFF) class of CSP force-fields. In addition, we parameterize an empirical Mie potential in a manner consistent with the modified electrostatic model. The performance of the SCERP-embedded HAIEFF is benchmarked against a PCM counterpart across organic crystals from the CE\u2013755 dataset. Based on single-point evaluations of crystal cohesive energy, the SCERP model is found to rectify errors associated with the choice of PCM dielectric constant as well as the non-specific nature of the PCM approximation. When used in rigid-body minimizations, the two models perform largely on par with each other in predictions of crystal geometries and absolute cohesive energies. However, the packing-specific nature of the SCERP approach enhances its ability ",
   "matched": [
-   "crystal energy landscape molecular",
+   "molecular crystal structure prediction",
    "genetic algorithm crystal structure prediction",
-   "organic crystal polymorph prediction",
-   "molecular crystal structure prediction"
+   "crystal energy landscape molecular",
+   "organic crystal polymorph prediction"
   ],
   "tags": [
    "lattice-energy",

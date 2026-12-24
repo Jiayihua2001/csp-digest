@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-24",
+  "count": 10,
+  "new_count": 1,
+  "read_count": 2,
+  "skim_count": 8,
+  "synthesis": "Read MatterGen2, which scales diffusion-based inverse design to 100-atom cells, and the non-parametric protein diffusion paper. The landmark, Transferable Boltzmann Generators, is directly relevant to equilibrium sampling. In MCSP, the PXRD-guided mol-CSPy and GenPaCH genetic-algorithm papers are worth a skim.",
+  "landmark": {
+   "id": "arxiv:2406.14426",
+   "title": "Transferable Boltzmann Generators",
+   "url": "https://arxiv.org/abs/2406.14426",
+   "lane": "ai4sci",
+   "year": 2024,
+   "area": "simulation-and-sampling"
+  },
+  "top": [
+   {
+    "title": "MatterGen2: Inverse design of inorganic materials with up to 100 atoms",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Non-parametric diffusion models for proteins",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "A unifying approach to generative denoising and classical and quantum annealing",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-23",
   "count": 10,
   "new_count": 1,
