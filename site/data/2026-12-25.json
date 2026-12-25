@@ -1,0 +1,463 @@
+{
+ "date": "2026-12-25",
+ "scope": "molecular",
+ "synthesis": "One read: non-parametric diffusion models for proteins, a fresh take on generative modelling outside the usual learned-score setup. If time allows, skim the paper unifying generative denoising with classical and quantum annealing for theory, and the PXRD-guided mol-CSPy work for MCSP.",
+ "generated_at": "2026-12-25T15:01:59.501113Z",
+ "landmark": {
+  "id": "arxiv:2403.15734",
+  "doi": "10.1016/j.scib.2025.09.035",
+  "arxiv_id": "2403.15734",
+  "url": "https://arxiv.org/abs/2403.15734",
+  "area": "materials-discovery",
+  "title": "Space group informed transformer for crystalline materials generation",
+  "year": 2025,
+  "citations": 28,
+  "venue": "\u4e2d\u56fd\u79d1\u5b66\u901a\u62a5\uff1a\u82f1\u6587\u7248",
+  "authors": [
+   "Zhendong Cao",
+   "Xiaoshan Luo",
+   "Jian Lv"
+  ],
+  "authors_n": 4,
+  "abstract": "We introduce CrystalFormer, a transformer-based autoregressive model specifically designed for space group-controlled generation of crystalline materials. By explicitly incorporating space group symmetry, CrystalFormer greatly reduces the effective complexity of crystal space, which is essential for data-and compute-efficient generative modeling of crystalline materials. Leveraging the prominent discrete and sequential nature of the Wyckoff positions, CrystalFormer learns to generate crystals by directly predicting the species and coordinates of symmetry-inequivalent atoms in the unit cell. We",
+  "seed_title": "Space Group Informed Transformer for Crystalline Materials Generation",
+  "match": 1.0,
+  "lane": "ai4sci",
+  "picked_on": "2026-12-25",
+  "worth_30_min": "CrystalFormer was one of the first generative crystal models to build space-group symmetry directly into generation. It emits Wyckoff positions autoregressively instead of raw coordinates, which shrinks the effective search space. This is the same symmetry-first idea behind Genarris, recast as a learned generative prior. It is a concrete reference point next to diffusion models (MatterGen, DiffCSP) for symmetry-constrained structure generation.",
+  "inspiration": "Swap Genarris random symmetric sampling for a learned space-group-conditioned prior that seeds GAtor populations with plausible candidates. Use Wyckoff-token sequences as a GA genome, so crossover and mutation act on symmetry-respecting tokens. Extend this to molecular crystals with rigid-molecule orientations on special positions. Use model likelihoods to bias selection while DFT-D still makes the final ranking.",
+  "foundations": "Space groups, Wyckoff positions and site multiplicities. How symmetry reduces degrees of freedom. Autoregressive transformer factorization of a joint distribution. Handling periodic and continuous coordinates (lattice parameters, fractional positions) with suitable output distributions. The contrast between autoregressive and diffusion or flow generative models for crystals, and why explicit symmetry can be more data-efficient.",
+  "reading_guide": "Start with the abstract and the overview figure of the Wyckoff-sequence representation (about 5 min). Then read the method: tokenization, space-group conditioning, and how coordinates and lattice are modeled (12 min). Skim the generation and validity results and the comparison with diffusion baselines (8 min). Finish with the discussion of limitations and extensions (5 min). Skip training hyperparameters and appendix tables."
+ },
+ "items": [
+  {
+   "src": "arXiv",
+   "title": "Non-parametric diffusion models for proteins",
+   "date": "2026-12-22",
+   "arxiv_id": "2612.37480v1",
+   "url": "https://arxiv.org/abs/2612.37480v1",
+   "authors": [
+    "Wujie Wang",
+    "Junhao Xiong",
+    "Liam Bai"
+   ],
+   "authors_all": [
+    "Wujie Wang",
+    "Junhao Xiong",
+    "Liam Bai",
+    "Rian Kormos",
+    "John Ingraham",
+    "Gevorg Grigoryan"
+   ],
+   "venue": "arXiv",
+   "abstract": "Most modern generative protein design methods rely on neural networks. Can new proteins instead be generated directly from data? Diffusion models offer a natural setting for non-parametric generation: recurring local geometry in proteins can guide denoising across scales without copying training structures. We introduce OracleDiff, a family of protein diffusion models that constructs an approximate denoiser from known structures. At each step, OracleDiff retrieves and averages fragments across unrelated proteins to assemble new structures. Without training, OracleDiff generates designable, novel, and diverse backbones competitive with trained models, while sampling a chain takes seconds on a CPU. The same framework extends without retraining to motif scaffolding, unseen topologies from sketches, and all-atom sequence and side-chain design. Explicit retrieval also yields approximate likelihoods and energies for ranking structures and sequences. Generating directly from data also provides an interpretable probe of protein space, showing where retrieval memorizes training structures and where it generalizes.",
+   "matched": [
+    "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+    "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+   ],
+   "ai4sci": true,
+   "tags": [
+    "generative-model"
+   ],
+   "relevance": 80,
+   "significance": 80,
+   "score": 76,
+   "verdict": "read",
+   "lane": "ai4sci",
+   "rubric": {
+    "q1": 4,
+    "q2": 4,
+    "q3": 3,
+    "low_quality": false,
+    "why": "Conceptually fresh challenge to parametric generative models; retrieval denoiser idea transfers to crystal packing motifs; strong group, concrete claims, probes memorization vs generalization.",
+    "stage": "judge",
+    "verdict": "read"
+   },
+   "summary": "Training-free protein diffusion using retrieval-based empirical denoiser averaging fragments across known structures; competitive designability on CPU, extends to motif scaffolding, sketches, all-atom design, and approximate likelihoods.",
+   "first_seen": "2026-12-23",
+   "is_new": false
+  },
+  {
+   "src": "arXiv",
+   "title": "A unifying approach to generative denoising and classical and quantum annealing",
+   "date": "2026-12-21",
+   "arxiv_id": "2612.35169v1",
+   "url": "https://arxiv.org/abs/2612.35169v1",
+   "authors": [
+    "Alfredo Fiorentino",
+    "Timo Reents",
+    "Filippo Montorsi"
+   ],
+   "authors_all": [
+    "Alfredo Fiorentino",
+    "Timo Reents",
+    "Filippo Montorsi",
+    "Enrico Drigo",
+    "Giovanni Pizzi",
+    "Federico Grasselli",
+    "Nicola Marzari"
+   ],
+   "venue": "arXiv",
+   "abstract": "Finding the optimal atomic configuration under given thermodynamic or chemical conditions is a central challenge in materials science. A wide range of approaches has been proposed for this task, from simulated and quantum annealing to score-based denoising with generative models. However, no method is considered universally optimal, and systematic comparisons are often lacking, limiting our ability to understand, select, and improve these strategies. In this work, we propose a unifying perspective on annealing and denoising methods through a twofold analysis. First, we highlight their common adiabatic structure by using the mapping between the Fokker--Planck equation and an imaginary-time quantum evolution, whose Hamiltonian depends on the control parameter of each method. This unified adiabatic framework allows us to identify qualitative differences between the methods and to design more efficient control-parameter schedules for illustrative problems. Second, we analyze the properties of the force field driving the optimization. Simulated annealing, quantum annealing, and simulated quantum annealing rely on the Born--Oppenheimer potential, whereas score-based generative models are",
+   "matched": [
+    "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+   ],
+   "ai4sci": true,
+   "tags": [
+    "generative-model",
+    "lattice-energy"
+   ],
+   "relevance": 80,
+   "significance": 60,
+   "score": 70,
+   "verdict": "skim",
+   "lane": "ai4sci",
+   "rubric": {
+    "q1": 3,
+    "q2": 4,
+    "q3": 4,
+    "low_quality": false,
+    "why": "Theoretical unification relevant to structure search and generative models, potentially useful for schedule design; but results appear limited to illustrative problems rather than demonstrated SOTA.",
+    "stage": "judge",
+    "verdict": "skim"
+   },
+   "summary": "Maps simulated/quantum annealing and score-based denoising onto a common adiabatic imaginary-time quantum evolution via Fokker-Planck, enabling comparison of driving forces and design of better control schedules.",
+   "first_seen": "2026-12-22",
+   "is_new": false
+  },
+  {
+   "src": "ChemRxiv",
+   "title": "Crystal Structure Prediction Guided by Unindexed Powder X-Ray Diffraction in mol-CSPy",
+   "date": "2026-12-21",
+   "doi": "10.26434/chemrxiv.15014534/v1",
+   "authors": [
+    "James O. D. Bramley",
+    "Payam Kalhor",
+    "Graeme M. Day"
+   ],
+   "authors_all": [
+    "James O. D. Bramley",
+    "Payam Kalhor",
+    "Graeme M. Day"
+   ],
+   "corresponding": [
+    "Graeme M. Day"
+   ],
+   "cited_by": 0,
+   "venue": "ChemRxiv",
+   "abstract": "We present a framework in which unindexed powder X-ray diffraction (PXRD) patterns are used as an active bias within crystal structure prediction (CSP)-like simulations, rather than as a post hoc criterion for comparing fixed predicted crystal structures to lab data. The objective function guiding crystal structure optimisation combines the calculated crystal energy with a constrained dynamic time warping measure of disagreement between simulated and target diffraction patterns. We evaluate two applications of this approach. First, structures from an existing CSP landscape are locally refined against the PXRD data; for experimental PXRD patterns of benzimidazole and 5methyl-2-[(2-nitrophenyl) amino]-3-thiophenecarbonitrile (ROY), refinement substantially improves identification of the experimentally observed packing relative to direct comparison of the unrefined CSP structures. Second, we assess the same objective during Monte Carlo simulated annealing from quasi-random starting structures, so that PXRD data steer structure generation itself. This de novo workflow successfully recovers three benzimidazole polymorphs, including searches over competing space groups, whereas the flexi",
+   "matched": [
+    "genetic algorithm crystal structure prediction",
+    "crystal energy landscape molecular",
+    "organic crystal polymorph prediction",
+    "molecular crystal structure prediction"
+   ],
+   "tags": [
+    "polymorphism",
+    "space-group",
+    "benchmark"
+   ],
+   "relevance": 80,
+   "significance": 60,
+   "score": 62,
+   "verdict": "skim",
+   "lane": "mcsp",
+   "rubric": {
+    "q1": 3,
+    "q2": 4,
+    "q3": 2,
+    "low_quality": false,
+    "why": "Directly relevant MCSP method from the Day group; experiment-guided search could fit a GA fitness function, but validation is limited to benzimidazole and ROY.",
+    "stage": "judge",
+    "verdict": "skim"
+   },
+   "summary": "Uses unindexed PXRD as an active bias in CSP, combining lattice energy with constrained dynamic-time-warping pattern dissimilarity for both local refinement and de novo simulated-annealing structure generation.",
+   "first_seen": "2026-12-21",
+   "is_new": false
+  },
+  {
+   "src": "ChemRxiv",
+   "title": "GenPaCH: MLIP-Driven Crystal Structure Prediction with Generation-based Parent Selection and a Contact-Based Descriptor",
+   "date": "2026-12-24",
+   "doi": "10.26434/chemrxiv.15014829/v1",
+   "authors": [
+    "Norito Kawanaka",
+    "Vic Austen",
+    "Kazuhiro J. Fujimoto"
+   ],
+   "authors_all": [
+    "Norito Kawanaka",
+    "Vic Austen",
+    "Kazuhiro J. Fujimoto",
+    "Takeshi Yanai"
+   ],
+   "corresponding": [
+    "Takeshi Yanai"
+   ],
+   "cited_by": 0,
+   "venue": "ChemRxiv",
+   "abstract": "We developed GenPaCH, a genetic algorithm (GA) framework for molecular crystal structure prediction (CSP) based on the genetic algorithm Python package GAtor that accelerates structure relaxation using the UMA machine-learning interatomic potential (MLIP) and incorporates concurrent CPU-GPU execution. GenPaCH combines clustering based on the Hirshfeld Surface Descriptor (HSD) with a generation-based Boltzmann-type fitness function that progressively shifts the emphasis of parent selection from cluster size to intracluster energy differences and finally to individual relative energies. In searches targeting six crystal structures of four polycyclic aromatic hydrocarbons (PAHs), with the number of molecules per unit cell (Z) fixed to the experimental values, GenPaCH recovered experimental packings absent from the initial populations and improved existing structural matches. Lineage analysis showed that the generation-based selection pressure contributed to improving matches by reusing promising matching candidates, and that classification by the descriptor governed",
+   "matched": [
+    "genetic algorithm crystal structure prediction",
+    "crystal energy landscape molecular",
+    "organic crystal polymorph prediction",
+    "molecular crystal structure prediction"
+   ],
+   "tags": [
+    "genetic-algorithm",
+    "ML-potential",
+    "space-group"
+   ],
+   "relevance": 80,
+   "significance": 60,
+   "score": 62,
+   "verdict": "skim",
+   "lane": "mcsp",
+   "rubric": {
+    "q1": 3,
+    "q2": 4,
+    "q3": 2,
+    "low_quality": false,
+    "why": "Directly in reader's GAtor niche with transferable selection ideas, but validation is limited to six easy rigid PAH targets with fixed Z.",
+    "stage": "judge",
+    "verdict": "skim"
+   },
+   "summary": "GAtor-based GA using UMA MLIP relaxation, Hirshfeld-surface-descriptor clustering, and a generation-dependent Boltzmann fitness shifting selection from cluster size to individual energies; tested on PAHs.",
+   "first_seen": "2026-12-24",
+   "is_new": false
+  },
+  {
+   "src": "arXiv",
+   "title": "On Data-Regularized Entropic Optimal Transport and Exponentially-Tilted Joint Diffusion Models",
+   "date": "2026-12-15",
+   "arxiv_id": "2612.24153v2",
+   "url": "https://arxiv.org/abs/2612.24153v2",
+   "authors": [
+    "Marco Bertolini",
+    "Tuan Le",
+    "Djork-Arn\u00e9 Clevert"
+   ],
+   "authors_all": [
+    "Marco Bertolini",
+    "Tuan Le",
+    "Djork-Arn\u00e9 Clevert"
+   ],
+   "venue": "arXiv",
+   "abstract": "We show that any exponentially-tilted diffusion model trained on a joint distribution solves an entropy-regularized optimal transport (OT) problem with the data coupling as reference, which we denote ``data-regularized'' entropic OT problem. We show that our proposed solution is optimal with respect to shifted marginals and we derive its exact relation to the classical entropic OT plan through a mutual information identity. Thanks to the flexibility in choosing data couplings and cost functions, our framework readily applies across diverse domains in chemistry and biology that typically require computationally intensive OT or Schr\u00f6dinger Bridge algorithms. Crucially, by training a single joint diffusion model with standard score matching, our approach avoids complex iterative training schemes while achieving near state-of-the-art performance on several challenging tasks: molecular detoxification (mapping toxic molecules to inactive counterparts), single-cell perturbation response prediction, and transition path sampling in molecular dynamics.",
+   "matched": [
+    "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+   ],
+   "ai4sci": true,
+   "tags": [
+    "generative-model",
+    "free-energy"
+   ],
+   "relevance": 60,
+   "significance": 60,
+   "score": 60,
+   "verdict": "skim",
+   "lane": "ai4sci",
+   "rubric": {
+    "q1": 3,
+    "q2": 3,
+    "q3": 3,
+    "low_quality": false,
+    "why": "Clean theoretical link between diffusion and entropic OT, but near-SOTA results and niche framing; useful theory, not landmark, little direct MCSP relevance.",
+    "stage": "judge",
+    "verdict": "skim"
+   },
+   "summary": "Proves exponentially-tilted joint diffusion models solve entropic OT with data coupling as reference; relates to classical EOT via mutual information; avoids iterative Schrodinger-bridge training.",
+   "first_seen": "2026-12-21",
+   "is_new": false
+  },
+  {
+   "src": "journal",
+   "title": "Differentiable free-energy surface as a variational approach to directly observing rare events using generative deep learning models",
+   "date": "2026-12-21",
+   "doi": "10.1038/s42256-026-01361-2",
+   "authors": [
+    "Shuo-Hui Li",
+    "Chen Chen",
+    "Yao-Wen Zhang"
+   ],
+   "authors_all": [
+    "Shuo-Hui Li",
+    "Chen Chen",
+    "Yao-Wen Zhang",
+    "Ding Pan"
+   ],
+   "corresponding": [
+    "Ding Pan"
+   ],
+   "cited_by": 0,
+   "venue": "Nature Machine Intelligence",
+   "abstract": "",
+   "matched": [
+    ""
+   ],
+   "ai4sci": true,
+   "tags": [
+    "generative-model"
+   ],
+   "relevance": 60,
+   "significance": 60,
+   "score": 60,
+   "verdict": "skim",
+   "lane": "ai4sci",
+   "rubric": {
+    "q1": 3,
+    "q2": 3,
+    "q3": 3,
+    "low_quality": false,
+    "why": "Boltzmann-generator-adjacent rare-event sampling in a strong venue, relevant to polymorph transitions, but with no abstract the novelty and evidence cannot be verified.",
+    "stage": "judge",
+    "verdict": "skim"
+   },
+   "summary": "Apparently a generative model (likely flow/Boltzmann-generator style) trained variationally on a differentiable free-energy surface to sample rare events directly, bypassing long MD or enhanced sampling.",
+   "first_seen": "2026-12-21",
+   "is_new": false
+  },
+  {
+   "src": "arXiv",
+   "title": "Ab initio learning of electronic ground states and responses",
+   "date": "2026-12-21",
+   "arxiv_id": "2612.34181v1",
+   "url": "https://arxiv.org/abs/2612.34181v1",
+   "authors": [
+    "Tianyu Zhang",
+    "Roy Liu",
+    "Tong Su"
+   ],
+   "authors_all": [
+    "Tianyu Zhang",
+    "Roy Liu",
+    "Tong Su",
+    "Yongqiang Cheng",
+    "Zhantao Chen"
+   ],
+   "venue": "arXiv",
+   "abstract": "Electronic structure underlies many materials properties and provides a fundamental basis for understanding and discovering materials. Ab initio methods such as density functional theory (DFT) and density functional perturbation theory (DFPT) provide predictive access to electronic ground states and their responses, but their computational cost limits the exploration of vast configurational and compositional spaces, a challenge further amplified by generative models. Here, we introduce Implicit Neural Electronic Structure (INES), a framework for the ab initio learning of electronic ground states and first-order responses directly from the governing variational and perturbative equations, without requiring DFT- or DFPT-generated electronic-state labels. We show that INES captures ground-state and response physics across crystal structures and chemical compositions, generalizes to substantially larger systems, and enables systematic refinement toward first-principles accuracy. Across diverse materials, refinement yields a median relative polarizability error of approximately 0.2% with respect to DFPT. These capabilities establish a route toward scalable and transferable electronic-st",
+   "matched": [
+    "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+   ],
+   "ai4sci": true,
+   "tags": [
+    "generative-model"
+   ],
+   "relevance": 60,
+   "significance": 60,
+   "score": 60,
+   "verdict": "skim",
+   "lane": "ai4sci",
+   "rubric": {
+    "q1": 3,
+    "q2": 3,
+    "q3": 3,
+    "low_quality": false,
+    "why": "Interesting label-free physics-informed electronic structure idea with numbers, but early-stage, not MCSP, and evidence of landmark impact is limited.",
+    "stage": "judge",
+    "verdict": "skim"
+   },
+   "summary": "Label-free neural representation of electron density/wavefunctions trained directly on DFT variational and DFPT perturbative equations, transferable across crystals and compositions, refinable to about 0.2% polarizability error.",
+   "first_seen": "2026-12-22",
+   "is_new": false
+  },
+  {
+   "src": "ChemRxiv",
+   "title": "Unified Development of Polarization-Embedded Hybrid Ab Initio/Empirical Force-Fields for Crystal Structure Prediction",
+   "date": "2026-12-17",
+   "doi": "10.26434/chemrxiv.15014204/v1",
+   "authors": [
+    "Benjamin I. Tan",
+    "Yizu Zhang",
+    "David H. Bowskill"
+   ],
+   "authors_all": [
+    "Benjamin I. Tan",
+    "Yizu Zhang",
+    "David H. Bowskill",
+    "Adam Keates",
+    "Isaac J. Sugden",
+    "Constantinos C. Pantelides",
+    "Claire S. Adjiman"
+   ],
+   "corresponding": [
+    "Claire S. Adjiman"
+   ],
+   "cited_by": 0,
+   "venue": "ChemRxiv",
+   "abstract": "Classical force-field models routinely used in computational Crystal Structure Prediction (CSP) either completely neglect induction in the electrostatic contribution, or approximate it using implicit solvation models like the polarizable continuum model (PCM). In this work, we integrate an explicit model for polarization, the self-consistent electronic response to point-charge field (SCERP) model, into the hybrid ab initio/empirical force-field (HAIEFF) class of CSP force-fields. In addition, we parameterize an empirical Mie potential in a manner consistent with the modified electrostatic model. The performance of the SCERP-embedded HAIEFF is benchmarked against a PCM counterpart across organic crystals from the CE\u2013755 dataset. Based on single-point evaluations of crystal cohesive energy, the SCERP model is found to rectify errors associated with the choice of PCM dielectric constant as well as the non-specific nature of the PCM approximation. When used in rigid-body minimizations, the two models perform largely on par with each other in predictions of crystal geometries and absolute cohesive energies. However, the packing-specific nature of the SCERP approach enhances its ability ",
+   "matched": [
+    "genetic algorithm crystal structure prediction",
+    "crystal energy landscape molecular",
+    "organic crystal polymorph prediction",
+    "molecular crystal structure prediction"
+   ],
+   "tags": [
+    "lattice-energy",
+    "space-group",
+    "benchmark"
+   ],
+   "relevance": 60,
+   "significance": 60,
+   "score": 56,
+   "verdict": "skim",
+   "lane": "mcsp",
+   "rubric": {
+    "q1": 3,
+    "q2": 3,
+    "q3": 2,
+    "low_quality": false,
+    "why": "Competent Adjiman-group CSP energy-model refinement. Geometries and cohesive energies are roughly on par with PCM, so the gain looks incremental, not a ranking breakthrough.",
+    "stage": "judge",
+    "verdict": "skim"
+   },
+   "summary": "Embeds explicit self-consistent polarization (SCERP) into hybrid ab initio/empirical CSP force fields with a reparameterized Mie potential, replacing PCM-based induction; benchmarked on the CE-755 cohesive energies.",
+   "first_seen": "2026-12-17",
+   "is_new": false
+  },
+  {
+   "src": "arXiv",
+   "title": "DiffraCSP: Asynchronous Dual-Stream Flows for Crystal Generation and Diffraction Inversion",
+   "date": "2026-12-24",
+   "arxiv_id": "2612.41067v1",
+   "url": "https://arxiv.org/abs/2612.41067v1",
+   "authors": [
+    "Hanyu Gao",
+    "Bin Cao",
+    "Chenlin Chai"
+   ],
+   "authors_all": [
+    "Hanyu Gao",
+    "Bin Cao",
+    "Chenlin Chai",
+    "Qiang Liu"
+   ],
+   "venue": "arXiv",
+   "abstract": "De novo crystal generation asks which structures could form, yet materials discovery often demands knowing which structure actually formed. We present DiffraCSP, a continuous-flow framework that unifies de novo generation with diffraction-based structure determination. Its dual-stream Transformer reconstructs 3D crystal structures directly from full 1D powder X-ray diffraction (PXRD) profiles and compositional constraints, without prior indexing or space-group assignment. On PXRD-Bench profiles with known element counts and unseen structural prototypes, DiffraCSP recovers 51.46% of structures within 20 candidates, compared with 11.12% for a composition-only model and 35.89% for the strongest PXRD baseline. Without PXRD, the same model generates 1,000 crystals de novo on MP-20 in 6.4 seconds, with 42.68% satisfying all three criteria of stability, uniqueness, and novelty. DiffraCSP thus bridges predictive and experimental materials discovery by proposing novel structures before synthesis and revealing unknown structures after synthesis.",
+   "matched": [
+    "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+    "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+   ],
+   "ai4sci": true,
+   "tags": [],
+   "relevance": 60,
+   "significance": 60,
+   "score": 56,
+   "verdict": "skim",
+   "lane": "ai4sci",
+   "rubric": {
+    "q1": 3,
+    "q2": 3,
+    "q3": 2,
+    "low_quality": false,
+    "why": "Competent flow-matching CSP variant with clear numbers, but inorganic MP-20 scope; PXRD-conditioned generation loosely relevant to polymorph identification, not landmark.",
+    "stage": "judge",
+    "verdict": "skim"
+   },
+   "summary": "Flow-matching dual-stream Transformer that generates inorganic crystals de novo or conditioned on full PXRD profiles without indexing; 51% top-20 recovery vs 36% best PXRD baseline.",
+   "first_seen": "2026-12-25",
+   "is_new": true
+  }
+ ]
+}

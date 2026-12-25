@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-25",
+  "count": 9,
+  "new_count": 1,
+  "read_count": 1,
+  "skim_count": 8,
+  "synthesis": "One read: non-parametric diffusion models for proteins, a fresh take on generative modelling outside the usual learned-score setup. If time allows, skim the paper unifying generative denoising with classical and quantum annealing for theory, and the PXRD-guided mol-CSPy work for MCSP.",
+  "landmark": {
+   "id": "arxiv:2403.15734",
+   "title": "Space group informed transformer for crystalline materials generation",
+   "url": "https://arxiv.org/abs/2403.15734",
+   "lane": "ai4sci",
+   "year": 2025,
+   "area": "materials-discovery"
+  },
+  "top": [
+   {
+    "title": "Non-parametric diffusion models for proteins",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "A unifying approach to generative denoising and classical and quantum annealing",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   },
+   {
+    "title": "Crystal Structure Prediction Guided by Unindexed Powder X-Ray Diffraction in mol-CSPy",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-24",
   "count": 10,
   "new_count": 1,
