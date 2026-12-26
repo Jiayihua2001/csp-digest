@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-26",
+  "count": 9,
+  "new_count": 0,
+  "read_count": 1,
+  "skim_count": 8,
+  "synthesis": "Only one read: non-parametric diffusion models for proteins, a generative-modelling idea relevant beyond proteins. For MCSP, skim mol-CSPy's unindexed-PXRD-guided search and GenPaCH's generation-based parent selection, which bears on GA design. Landmark: Kaplan et al.'s 2020 scaling laws, background for every foundation-model claim.",
+  "landmark": {
+   "id": "arxiv:2001.08361",
+   "title": "Scaling Laws for Neural Language Models",
+   "url": "https://arxiv.org/abs/2001.08361",
+   "lane": "ai4sci",
+   "year": 2020,
+   "area": "ml-foundations"
+  },
+  "top": [
+   {
+    "title": "Non-parametric diffusion models for proteins",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "A unifying approach to generative denoising and classical and quantum annealing",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   },
+   {
+    "title": "Crystal Structure Prediction Guided by Unindexed Powder X-Ray Diffraction in mol-CSPy",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-25",
   "count": 9,
   "new_count": 1,

@@ -426,6 +426,6 @@
   },
   "summary": "Flow-matching dual-stream Transformer that generates inorganic crystals de novo or conditioned on full PXRD profiles without indexing; 51% top-20 recovery vs 36% best PXRD baseline.",
   "first_seen": "2026-12-25",
-  "is_new": true
+  "is_new": false
  }
 ]

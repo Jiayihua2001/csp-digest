@@ -234,6 +234,15 @@
 "verdict": "skip",
 "why": "Primarily experimental high-pressure polymorph discovery of one drug system; application, not a methodological CSP advan"
 },
+"10.1021/acs.cgd.6c01638": {
+"date": "2026-12-26",
+"lane": "mcsp",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Application of existing methods to one system (acridine); mixes experiment and fine-tuned MLIP for a single molecule."
+},
 "10.1021/acs.inorgchem.6c04371": {
 "date": "2026-11-14",
 "lane": "mcsp",
@@ -401,6 +410,15 @@
 "verdict": "skip",
 "why": "Application of ML screening to battery electrolyte diluents; not MCSP, not a landmark AI-for-science result"
 },
+"10.1021/jacs.6c17593": {
+"date": "2026-12-26",
+"lane": "ai4sci",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "LLM-assisted literature triage for Fischer-Tropsch catalysis; a meta-analysis and tooling workflow, not MCSP or landmark"
+},
 "10.1021/jacs.6c17884": {
 "date": "2026-10-28",
 "lane": "ai4sci",
@@ -481,6 +499,15 @@
 "v": "2026-10-26.1",
 "verdict": "skip",
 "why": "Applies GBDT/GAN ML to catalytic ozonation catalyst screening; not MCSP or landmark AI-for-science theory"
+},
+"10.1021/jacsau.6c01225": {
+"date": "2026-12-26",
+"lane": "mcsp",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Experimental synchrotron imaging of CaCO3 precipitation; no computational or AI method, unrelated to MCSP."
 },
 "10.1038/d41586-026-03473-6": {
 "date": "2026-11-25",
