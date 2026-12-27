@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-27",
+  "count": 9,
+  "new_count": 0,
+  "read_count": 1,
+  "skim_count": 8,
+  "synthesis": "One read: non-parametric diffusion models for proteins, a fresh take on generative structure modeling worth 30 minutes. For MCSP, skim mol-CSPy's unindexed-PXRD-guided search and GenPaCH's generation-based parent selection, both relevant to GA polymorph workflows. Landmark: Evolution Through Large Models, on LLMs acting as mutation operators.",
+  "landmark": {
+   "id": "arxiv:2206.08896",
+   "title": "Evolution Through Large Models",
+   "url": "https://arxiv.org/abs/2206.08896",
+   "lane": "ai4sci",
+   "year": 2023,
+   "area": "search-and-evolution"
+  },
+  "top": [
+   {
+    "title": "Non-parametric diffusion models for proteins",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "A unifying approach to generative denoising and classical and quantum annealing",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   },
+   {
+    "title": "Crystal Structure Prediction Guided by Unindexed Powder X-Ray Diffraction in mol-CSPy",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-26",
   "count": 9,
   "new_count": 0,
