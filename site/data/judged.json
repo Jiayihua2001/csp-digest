@@ -184,6 +184,15 @@
 "verdict": "skip",
 "why": "Experimental structure determination and characterisation of one specific compound; application, not a methodological ad"
 },
+"10.1016/j.ssc.2026.116745": {
+"date": "2026-12-28",
+"lane": "mcsp",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Evaluative review of ML materials discovery; no clear new method or SOTA result"
+},
 "10.1021/acs.cgd.6c00659": {
 "date": "2026-10-31",
 "lane": "mcsp",
@@ -278,6 +287,15 @@
 "v": "2026-10-26.1",
 "verdict": "skip",
 "why": "Applies existing MACE-OFF potential comparison to benchmark molecules; incremental ML-potential evaluation, not a method"
+},
+"10.1021/acs.jpcb.6c05805": {
+"date": "2026-12-28",
+"lane": "mcsp",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Application of U-Net segmentation to one system's experimental crystallization monitoring; not MCSP methodology"
 },
 "10.1021/acs.jpclett.6c02885": {
 "date": "2026-11-15",
@@ -1849,6 +1867,15 @@
 "v": "2026-10-26.1",
 "verdict": "skip",
 "why": "Applies ChemBERTa with solvent descriptors to a 2,400-record benchmark; incremental model tweak, not a landmark or new M"
+},
+"10.70923/001c.178070": {
+"date": "2026-12-28",
+"lane": "mcsp",
+"model": "claude-haiku-5-5",
+"stage": "triage",
+"v": "2026-10-26.1",
+"verdict": "skip",
+"why": "Cold fusion-style energy converter claim; unrelated to MCSP or AI-for-science landmarks, no credible computational metho"
 },
 "10.83906/s3034551026040044": {
 "date": "2026-12-25",

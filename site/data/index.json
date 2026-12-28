@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-28",
+  "count": 9,
+  "new_count": 0,
+  "read_count": 1,
+  "skim_count": 8,
+  "synthesis": "One read: non-parametric diffusion models for proteins, a fresh take on generative modeling that does without a learned score network. For MCSP, skim the mol-CSPy search guided by unindexed powder XRD. The landmark, Tensor Field Networks, is the equivariance foundation under modern ML potentials and generators.",
+  "landmark": {
+   "id": "arxiv:1802.08219",
+   "title": "Tensor field networks: Rotation- and translation-equivariant neural networks for 3D point clouds",
+   "url": "https://arxiv.org/abs/1802.08219",
+   "lane": "ai4sci",
+   "year": 2018,
+   "area": "ml-foundations"
+  },
+  "top": [
+   {
+    "title": "Non-parametric diffusion models for proteins",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "A unifying approach to generative denoising and classical and quantum annealing",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   },
+   {
+    "title": "Crystal Structure Prediction Guided by Unindexed Powder X-Ray Diffraction in mol-CSPy",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-27",
   "count": 9,
   "new_count": 0,
