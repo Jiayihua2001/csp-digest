@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-29",
+  "count": 12,
+  "new_count": 3,
+  "read_count": 1,
+  "skim_count": 11,
+  "synthesis": "One read: non-parametric diffusion models for proteins, a fresh take on diffusion generative modelling beyond learned score networks. If skimming, the mol-CSPy PXRD-guided CSP and the denoising/annealing unification are closest to your work. Landmark: Battaglia et al. 2018 on graph networks and relational inductive biases.",
+  "landmark": {
+   "id": "arxiv:1806.01261",
+   "title": "Relational inductive biases, deep learning, and graph networks",
+   "url": "https://arxiv.org/abs/1806.01261",
+   "lane": "ai4sci",
+   "year": 2018,
+   "area": "ml-foundations"
+  },
+  "top": [
+   {
+    "title": "Non-parametric diffusion models for proteins",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "A unifying approach to generative denoising and classical and quantum annealing",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   },
+   {
+    "title": "Crystal Structure Prediction Guided by Unindexed Powder X-Ray Diffraction in mol-CSPy",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-28",
   "count": 9,
   "new_count": 0,

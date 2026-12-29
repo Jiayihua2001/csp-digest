@@ -116,10 +116,10 @@
   "venue": "ChemRxiv",
   "abstract": "We present a framework in which unindexed powder X-ray diffraction (PXRD) patterns are used as an active bias within crystal structure prediction (CSP)-like simulations, rather than as a post hoc criterion for comparing fixed predicted crystal structures to lab data. The objective function guiding crystal structure optimisation combines the calculated crystal energy with a constrained dynamic time warping measure of disagreement between simulated and target diffraction patterns. We evaluate two applications of this approach. First, structures from an existing CSP landscape are locally refined against the PXRD data; for experimental PXRD patterns of benzimidazole and 5methyl-2-[(2-nitrophenyl) amino]-3-thiophenecarbonitrile (ROY), refinement substantially improves identification of the experimentally observed packing relative to direct comparison of the unrefined CSP structures. Second, we assess the same objective during Monte Carlo simulated annealing from quasi-random starting structures, so that PXRD data steer structure generation itself. This de novo workflow successfully recovers three benzimidazole polymorphs, including searches over competing space groups, whereas the flexi",
   "matched": [
-   "genetic algorithm crystal structure prediction",
+   "organic crystal polymorph prediction",
    "crystal energy landscape molecular",
-   "molecular crystal structure prediction",
-   "organic crystal polymorph prediction"
+   "genetic algorithm crystal structure prediction",
+   "molecular crystal structure prediction"
   ],
   "tags": [
    "polymorphism",
@@ -167,10 +167,10 @@
   "venue": "ChemRxiv",
   "abstract": "We developed GenPaCH, a genetic algorithm (GA) framework for molecular crystal structure prediction (CSP) based on the genetic algorithm Python package GAtor that accelerates structure relaxation using the UMA machine-learning interatomic potential (MLIP) and incorporates concurrent CPU-GPU execution. GenPaCH combines clustering based on the Hirshfeld Surface Descriptor (HSD) with a generation-based Boltzmann-type fitness function that progressively shifts the emphasis of parent selection from cluster size to intracluster energy differences and finally to individual relative energies. In searches targeting six crystal structures of four polycyclic aromatic hydrocarbons (PAHs), with the number of molecules per unit cell (Z) fixed to the experimental values, GenPaCH recovered experimental packings absent from the initial populations and improved existing structural matches. Lineage analysis showed that the generation-based selection pressure contributed to improving matches by reusing promising matching candidates, and that classification by the descriptor governed",
   "matched": [
-   "genetic algorithm crystal structure prediction",
+   "organic crystal polymorph prediction",
    "crystal energy landscape molecular",
-   "molecular crystal structure prediction",
-   "organic crystal polymorph prediction"
+   "genetic algorithm crystal structure prediction",
+   "molecular crystal structure prediction"
   ],
   "tags": [
    "genetic-algorithm",
@@ -332,6 +332,96 @@
   "is_new": false
  },
  {
+  "src": "arXiv",
+  "title": "A transferable map from local structure to the Kohn Sham potential",
+  "date": "2026-12-25",
+  "arxiv_id": "2612.42171v1",
+  "url": "https://arxiv.org/abs/2612.42171v1",
+  "authors": [
+   "Liang Fu"
+  ],
+  "authors_all": [
+   "Liang Fu"
+  ],
+  "venue": "arXiv",
+  "abstract": "By exploiting the local nature of chemical bonding, we learn a transferable map from structure to the Kohn--Sham potential, using the electron densities of small systems as training data. A neural network determines each bond's contribution to the potential from its local geometry. A single diagonalization of the resulting Kohn--Sham Hamiltonian then yields the electron density of the entire system. We train this structure-to-potential (S2P) map on small hydrocarbons and apply it to predict the electron densities of larger ones, achieving lower mean error than any of seven widely used density functionals.",
+  "matched": [
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+  ],
+  "ai4sci": true,
+  "tags": [],
+  "relevance": 60,
+  "significance": 60,
+  "score": 60,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 3,
+   "low_quality": false,
+   "why": "Interesting electronic-structure ML idea with concrete evidence, but limited to hydrocarbon densities; not MCSP ranking nor landmark-tier.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Neural network predicts bond-local contributions to the Kohn-Sham potential from geometry; one diagonalization yields densities of large hydrocarbons, beating seven common functionals on density error.",
+  "first_seen": "2026-12-29",
+  "is_new": true
+ },
+ {
+  "src": "arXiv",
+  "title": "Molecular Dynamics with Universal Hamiltonian Flow Maps Across Chemical Space",
+  "date": "2026-12-28",
+  "arxiv_id": "2612.45361v1",
+  "url": "https://arxiv.org/abs/2612.45361v1",
+  "authors": [
+   "Winfried Ripken",
+   "Michael Plainer",
+   "Gregor Lied"
+  ],
+  "authors_all": [
+   "Winfried Ripken",
+   "Michael Plainer",
+   "Gregor Lied",
+   "J. Thorben Frank",
+   "Max Eissler",
+   "Oliver T. Unke",
+   "Frank No\u00e9",
+   "Klaus-Robert M\u00fcller",
+   "Stefan Chmiela"
+  ],
+  "venue": "arXiv",
+  "abstract": "Machine-learned force fields (MLFFs) have substantially reduced the cost of predicting quantum-mechanical forces, yet molecular dynamics remains limited by the need for sequential femtosecond integration steps. Here, we show that the same static datasets used to train general-purpose MLFFs suffice to train a transferable, large-timestep molecular propagator, without generating reference trajectories. Our approach learns universal Hamiltonian flow maps (UHFMs) by combining instantaneous force matching with temporal self-consistency across integration timesteps. Trained on nearly four million static structures and quantum-mechanical force labels, a single UHFM generalizes across molecular systems, conformations and a continuous range of integration timesteps without per-system fine-tuning. At timesteps of 25fs, our model closely reproduces conformational populations and transition statistics of conventional MLFF simulations and achieves 27x higher throughput than a state-of-the-art MLFF for a system of 192,000 atoms. The same UHFM model captures complex biomolecular processes, including protein-ligand dissociation. By varying the timestep, simulations can automatically fast-forward t",
+  "matched": [
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "genetic-algorithm",
+   "ML-potential",
+   "lattice-energy",
+   "conformational"
+  ],
+  "relevance": 60,
+  "significance": 60,
+  "score": 60,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 3,
+   "low_quality": false,
+   "why": "A genuinely interesting idea (flow-map consistency training applied to MD) from a strong group, but an accelerator rather than a landmark, and peripheral to MCSP.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Trains a transferable large-timestep MD propagator (Hamiltonian flow map) from static MLFF datasets via force matching plus temporal self-consistency, with no reference trajectories; 25 fs steps, 27x throughput.",
+  "first_seen": "2026-12-29",
+  "is_new": true
+ },
+ {
   "src": "ChemRxiv",
   "title": "Unified Development of Polarization-Embedded Hybrid Ab Initio/Empirical Force-Fields for Crystal Structure Prediction",
   "date": "2026-12-17",
@@ -357,10 +447,10 @@
   "venue": "ChemRxiv",
   "abstract": "Classical force-field models routinely used in computational Crystal Structure Prediction (CSP) either completely neglect induction in the electrostatic contribution, or approximate it using implicit solvation models like the polarizable continuum model (PCM). In this work, we integrate an explicit model for polarization, the self-consistent electronic response to point-charge field (SCERP) model, into the hybrid ab initio/empirical force-field (HAIEFF) class of CSP force-fields. In addition, we parameterize an empirical Mie potential in a manner consistent with the modified electrostatic model. The performance of the SCERP-embedded HAIEFF is benchmarked against a PCM counterpart across organic crystals from the CE\u2013755 dataset. Based on single-point evaluations of crystal cohesive energy, the SCERP model is found to rectify errors associated with the choice of PCM dielectric constant as well as the non-specific nature of the PCM approximation. When used in rigid-body minimizations, the two models perform largely on par with each other in predictions of crystal geometries and absolute cohesive energies. However, the packing-specific nature of the SCERP approach enhances its ability ",
   "matched": [
-   "genetic algorithm crystal structure prediction",
+   "organic crystal polymorph prediction",
    "crystal energy landscape molecular",
-   "molecular crystal structure prediction",
-   "organic crystal polymorph prediction"
+   "genetic algorithm crystal structure prediction",
+   "molecular crystal structure prediction"
   ],
   "tags": [
    "lattice-energy",
@@ -427,5 +517,53 @@
   "summary": "Flow-matching dual-stream Transformer that generates inorganic crystals de novo or conditioned on full PXRD profiles without indexing; 51% top-20 recovery vs 36% best PXRD baseline.",
   "first_seen": "2026-12-25",
   "is_new": false
+ },
+ {
+  "src": "arXiv",
+  "title": "Crystal Topology as a Prior for Generative Materials Design",
+  "date": "2026-12-27",
+  "arxiv_id": "2612.43229v1",
+  "url": "https://arxiv.org/abs/2612.43229v1",
+  "authors": [
+   "Rundong Yao",
+   "Hang Xiao",
+   "Yan Chen"
+  ],
+  "authors_all": [
+   "Rundong Yao",
+   "Hang Xiao",
+   "Yan Chen",
+   "Xiaobin Deng",
+   "Yujie Ke",
+   "Xi Chen",
+   "Lei Wang",
+   "Siqi Shi"
+  ],
+  "venue": "arXiv",
+  "abstract": "The network of contacts between atoms shapes a crystal's stability and properties. Known crystals record such networks, yet most generative models have to infer them while placing atoms. Here we turn these coordination networks into an explicit prior. We introduce symSLICES, an encoding that compresses them by crystallographic symmetry without losing any connection. To let models read this encoding, we extend self-attention to handle multiple periodic contacts per atom pair. Without element labels, a network becomes a topology template, around which our diffusion model CryWeave generates elements and geometry. Trained only on MP20, CryWeave yields 33.40% stable or metastable, unique and novel crystals, the highest on LeMat-GenBench among open-source models without reinforcement learning. Choosing templates from crystals near a target bandgap or bulk modulus steers generation without fine-tuning and outperforms property-fine-tuned MatterGen. Templates also improve Chemeleon2 and MatterGen. Crystal databases thus become libraries of reusable coordination networks for inverse design.",
+  "matched": [
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "generative-model"
+  ],
+  "relevance": 60,
+  "significance": 60,
+  "score": 56,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 2,
+   "low_quality": false,
+   "why": "Concrete benchmark gains and a transferable topology-prior idea, but incremental within inorganic generative models and not landmark-tier. Template-based search is loosely relevant to MCSP.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Symmetry-compressed encoding (symSLICES) of coordination networks used as topology templates for a periodic-attention diffusion model, enabling template-based property steering without fine-tuning; templates also boost MatterGen and Chemeleon2.",
+  "first_seen": "2026-12-29",
+  "is_new": true
  }
 ]
