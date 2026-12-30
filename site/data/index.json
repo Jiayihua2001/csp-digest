@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-30",
+  "count": 9,
+  "new_count": 0,
+  "read_count": 1,
+  "skim_count": 8,
+  "synthesis": "One read: non-parametric diffusion models for proteins, a fresh take on diffusion generative modeling with ideas that may transfer to structure generation. For MCSP, skim the mol-CSPy unindexed-PXRD-guided search and GenPaCH's GA parent selection. Landmark: Shahriari et al.'s 2015 Bayesian optimization review, foundational for search strategy.",
+  "landmark": {
+   "id": "doi:10.1109/JPROC.2015.2494218",
+   "title": "Taking the Human Out of the Loop: A Review of Bayesian Optimization",
+   "url": "https://doi.org/10.1109/jproc.2015.2494218",
+   "lane": "ai4sci",
+   "year": 2015,
+   "area": "search-and-evolution"
+  },
+  "top": [
+   {
+    "title": "Non-parametric diffusion models for proteins",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Crystal Structure Prediction Guided by Unindexed Powder X-Ray Diffraction in mol-CSPy",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   },
+   {
+    "title": "GenPaCH: MLIP-Driven Crystal Structure Prediction with Generation-based Parent Selection and a Contact-Based Descriptor",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-29",
   "count": 12,
   "new_count": 3,
