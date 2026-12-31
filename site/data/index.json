@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-31",
+  "count": 12,
+  "new_count": 3,
+  "read_count": 1,
+  "skim_count": 11,
+  "synthesis": "One read: non-parametric diffusion models for proteins, a fresh take on diffusion foundations worth 30 minutes. If time allows, skim mol-CSPy's unindexed-PXRD-guided CSP for MCSP. The landmark is Behler-Parrinello 2007, the origin of the ML potentials you use as accelerators.",
+  "landmark": {
+   "id": "doi:10.1103/PhysRevLett.98.146401",
+   "title": "Generalized Neural-Network Representation of High-Dimensional Potential-Energy Surfaces",
+   "url": "https://doi.org/10.1103/physrevlett.98.146401",
+   "lane": "ai4sci",
+   "year": 2007,
+   "area": "simulation-and-sampling"
+  },
+  "top": [
+   {
+    "title": "Non-parametric diffusion models for proteins",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Crystal Structure Prediction Guided by Unindexed Powder X-Ray Diffraction in mol-CSPy",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   },
+   {
+    "title": "GenPaCH: MLIP-Driven Crystal Structure Prediction with Generation-based Parent Selection and a Contact-Based Descriptor",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-30",
   "count": 9,
   "new_count": 0,
