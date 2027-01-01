@@ -1,5 +1,41 @@
 [
  {
+  "date": "2027-01-01",
+  "count": 13,
+  "new_count": 2,
+  "read_count": 1,
+  "skim_count": 12,
+  "synthesis": "Only one read: non-parametric diffusion models for proteins, a fresh take on diffusion foundations worth 30 minutes. For MCSP, skim the mol-CSPy paper on CSP guided by unindexed powder XRD and GenPaCH's generation-based parent selection, both relevant to GA polymorph search.",
+  "landmark": {
+   "id": "doi:10.1038/s41586-023-06185-3",
+   "title": "Accurate medium-range global weather forecasting with 3D neural networks",
+   "url": "https://doi.org/10.1038/s41586-023-06185-3",
+   "lane": "ai4sci",
+   "year": 2023,
+   "area": "other-ai4sci"
+  },
+  "top": [
+   {
+    "title": "Non-parametric diffusion models for proteins",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Crystal Structure Prediction Guided by Unindexed Powder X-Ray Diffraction in mol-CSPy",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   },
+   {
+    "title": "GenPaCH: MLIP-Driven Crystal Structure Prediction with Generation-based Parent Selection and a Contact-Based Descriptor",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2026-12-31",
   "count": 12,
   "new_count": 3,

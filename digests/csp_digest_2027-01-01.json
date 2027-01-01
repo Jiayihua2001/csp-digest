@@ -1,0 +1,611 @@
+[
+ {
+  "src": "arXiv",
+  "title": "Non-parametric diffusion models for proteins",
+  "date": "2026-12-22",
+  "arxiv_id": "2612.37480v1",
+  "url": "https://arxiv.org/abs/2612.37480v1",
+  "authors": [
+   "Wujie Wang",
+   "Junhao Xiong",
+   "Liam Bai"
+  ],
+  "authors_all": [
+   "Wujie Wang",
+   "Junhao Xiong",
+   "Liam Bai",
+   "Rian Kormos",
+   "John Ingraham",
+   "Gevorg Grigoryan"
+  ],
+  "venue": "arXiv",
+  "abstract": "Most modern generative protein design methods rely on neural networks. Can new proteins instead be generated directly from data? Diffusion models offer a natural setting for non-parametric generation: recurring local geometry in proteins can guide denoising across scales without copying training structures. We introduce OracleDiff, a family of protein diffusion models that constructs an approximate denoiser from known structures. At each step, OracleDiff retrieves and averages fragments across unrelated proteins to assemble new structures. Without training, OracleDiff generates designable, novel, and diverse backbones competitive with trained models, while sampling a chain takes seconds on a CPU. The same framework extends without retraining to motif scaffolding, unseen topologies from sketches, and all-atom sequence and side-chain design. Explicit retrieval also yields approximate likelihoods and energies for ranking structures and sequences. Generating directly from data also provides an interpretable probe of protein space, showing where retrieval memorizes training structures and where it generalizes.",
+  "matched": [
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "generative-model"
+  ],
+  "relevance": 80,
+  "significance": 80,
+  "score": 76,
+  "verdict": "read",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 4,
+   "q2": 4,
+   "q3": 3,
+   "low_quality": false,
+   "why": "Conceptually fresh challenge to parametric generative models; retrieval denoiser idea transfers to crystal packing motifs; strong group, concrete claims, probes memorization vs generalization.",
+   "stage": "judge",
+   "verdict": "read"
+  },
+  "summary": "Training-free protein diffusion using retrieval-based empirical denoiser averaging fragments across known structures; competitive designability on CPU, extends to motif scaffolding, sketches, all-atom design, and approximate likelihoods.",
+  "first_seen": "2026-12-23",
+  "is_new": false
+ },
+ {
+  "src": "ChemRxiv",
+  "title": "Crystal Structure Prediction Guided by Unindexed Powder X-Ray Diffraction in mol-CSPy",
+  "date": "2026-12-21",
+  "doi": "10.26434/chemrxiv.15014534/v1",
+  "authors": [
+   "James O. D. Bramley",
+   "Payam Kalhor",
+   "Graeme M. Day"
+  ],
+  "authors_all": [
+   "James O. D. Bramley",
+   "Payam Kalhor",
+   "Graeme M. Day"
+  ],
+  "corresponding": [
+   "Graeme M. Day"
+  ],
+  "cited_by": 0,
+  "venue": "ChemRxiv",
+  "abstract": "We present a framework in which unindexed powder X-ray diffraction (PXRD) patterns are used as an active bias within crystal structure prediction (CSP)-like simulations, rather than as a post hoc criterion for comparing fixed predicted crystal structures to lab data. The objective function guiding crystal structure optimisation combines the calculated crystal energy with a constrained dynamic time warping measure of disagreement between simulated and target diffraction patterns. We evaluate two applications of this approach. First, structures from an existing CSP landscape are locally refined against the PXRD data; for experimental PXRD patterns of benzimidazole and 5methyl-2-[(2-nitrophenyl) amino]-3-thiophenecarbonitrile (ROY), refinement substantially improves identification of the experimentally observed packing relative to direct comparison of the unrefined CSP structures. Second, we assess the same objective during Monte Carlo simulated annealing from quasi-random starting structures, so that PXRD data steer structure generation itself. This de novo workflow successfully recovers three benzimidazole polymorphs, including searches over competing space groups, whereas the flexi",
+  "matched": [
+   "crystal energy landscape molecular",
+   "molecular crystal structure prediction",
+   "genetic algorithm crystal structure prediction",
+   "organic crystal polymorph prediction"
+  ],
+  "tags": [
+   "polymorphism",
+   "space-group",
+   "benchmark"
+  ],
+  "relevance": 80,
+  "significance": 60,
+  "score": 62,
+  "verdict": "skim",
+  "lane": "mcsp",
+  "rubric": {
+   "q1": 3,
+   "q2": 4,
+   "q3": 2,
+   "low_quality": false,
+   "why": "Directly relevant MCSP method from the Day group; experiment-guided search could fit a GA fitness function, but validation is limited to benzimidazole and ROY.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Uses unindexed PXRD as an active bias in CSP, combining lattice energy with constrained dynamic-time-warping pattern dissimilarity for both local refinement and de novo simulated-annealing structure generation.",
+  "first_seen": "2026-12-21",
+  "is_new": false
+ },
+ {
+  "src": "ChemRxiv",
+  "title": "GenPaCH: MLIP-Driven Crystal Structure Prediction with Generation-based Parent Selection and a Contact-Based Descriptor",
+  "date": "2026-12-24",
+  "doi": "10.26434/chemrxiv.15014829/v1",
+  "authors": [
+   "Norito Kawanaka",
+   "Vic Austen",
+   "Kazuhiro J. Fujimoto"
+  ],
+  "authors_all": [
+   "Norito Kawanaka",
+   "Vic Austen",
+   "Kazuhiro J. Fujimoto",
+   "Takeshi Yanai"
+  ],
+  "corresponding": [
+   "Takeshi Yanai"
+  ],
+  "cited_by": 0,
+  "venue": "ChemRxiv",
+  "abstract": "We developed GenPaCH, a genetic algorithm (GA) framework for molecular crystal structure prediction (CSP) based on the genetic algorithm Python package GAtor that accelerates structure relaxation using the UMA machine-learning interatomic potential (MLIP) and incorporates concurrent CPU-GPU execution. GenPaCH combines clustering based on the Hirshfeld Surface Descriptor (HSD) with a generation-based Boltzmann-type fitness function that progressively shifts the emphasis of parent selection from cluster size to intracluster energy differences and finally to individual relative energies. In searches targeting six crystal structures of four polycyclic aromatic hydrocarbons (PAHs), with the number of molecules per unit cell (Z) fixed to the experimental values, GenPaCH recovered experimental packings absent from the initial populations and improved existing structural matches. Lineage analysis showed that the generation-based selection pressure contributed to improving matches by reusing promising matching candidates, and that classification by the descriptor governed",
+  "matched": [
+   "crystal energy landscape molecular",
+   "molecular crystal structure prediction",
+   "genetic algorithm crystal structure prediction",
+   "organic crystal polymorph prediction"
+  ],
+  "tags": [
+   "genetic-algorithm",
+   "ML-potential",
+   "space-group"
+  ],
+  "relevance": 80,
+  "significance": 60,
+  "score": 62,
+  "verdict": "skim",
+  "lane": "mcsp",
+  "rubric": {
+   "q1": 3,
+   "q2": 4,
+   "q3": 2,
+   "low_quality": false,
+   "why": "Directly in reader's GAtor niche with transferable selection ideas, but validation is limited to six easy rigid PAH targets with fixed Z.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "GAtor-based GA using UMA MLIP relaxation, Hirshfeld-surface-descriptor clustering, and a generation-dependent Boltzmann fitness shifting selection from cluster size to individual energies; tested on PAHs.",
+  "first_seen": "2026-12-24",
+  "is_new": false
+ },
+ {
+  "src": "journal",
+  "title": "Differentiable free-energy surface as a variational approach to directly observing rare events using generative deep learning models",
+  "date": "2026-12-21",
+  "doi": "10.1038/s42256-026-01361-2",
+  "authors": [
+   "Shuo-Hui Li",
+   "Chen Chen",
+   "Yao-Wen Zhang"
+  ],
+  "authors_all": [
+   "Shuo-Hui Li",
+   "Chen Chen",
+   "Yao-Wen Zhang",
+   "Ding Pan"
+  ],
+  "corresponding": [
+   "Ding Pan"
+  ],
+  "cited_by": 0,
+  "venue": "Nature Machine Intelligence",
+  "abstract": "",
+  "matched": [
+   ""
+  ],
+  "ai4sci": true,
+  "tags": [
+   "generative-model"
+  ],
+  "relevance": 60,
+  "significance": 60,
+  "score": 60,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 3,
+   "low_quality": false,
+   "why": "Boltzmann-generator-adjacent rare-event sampling in a strong venue, relevant to polymorph transitions, but with no abstract the novelty and evidence cannot be verified.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Apparently a generative model (likely flow/Boltzmann-generator style) trained variationally on a differentiable free-energy surface to sample rare events directly, bypassing long MD or enhanced sampling.",
+  "first_seen": "2026-12-21",
+  "is_new": false
+ },
+ {
+  "src": "arXiv",
+  "title": "A transferable map from local structure to the Kohn Sham potential",
+  "date": "2026-12-25",
+  "arxiv_id": "2612.42171v1",
+  "url": "https://arxiv.org/abs/2612.42171v1",
+  "authors": [
+   "Liang Fu"
+  ],
+  "authors_all": [
+   "Liang Fu"
+  ],
+  "venue": "arXiv",
+  "abstract": "By exploiting the local nature of chemical bonding, we learn a transferable map from structure to the Kohn--Sham potential, using the electron densities of small systems as training data. A neural network determines each bond's contribution to the potential from its local geometry. A single diagonalization of the resulting Kohn--Sham Hamiltonian then yields the electron density of the entire system. We train this structure-to-potential (S2P) map on small hydrocarbons and apply it to predict the electron densities of larger ones, achieving lower mean error than any of seven widely used density functionals.",
+  "matched": [
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+  ],
+  "ai4sci": true,
+  "tags": [],
+  "relevance": 60,
+  "significance": 60,
+  "score": 60,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 3,
+   "low_quality": false,
+   "why": "Interesting electronic-structure ML idea with concrete evidence, but limited to hydrocarbon densities; not MCSP ranking nor landmark-tier.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Neural network predicts bond-local contributions to the Kohn-Sham potential from geometry; one diagonalization yields densities of large hydrocarbons, beating seven common functionals on density error.",
+  "first_seen": "2026-12-29",
+  "is_new": false
+ },
+ {
+  "src": "arXiv",
+  "title": "Molecular Dynamics with Universal Hamiltonian Flow Maps Across Chemical Space",
+  "date": "2026-12-28",
+  "arxiv_id": "2612.45361v1",
+  "url": "https://arxiv.org/abs/2612.45361v1",
+  "authors": [
+   "Winfried Ripken",
+   "Michael Plainer",
+   "Gregor Lied"
+  ],
+  "authors_all": [
+   "Winfried Ripken",
+   "Michael Plainer",
+   "Gregor Lied",
+   "J. Thorben Frank",
+   "Max Eissler",
+   "Oliver T. Unke",
+   "Frank No\u00e9",
+   "Klaus-Robert M\u00fcller",
+   "Stefan Chmiela"
+  ],
+  "venue": "arXiv",
+  "abstract": "Machine-learned force fields (MLFFs) have substantially reduced the cost of predicting quantum-mechanical forces, yet molecular dynamics remains limited by the need for sequential femtosecond integration steps. Here, we show that the same static datasets used to train general-purpose MLFFs suffice to train a transferable, large-timestep molecular propagator, without generating reference trajectories. Our approach learns universal Hamiltonian flow maps (UHFMs) by combining instantaneous force matching with temporal self-consistency across integration timesteps. Trained on nearly four million static structures and quantum-mechanical force labels, a single UHFM generalizes across molecular systems, conformations and a continuous range of integration timesteps without per-system fine-tuning. At timesteps of 25fs, our model closely reproduces conformational populations and transition statistics of conventional MLFF simulations and achieves 27x higher throughput than a state-of-the-art MLFF for a system of 192,000 atoms. The same UHFM model captures complex biomolecular processes, including protein-ligand dissociation. By varying the timestep, simulations can automatically fast-forward t",
+  "matched": [
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "genetic-algorithm",
+   "ML-potential",
+   "lattice-energy",
+   "conformational"
+  ],
+  "relevance": 60,
+  "significance": 60,
+  "score": 60,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 3,
+   "low_quality": false,
+   "why": "A genuinely interesting idea (flow-map consistency training applied to MD) from a strong group, but an accelerator rather than a landmark, and peripheral to MCSP.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Trains a transferable large-timestep MD propagator (Hamiltonian flow map) from static MLFF datasets via force matching plus temporal self-consistency, with no reference trajectories; 25 fs steps, 27x throughput.",
+  "first_seen": "2026-12-29",
+  "is_new": false
+ },
+ {
+  "src": "arXiv",
+  "title": "Generalized Edit Flows Beyond Single-Token Edits",
+  "date": "2026-12-30",
+  "arxiv_id": "2612.49356v1",
+  "url": "https://arxiv.org/abs/2612.49356v1",
+  "authors": [
+   "Zhiqi Li",
+   "Yuchen Zhu",
+   "Fred Zhangzhi Peng"
+  ],
+  "authors_all": [
+   "Zhiqi Li",
+   "Yuchen Zhu",
+   "Fred Zhangzhi Peng",
+   "Duowen Chen",
+   "Molei Tao",
+   "Bo Zhu"
+  ],
+  "venue": "arXiv",
+  "abstract": "Masked diffusion and Edit Flows operate on token sequences with single-token edits. Yet many natural units of generation, from matched parentheses to the children of a tree node, span multiple tokens. Splitting these units into separate edits complicates constraint preservation and discards their dependencies under independent parallel sampling. We introduce Generalized Edit Flows, a framework for discrete generative flows over arbitrary objects and operations. We derive closed-form conditional transition rates from shortest-path distances in the operation graph and establish exact conditional sampling at arbitrary step sizes whenever an alignment exists. Our framework recovers masked diffusion and Edit Flows as special cases. By operating directly on structured objects without serialization, edits can preserve structural constraints throughout generation. A single edit can also write multiple dependent tokens jointly, and we show that grouping decisions into a single edit reduces the minimum KL divergence to a factorized distribution over edits by exactly their total correlation. On MNIST quadtrees with four network calls, editing individual quadrants directly on the tree improves",
+  "matched": [
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "generative-model"
+  ],
+  "relevance": 60,
+  "significance": 60,
+  "score": 60,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 3,
+   "low_quality": false,
+   "why": "Principled generalization of discrete flow matching with real theory, but incremental extension of Edit Flows with toy experiments; loosely relevant to structured molecular generation.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Discrete generative flows over arbitrary objects/operations with closed-form rates from operation-graph shortest paths; recovers masked diffusion and Edit Flows; multi-token edits reduce factorization KL by total correlation.",
+  "first_seen": "2027-01-01",
+  "is_new": true
+ },
+ {
+  "src": "arXiv",
+  "title": "Kill Matching: learning to generate structured data with killed Markov chains",
+  "date": "2026-12-30",
+  "arxiv_id": "2612.48278v1",
+  "url": "https://arxiv.org/abs/2612.48278v1",
+  "authors": [
+   "Kacper Wyrwal",
+   "\u0130smail \u0130lkan Ceylan",
+   "Krzysztof Choromanski"
+  ],
+  "authors_all": [
+   "Kacper Wyrwal",
+   "\u0130smail \u0130lkan Ceylan",
+   "Krzysztof Choromanski"
+  ],
+  "venue": "arXiv",
+  "abstract": "Many structured objects can be built one step at a time, e.g. a molecule by adding atoms and bonds. New objects can be generated by a random walk that takes these steps until it is killed, returning its final state. We introduce Kill Matching, a scalable, simulation-free framework for learning such a walk. We derive it from first principles: the learning objective is determined by natural requirements, while the model class, killed Markov chains, is the smallest that can always reproduce the data distribution. Observed construction sequences provide a natural training signal, but Kill Matching also applies when only the final states are observed. In this case, we design the sequences conditional on their endpoint: as short as possible, which minimises the number of network calls, and otherwise of maximum entropy. On constrained graph generation, molecule generation and maximum independent set search, Kill Matching matches or outperforms discrete diffusion and flow models in sample quality, with fewer calls and 100% validity by construction.",
+  "matched": [
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "free-energy"
+  ],
+  "relevance": 60,
+  "significance": 60,
+  "score": 60,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 3,
+   "low_quality": false,
+   "why": "Principled generative framework that could rival discrete diffusion/flow, but the evidence is limited to modest benchmarks. Loosely transferable to constructive crystal or molecule generation.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Simulation-free training of killed Markov chains for stepwise structured generation, with max-entropy shortest conditional paths when only endpoints are observed; guarantees validity by construction.",
+  "first_seen": "2026-12-31",
+  "is_new": false
+ },
+ {
+  "src": "arXiv",
+  "title": "DiffraCSP: Asynchronous Dual-Stream Flows for Crystal Generation and Diffraction Inversion",
+  "date": "2026-12-24",
+  "arxiv_id": "2612.41067v1",
+  "url": "https://arxiv.org/abs/2612.41067v1",
+  "authors": [
+   "Hanyu Gao",
+   "Bin Cao",
+   "Chenlin Chai"
+  ],
+  "authors_all": [
+   "Hanyu Gao",
+   "Bin Cao",
+   "Chenlin Chai",
+   "Qiang Liu"
+  ],
+  "venue": "arXiv",
+  "abstract": "De novo crystal generation asks which structures could form, yet materials discovery often demands knowing which structure actually formed. We present DiffraCSP, a continuous-flow framework that unifies de novo generation with diffraction-based structure determination. Its dual-stream Transformer reconstructs 3D crystal structures directly from full 1D powder X-ray diffraction (PXRD) profiles and compositional constraints, without prior indexing or space-group assignment. On PXRD-Bench profiles with known element counts and unseen structural prototypes, DiffraCSP recovers 51.46% of structures within 20 candidates, compared with 11.12% for a composition-only model and 35.89% for the strongest PXRD baseline. Without PXRD, the same model generates 1,000 crystals de novo on MP-20 in 6.4 seconds, with 42.68% satisfying all three criteria of stability, uniqueness, and novelty. DiffraCSP thus bridges predictive and experimental materials discovery by proposing novel structures before synthesis and revealing unknown structures after synthesis.",
+  "matched": [
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+  ],
+  "ai4sci": true,
+  "tags": [],
+  "relevance": 60,
+  "significance": 60,
+  "score": 56,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 2,
+   "low_quality": false,
+   "why": "Competent flow-matching CSP variant with clear numbers, but inorganic MP-20 scope; PXRD-conditioned generation loosely relevant to polymorph identification, not landmark.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Flow-matching dual-stream Transformer that generates inorganic crystals de novo or conditioned on full PXRD profiles without indexing; 51% top-20 recovery vs 36% best PXRD baseline.",
+  "first_seen": "2026-12-25",
+  "is_new": false
+ },
+ {
+  "src": "arXiv",
+  "title": "Crystal Topology as a Prior for Generative Materials Design",
+  "date": "2026-12-27",
+  "arxiv_id": "2612.43229v1",
+  "url": "https://arxiv.org/abs/2612.43229v1",
+  "authors": [
+   "Rundong Yao",
+   "Hang Xiao",
+   "Yan Chen"
+  ],
+  "authors_all": [
+   "Rundong Yao",
+   "Hang Xiao",
+   "Yan Chen",
+   "Xiaobin Deng",
+   "Yujie Ke",
+   "Xi Chen",
+   "Lei Wang",
+   "Siqi Shi"
+  ],
+  "venue": "arXiv",
+  "abstract": "The network of contacts between atoms shapes a crystal's stability and properties. Known crystals record such networks, yet most generative models have to infer them while placing atoms. Here we turn these coordination networks into an explicit prior. We introduce symSLICES, an encoding that compresses them by crystallographic symmetry without losing any connection. To let models read this encoding, we extend self-attention to handle multiple periodic contacts per atom pair. Without element labels, a network becomes a topology template, around which our diffusion model CryWeave generates elements and geometry. Trained only on MP20, CryWeave yields 33.40% stable or metastable, unique and novel crystals, the highest on LeMat-GenBench among open-source models without reinforcement learning. Choosing templates from crystals near a target bandgap or bulk modulus steers generation without fine-tuning and outperforms property-fine-tuned MatterGen. Templates also improve Chemeleon2 and MatterGen. Crystal databases thus become libraries of reusable coordination networks for inverse design.",
+  "matched": [
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "generative-model"
+  ],
+  "relevance": 60,
+  "significance": 60,
+  "score": 56,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 2,
+   "low_quality": false,
+   "why": "Concrete benchmark gains and a transferable topology-prior idea, but incremental within inorganic generative models and not landmark-tier. Template-based search is loosely relevant to MCSP.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Symmetry-compressed encoding (symSLICES) of coordination networks used as topology templates for a periodic-attention diffusion model, enabling template-based property steering without fine-tuning; templates also boost MatterGen and Chemeleon2.",
+  "first_seen": "2026-12-29",
+  "is_new": false
+ },
+ {
+  "src": "ChemRxiv",
+  "title": "Stress-Testing Machine-Learned Interatomic Potentials for Temperature-Dependent Crystal Structure Prediction",
+  "date": "2026-12-31",
+  "doi": "10.26434/chemrxiv.15015295/v1",
+  "authors": [
+   "Michael Devlin",
+   "William B. Stoll",
+   "Martin R. Ward"
+  ],
+  "authors_all": [
+   "Michael Devlin",
+   "William B. Stoll",
+   "Martin R. Ward",
+   "Alastair J. Florence",
+   "Michael T. Ruggiero"
+  ],
+  "corresponding": [
+   "Michael T. Ruggiero"
+  ],
+  "cited_by": 0,
+  "venue": "ChemRxiv",
+  "abstract": "Universal machine-learned interatomic potentials (MLIPs) promise first-principles accuracy for molecular crystals at greatly reduced cost, but are limited by the level of theory and structures used in training. We stress-test foundation MLIPs (UMA, MACE-Polar-1m, and MACE-MH-1 + D3(0)) across two independent crystal structure prediction (CSP) workflows applied to multiple active pharmaceutical ingredients, and benchmark them against variable-temperature diffraction, elastic tensors, quasi-harmonic thermodynamics, and periodic DFT for nine crystalline systems. Where experimental packings are sampled, the MLIPs reproduce dispersion-corrected DFT rankings without system-specific training, and UMA predicts the \u03b1 \u2192 \u03b2 resorcinol transition at 345 K, ~20 K below experiment. Seven pitfalls recur: gas-phase conformer generators miss extended crystal conformations; rare polymorphs appear fewer than once in 104 trials; as-generated single-point energies correlate poorly with relaxed rankings; finite-cluster comparisons cannot distinguish closely related forms; MLIPs reproduce DFT closely but inherit the ranking errors of the parent density functional; distorted energy-volume curvature corrupt",
+  "matched": [
+   "crystal energy landscape molecular",
+   "molecular crystal structure prediction",
+   "genetic algorithm crystal structure prediction",
+   "organic crystal polymorph prediction"
+  ],
+  "tags": [
+   "ML-potential",
+   "free-energy",
+   "lattice-energy",
+   "polymorphism"
+  ],
+  "relevance": 60,
+  "significance": 60,
+  "score": 56,
+  "verdict": "skim",
+  "lane": "mcsp",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 2,
+   "low_quality": false,
+   "why": "Core MCSP benchmark with a useful pitfall list and finite-temperature validation, but it is a benchmark of existing potentials rather than a new method.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Benchmarks foundation MLIPs (UMA, MACE variants) across two CSP workflows on APIs against experiment and DFT, including finite-temperature rankings, and catalogues seven recurring CSP pitfalls.",
+  "first_seen": "2026-12-31",
+  "is_new": false
+ },
+ {
+  "src": "arXiv",
+  "title": "Atomic structures from composition and collision area",
+  "date": "2026-12-31",
+  "arxiv_id": "2612.49554v1",
+  "url": "https://arxiv.org/abs/2612.49554v1",
+  "authors": [
+   "Yaochen Han",
+   "Jinming Mu",
+   "Jiehao Kou"
+  ],
+  "authors_all": [
+   "Yaochen Han",
+   "Jinming Mu",
+   "Jiehao Kou",
+   "Yuxiang Yin",
+   "Tianxiang Sun",
+   "Lixin He",
+   "Qiuying Du",
+   "Jicheng Feng"
+  ],
+  "venue": "arXiv",
+  "abstract": "Knowing the three-dimensional atomic structures of molecules and clusters is fundamental to understanding their reactivity and assembly. A ring of carbon atoms and a hollow cage can share a chemical formula. How the atoms are arranged determines which sites a reactant can reach. Yet binding to another species or landing on a surface can rearrange those very sites that govern chemistry. To gain this structural information still remains a central challenge. Here we show that a chemical formula and a single collision area directly guide the three-dimensional placement of atoms without a predefined bond map. Our equivariant generative model, Area2Atom, recovers structures within 0.1 nm for over 90% of unseen clusters and molecules, boosts exact molecular bonding recovery 2.6-fold over composition alone and compresses quantum-chemical cluster searches by an order of magnitude. For measured areas across unseen clusters, Area2Atom proposes their atomic structures with collision areas matching those of measurements to ~0.01 nm^2, while sweeping the prescribed area reveals how chemical bonding governs three-dimensional shape across 50 elements. Converting a single global observable into ato",
+  "matched": [
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "generative-model"
+  ],
+  "relevance": 60,
+  "significance": 60,
+  "score": 56,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 3,
+   "q3": 2,
+   "low_quality": false,
+   "why": "Interesting conditioning of structure generation on a scalar experimental observable, but it targets gas-phase clusters rather than crystals and is an incremental generative-model application.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Equivariant generative model conditioned on chemical formula plus ion-mobility collision cross-section to generate 3D cluster/molecule structures; reports 2.6x bonding recovery gain and 10x faster quantum-chemical cluster searches.",
+  "first_seen": "2027-01-01",
+  "is_new": true
+ },
+ {
+  "src": "arXiv",
+  "title": "Neural potential functional theory for self-consistent electron densities, energies, and forces without orbitals",
+  "date": "2026-12-29",
+  "arxiv_id": "2612.47446v1",
+  "url": "https://arxiv.org/abs/2612.47446v1",
+  "authors": [
+   "Danish Khan",
+   "Miguel Nouman",
+   "Sandeep Sharma"
+  ],
+  "authors_all": [
+   "Danish Khan",
+   "Miguel Nouman",
+   "Sandeep Sharma"
+  ],
+  "venue": "arXiv",
+  "abstract": "We introduce neural potential functional theory (NeuralPFT), an orbital-free framework for spin-polarized electronic structure at sub-quadratic scaling. An equivariant transformer learns the sum of occupied Kohn-Sham (KS) eigenvalues as a scalar functional of the KS spin potentials, and its functional derivative gives the spin density at each self-consistent field (SCF) step. Adding Hartree and exchange-correlation corrections to this sum gives a variational total-energy functional that is stationary at self-consistency, allowing evaluation of forces and dipole moments without computing the density response. On closed-shell organic molecules, NeuralPFT consistently converges within approximately ten SCF iterations, achieving substantially lower energy and density errors than a learned orbital-free density functional which remains variationally unstable at the same training set size. Across closed and open-shell organic molecules, NeuralPFT reduces errors in obtained spin-gaps, ionization potentials, electron affinities and fundamental gaps by 41-58% over the most competitive direct energy prediction models. Depending on initialization and spin constraints, it recovers restricted, t",
+  "matched": [
+   "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci OR cat:physics.comp-ph OR cat:q-bio.BM OR cat:physics.bio-ph) AND (abs:\"deep learning\" OR abs:\"machine learning\" OR abs:\"neural network\" OR abs:generative OR abs:\"language model\" OR abs:\"foundation model\")",
+   "cat:cs.LG AND (abs:molecule OR abs:molecular OR abs:protein OR abs:crystal OR abs:materials OR abs:chemistry OR abs:\"scientific discovery\" OR abs:\"partial differential\")"
+  ],
+  "ai4sci": true,
+  "tags": [
+   "generative-model"
+  ],
+  "relevance": 40,
+  "significance": 60,
+  "score": 54,
+  "verdict": "skim",
+  "lane": "ai4sci",
+  "rubric": {
+   "q1": 3,
+   "q2": 2,
+   "q3": 3,
+   "low_quality": false,
+   "why": "A conceptually interesting ML electronic-structure idea with concrete gains, but small-molecule scope and closeness to ML-potential work limit its relevance for MCSP.",
+   "stage": "judge",
+   "verdict": "skim"
+  },
+  "summary": "Learns the sum of occupied KS eigenvalues as a functional of spin potentials (potential-functional theory), giving a stable orbital-free SCF with variational energies and forces at sub-quadratic cost.",
+  "first_seen": "2026-12-31",
+  "is_new": false
+ }
+]
