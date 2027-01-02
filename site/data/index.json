@@ -1,5 +1,41 @@
 [
  {
+  "date": "2027-01-02",
+  "count": 13,
+  "new_count": 0,
+  "read_count": 1,
+  "skim_count": 12,
+  "synthesis": "Only one paper clears the bar: Non-parametric diffusion models for proteins, which rethinks diffusion generative modeling and is worth reading for its foundational angle. If time allows, skim the PXRD-guided mol-CSPy and GenPaCH papers for new MCSP search ideas. Landmark: E(n) Equivariant GNNs.",
+  "landmark": {
+   "id": "arxiv:2102.09844",
+   "title": "E(n) Equivariant Graph Neural Networks",
+   "url": "https://arxiv.org/abs/2102.09844",
+   "lane": "ai4sci",
+   "year": 2021,
+   "area": "ml-foundations"
+  },
+  "top": [
+   {
+    "title": "Non-parametric diffusion models for proteins",
+    "relevance": 80,
+    "significance": 80,
+    "verdict": "read"
+   },
+   {
+    "title": "Crystal Structure Prediction Guided by Unindexed Powder X-Ray Diffraction in mol-CSPy",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   },
+   {
+    "title": "GenPaCH: MLIP-Driven Crystal Structure Prediction with Generation-based Parent Selection and a Contact-Based Descriptor",
+    "relevance": 80,
+    "significance": 60,
+    "verdict": "skim"
+   }
+  ]
+ },
+ {
   "date": "2027-01-01",
   "count": 13,
   "new_count": 2,

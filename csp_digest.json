@@ -67,10 +67,10 @@
   "venue": "ChemRxiv",
   "abstract": "We present a framework in which unindexed powder X-ray diffraction (PXRD) patterns are used as an active bias within crystal structure prediction (CSP)-like simulations, rather than as a post hoc criterion for comparing fixed predicted crystal structures to lab data. The objective function guiding crystal structure optimisation combines the calculated crystal energy with a constrained dynamic time warping measure of disagreement between simulated and target diffraction patterns. We evaluate two applications of this approach. First, structures from an existing CSP landscape are locally refined against the PXRD data; for experimental PXRD patterns of benzimidazole and 5methyl-2-[(2-nitrophenyl) amino]-3-thiophenecarbonitrile (ROY), refinement substantially improves identification of the experimentally observed packing relative to direct comparison of the unrefined CSP structures. Second, we assess the same objective during Monte Carlo simulated annealing from quasi-random starting structures, so that PXRD data steer structure generation itself. This de novo workflow successfully recovers three benzimidazole polymorphs, including searches over competing space groups, whereas the flexi",
   "matched": [
-   "crystal energy landscape molecular",
    "molecular crystal structure prediction",
-   "genetic algorithm crystal structure prediction",
-   "organic crystal polymorph prediction"
+   "organic crystal polymorph prediction",
+   "crystal energy landscape molecular",
+   "genetic algorithm crystal structure prediction"
   ],
   "tags": [
    "polymorphism",
@@ -118,10 +118,10 @@
   "venue": "ChemRxiv",
   "abstract": "We developed GenPaCH, a genetic algorithm (GA) framework for molecular crystal structure prediction (CSP) based on the genetic algorithm Python package GAtor that accelerates structure relaxation using the UMA machine-learning interatomic potential (MLIP) and incorporates concurrent CPU-GPU execution. GenPaCH combines clustering based on the Hirshfeld Surface Descriptor (HSD) with a generation-based Boltzmann-type fitness function that progressively shifts the emphasis of parent selection from cluster size to intracluster energy differences and finally to individual relative energies. In searches targeting six crystal structures of four polycyclic aromatic hydrocarbons (PAHs), with the number of molecules per unit cell (Z) fixed to the experimental values, GenPaCH recovered experimental packings absent from the initial populations and improved existing structural matches. Lineage analysis showed that the generation-based selection pressure contributed to improving matches by reusing promising matching candidates, and that classification by the descriptor governed",
   "matched": [
-   "crystal energy landscape molecular",
    "molecular crystal structure prediction",
-   "genetic algorithm crystal structure prediction",
-   "organic crystal polymorph prediction"
+   "organic crystal polymorph prediction",
+   "crystal energy landscape molecular",
+   "genetic algorithm crystal structure prediction"
   ],
   "tags": [
    "genetic-algorithm",
@@ -327,7 +327,7 @@
   },
   "summary": "Discrete generative flows over arbitrary objects/operations with closed-form rates from operation-graph shortest paths; recovers masked diffusion and Edit Flows; multi-token edits reduce factorization KL by total correlation.",
   "first_seen": "2027-01-01",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "arXiv",
@@ -487,10 +487,10 @@
   "venue": "ChemRxiv",
   "abstract": "Universal machine-learned interatomic potentials (MLIPs) promise first-principles accuracy for molecular crystals at greatly reduced cost, but are limited by the level of theory and structures used in training. We stress-test foundation MLIPs (UMA, MACE-Polar-1m, and MACE-MH-1 + D3(0)) across two independent crystal structure prediction (CSP) workflows applied to multiple active pharmaceutical ingredients, and benchmark them against variable-temperature diffraction, elastic tensors, quasi-harmonic thermodynamics, and periodic DFT for nine crystalline systems. Where experimental packings are sampled, the MLIPs reproduce dispersion-corrected DFT rankings without system-specific training, and UMA predicts the \u03b1 \u2192 \u03b2 resorcinol transition at 345 K, ~20 K below experiment. Seven pitfalls recur: gas-phase conformer generators miss extended crystal conformations; rare polymorphs appear fewer than once in 104 trials; as-generated single-point energies correlate poorly with relaxed rankings; finite-cluster comparisons cannot distinguish closely related forms; MLIPs reproduce DFT closely but inherit the ranking errors of the parent density functional; distorted energy-volume curvature corrupt",
   "matched": [
-   "crystal energy landscape molecular",
    "molecular crystal structure prediction",
-   "genetic algorithm crystal structure prediction",
-   "organic crystal polymorph prediction"
+   "organic crystal polymorph prediction",
+   "crystal energy landscape molecular",
+   "genetic algorithm crystal structure prediction"
   ],
   "tags": [
    "ML-potential",
@@ -562,7 +562,7 @@
   },
   "summary": "Equivariant generative model conditioned on chemical formula plus ion-mobility collision cross-section to generate 3D cluster/molecule structures; reports 2.6x bonding recovery gain and 10x faster quantum-chemical cluster searches.",
   "first_seen": "2027-01-01",
-  "is_new": true
+  "is_new": false
  },
  {
   "src": "arXiv",
